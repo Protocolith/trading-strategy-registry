@@ -15,7 +15,7 @@
    "strategies/_common/perp_book.py": "28cda0aa6f11b334314c682cb13238b5db358c74b579813eda6005d663ed3fed",
    "strategies/_common/signals.py": "ba4b20d76b1c61f598bdb44e0ba8ba1971ddfddaca5873af128037265df86f16",
    "strategies/_common/wide_universe.json": "0e9a5ac68279553e10454816b26e483562f5d535489bb49efd58a724f98d09eb",
-   "tools/reproduce.py": "03bf66c848511d22940e37ab043a243b2e7b2603b9c878ffb70d8aaa9d951fc0"
+   "tools/reproduce.py": "fed062bea8c040d610179b8d2779ce3433979ed44ac6fd55045f80a829efd2eb"
   }
  },
  "raw_base": "https://raw.githubusercontent.com/Protocolith/trading-strategy-registry/main/",

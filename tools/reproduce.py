@@ -59,8 +59,11 @@ def strategy_view(home: Path, cid: str, lab_name: str) -> Path:
     return view
 
 
-def needs(meta: dict) -> dict[str, list[str]]:
-    """Data the idea reads, plus the benchmark the economics use (BTC for crypto, SPY for ETFs)."""
+def needs(meta: dict, source: str = "") -> dict[str, list[str]]:
+    """Data the idea reads, plus the benchmark the economics use (BTC for crypto, SPY for ETFs).
+
+    A cross-sectional idea whose code reads funding files itself (fund_<SYM>_1d.parquet) also needs the perpetual
+    series of its universe."""
     if meta.get("market") == "etf":
         syms = [meta["asset"], *meta.get("feeds", [])] if meta.get("asset") else list(meta.get("universe", []))
         return {"etf": sorted({*syms, "SPY"})}
@@ -70,6 +73,8 @@ def needs(meta: dict) -> dict[str, list[str]]:
     spot.update(meta.get("universe", []))
     for kind, syms in (meta.get("data") or {}).items():
         (perp if kind in ("perp", "fund") else spot).update(syms)
+    if "fund_" in source:
+        perp.update(meta.get("universe", []))
     spot.add("BTCUSDT")
     return {"spot": sorted(spot), "perp": sorted(perp)}
 
@@ -123,7 +128,7 @@ def run(cid: str, quiet: bool = False) -> dict:
     import labstages
 
     meta = lc.load_module(e["lab_name"]).META
-    fetch(home, needs(meta), quiet)
+    fetch(home, needs(meta, (view / e["lab_name"] / "strategy.py").read_text()), quiet)
     t0 = time.time()
     say(f"{cid}: prepare data slices and register the hypothesis", quiet)
     prep = labstages.stage_prepare(e["lab_name"])
