@@ -1,0 +1,89 @@
+name: Strategy submission
+
+# An issue opened from the "Submit a strategy" form: evaluate the code (isolated, read-only), then comment and open a PR.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  evaluate:
+    # Runs the submitted code. No write permission of any kind, no secrets.
+    if: contains(github.event.issue.labels.*.name, 'strategy-submission') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - name: Parse the form
+        env:
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          CREATED: ${{ github.event.issue.created_at }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          mkdir -p out
+          printf '%s' "$BODY" > out/issue.md
+          python3 tools/submission.py parse --body out/issue.md --number "$NUMBER" --created "$CREATED" --user "$AUTHOR" --out out/sub.json
+      - name: Evaluate with Monte-Neo (the submitted code runs here)
+        run: |
+          env -u GITHUB_TOKEN -u ACTIONS_RUNTIME_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_TOKEN \
+            uv run tools/submission.py evaluate --sub out/sub.json --out out/result.json || \
+            echo '{"status": "failed", "errors": ["the evaluation crashed or ran out of time"]}' > out/result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: submission
+          path: out/
+          retention-days: 30
+
+  publish:
+    # Never runs submitted code: reads the result as data, comments, writes the registry files and opens a pull request.
+    needs: evaluate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: submission
+          path: out
+      - name: Comment, and open a pull request when evaluated
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -e
+          status=$(python3 -c "import json;print(json.load(open('out/result.json'))['status'])")
+          cid=""
+          if [ "$status" = "evaluated" ]; then
+            branch="submission/issue-$NUMBER"
+            git config user.name "registry-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch -c "$branch"
+            cid=$(python3 tools/submission.py publish --sub out/sub.json --result out/result.json)
+            python3 tools/check_records.py
+            git add -A records specs strategies reproduce ledger index.json README.md docs/catalog.md contributors.json
+            git commit -q -m "Submission from issue #$NUMBER: $cid"
+            git push -q --force origin "$branch"
+            if ! gh pr view "$branch" >/dev/null 2>&1; then
+              gh pr create --head "$branch" --base main --title "Add $cid (submission from issue #$NUMBER)" \
+                --body "Adds **$cid**, evaluated by the submission bot. Closes #$NUMBER. Merge to publish it. Not investment advice."
+            fi
+          fi
+          python3 tools/submission.py comment --sub out/sub.json --result out/result.json --cid "$cid" > out/comment.md
+          gh issue comment "$NUMBER" --body-file out/comment.md

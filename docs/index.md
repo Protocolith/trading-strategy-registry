@@ -2,7 +2,7 @@
 
 - [Catalog](catalog.md): every record, by category, with its verdict, ARL, Sharpe and the command that reproduces it.
 - [Try a registry strategy yourself](try.md): reproduce, import, re-verify and deploy with Monte-Neo.
-- [Contributing a strategy](../CONTRIBUTING.md): pre-registration, verification, pull request, special thanks.
+- [Contributing a strategy](../CONTRIBUTING.md): the issue form (a bot evaluates it and opens the pull request), or a pull request by hand; special thanks.
 - Reproduction pipeline: [`reproduce/lab/`](../reproduce/lab) (lab code), [`reproduce/manifest.json`](../reproduce/manifest.json)
   (id, lab idea, n_trials, expected numbers), [`tools/reproduce.py`](../tools/reproduce.py), [`tools/reproduce_all.py`](../tools/reproduce_all.py).
 - ARL levels and depth: see the [Monte-Neo ARL guide](https://github.com/NeoZorK/Monte-Neo).

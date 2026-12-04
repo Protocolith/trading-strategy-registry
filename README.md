@@ -94,12 +94,16 @@ the reasons.
 
 ## Submit your strategy
 
-Short version (details in [CONTRIBUTING.md](CONTRIBUTING.md)):
+**No git needed:** open an issue with the form **[Submit a strategy](../../issues/new?template=submit-strategy.yml)**.
 
-1. Write `strategy.py` with `signal(df)` (or `scores` / `returns`, as in `strategies/`) and fix its parameters.
-2. Pre-register it with Monte-Neo **before** you look at the validation data.
-3. Verify it with the full number of variants you tried (`n_trials`), every discarded one included.
-4. Open a pull request with the code, the card and the certificate. CI re-runs it; a maintainer records it on the ledger.
+1. Fill in the form: name, market (an ETF or a Binance spot pair), instrument, position style, the number of variants you
+   tried, the hypothesis, and paste your `strategy.py` with `signal(df)`. The form shows an example.
+2. The bot freezes your code (its SHA-256 and the time of the issue go on the ledger), runs it through Monte-Neo on the
+   catalog windows and comments the verdict, the ARL and every warning. Edit the issue to fix a problem; it runs again.
+3. The bot opens a pull request that adds your strategy to the catalog; a maintainer merges it with one click. Failures
+   are published like successes.
+
+Baskets, cross-sectional ideas and other markets: open a pull request by hand (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Special thanks
 
@@ -133,7 +137,7 @@ specs/       specifications
 strategies/  code and cards (MIT); strategies/_common holds shared helpers
 reproduce/   lab pipeline and manifest.json (id -> lab idea, n_trials, expected numbers)
 ledger/      Protocolith ledger
-tools/       reproduce.py, reproduce_all.py, build_catalog.py, build_index.py, check_records.py
+tools/       reproduce.py, reproduce_all.py, submission.py, build_catalog.py, build_index.py, check_records.py
 docs/        catalog.md (every record), try.md, index.md
 index.json   machine-readable list read by `monte-neo registry`
 ```

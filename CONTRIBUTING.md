@@ -1,7 +1,14 @@
 # Contributing a strategy
 
-Thank you for helping. Every honest record, including a failed one, makes the catalog more useful. Strategies arrive as
-pull requests; CI re-runs them; a maintainer records accepted ones on the ledger.
+Thank you for helping. Every honest record, including a failed one, makes the catalog more useful.
+
+**The easy way (single-instrument daily strategies):** open an issue with the
+[Submit a strategy](https://github.com/Protocolith/trading-strategy-registry/issues/new?template=submit-strategy.yml) form.
+A bot evaluates the code with Monte-Neo, comments the result and opens the pull request for you (`tools/submission.py`,
+`.github/workflows/submission.yml`). The submitted code runs in a job with read-only permissions and no secrets; the job
+that comments and opens the pull request never runs it.
+
+**By hand (baskets, cross-sectional ideas, other markets):** follow the steps below and open a pull request.
 
 ## Rules
 

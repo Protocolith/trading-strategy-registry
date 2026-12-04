@@ -1,0 +1,92 @@
+name: Submit a strategy
+description: Add your strategy to the catalog. A bot evaluates it with Monte-Neo and opens a pull request; no git needed.
+title: "Strategy: <name>"
+labels: [strategy-submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **How it works.** When you open this issue, the bot records the SHA-256 of your code and the time (your
+        pre-registration), downloads public data, runs your `signal(df)` through Monte-Neo on the catalog windows and
+        comments the verdict, the ARL and the warnings. Then it opens a pull request that adds the strategy; a maintainer
+        merges it with one click. Failures are published like successes. Edit the issue to fix a problem: the bot runs again.
+
+        **Version 1 accepts** one instrument, daily bars: an ETF (Yahoo adjusted bars) or a Binance spot USDT pair.
+        Windows: ETFs discovery before 2015, validation 2015-2020; crypto discovery 2017-08..2020-12, validation 2021-2024.
+        Costs: ETFs 1 + 2 bps, crypto 10 + 5 bps per side.
+
+        **Your code** defines `signal(df)`: `df` has columns `timestamp, open, high, low, close, volume`, one row per day,
+        and only data up to that bar. Return one position per row: `1` long, `0` flat, `-1` short (or a weight between).
+        Use only `numpy`, `pandas` and `math`; no files, no network. Fix your parameters inside the code.
+
+        Example:
+        ```python
+        import numpy as np
+        import pandas as pd
+
+        def signal(df: pd.DataFrame) -> np.ndarray:
+            sma = df["close"].rolling(200).mean()
+            return np.where(df["close"] > sma, 1.0, 0.0)
+        ```
+  - type: input
+    id: name
+    attributes: {label: Strategy name, placeholder: "200-day trend filter on QQQ"}
+    validations: {required: true}
+  - type: input
+    id: author
+    attributes: {label: Author name (as it should appear), description: "Shown in the record and, at ARL above 5, in Special thanks."}
+    validations: {required: true}
+  - type: input
+    id: link
+    attributes: {label: Author link (optional), placeholder: "https://github.com/you or https://www.linkedin.com/in/you"}
+  - type: dropdown
+    id: market
+    attributes:
+      label: Market
+      options: ["ETF, daily (Yahoo adjusted bars)", "Crypto spot, daily (Binance)"]
+    validations: {required: true}
+  - type: input
+    id: instrument
+    attributes: {label: Instrument, description: "One ticker: an ETF such as SPY, QQQ, TLT, GLD, or a Binance pair such as BTCUSDT.", placeholder: SPY}
+    validations: {required: true}
+  - type: dropdown
+    id: side
+    attributes:
+      label: Position style
+      options: ["Long or flat", "Long or short"]
+    validations: {required: true}
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: ["Trend / time-series momentum (TSM)", "Mean reversion (MR)", "Seasonality / calendar (SEA)", "Volatility timing (VOL)", "Other single-asset rule (OTH)"]
+    validations: {required: true}
+  - type: input
+    id: trials
+    attributes:
+      label: Variants tried (n_trials)
+      description: "Every parameter set and idea variant you tried before this one, discarded ones included. Be honest: the ARL charges for it."
+      placeholder: "12"
+    validations: {required: true}
+  - type: textarea
+    id: hypothesis
+    attributes: {label: Hypothesis and reference, description: "Why should it work? Paper, book or source if any."}
+    validations: {required: true}
+  - type: textarea
+    id: code
+    attributes:
+      label: Strategy code (strategy.py)
+      description: "Paste the whole file. It is published under the MIT licence."
+      render: python
+    validations: {required: true}
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: I publish this code under the MIT licence and I have the right to.
+          required: true
+        - label: The number of variants tried is honest, and I will not change the code after submitting (a change is a new submission).
+          required: true
+        - label: This is research material, not investment advice.
+          required: true
