@@ -52,7 +52,15 @@ def build() -> dict:
         })
     return {"schema": "registry-index/1", "repository": "https://github.com/Protocolith/trading-strategy-registry",
             "raw_base": "https://raw.githubusercontent.com/Protocolith/trading-strategy-registry/main/",
-            "ledger_head": ledger[-1]["hash"] if ledger else None, "records": entries}
+            "ledger_head": ledger[-1]["hash"] if ledger else None, "records": entries, "pipeline": pipeline()}
+
+
+def pipeline() -> dict:
+    """Files `monte-neo registry try` downloads to re-run any record (tools/reproduce.py and what it imports), with SHA-256."""
+    paths = [ROOT / "tools" / "reproduce.py", ROOT / "reproduce" / "manifest.json"]
+    paths += sorted(p for p in (ROOT / "reproduce" / "lab").iterdir() if p.suffix in (".py", ".json"))
+    paths += sorted(p for p in (ROOT / "strategies" / "_common").iterdir() if p.suffix in (".py", ".json"))
+    return {"entry": "tools/reproduce.py", "files": {str(p.relative_to(ROOT)): sha(p) for p in paths}}
 
 
 def main() -> int:

@@ -1,5 +1,23 @@
 {
  "ledger_head": "b93b778d6d9f1ae13897ec6f4757cb4d758bf92bbac9a8e42178a4e19b09651c",
+ "pipeline": {
+  "entry": "tools/reproduce.py",
+  "files": {
+   "reproduce/lab/book_verify.py": "a4338ad250853b4b03ec475ae1e52a0e96cd1e356259447904f5dd0390bc7e29",
+   "reproduce/lab/data_breaks.json": "a14162efa21208135987e3a234d501dd8bcc9655513f086389949b4f2f95806d",
+   "reproduce/lab/etf_ohlcv.py": "f83412f8b1c6feed57ac73addb07abcc221100d19223ca6ff612867d1d6e563e",
+   "reproduce/lab/fetch_data.py": "346d0b4caeb60dd7498d1a271b7c2be65545048a4f942010fa3aac649479ed71",
+   "reproduce/lab/labcore.py": "783e736bcc4b9acef89d8235d37ae2f7fdec5341a93b7fbcc4f489babf2f5373",
+   "reproduce/lab/labecon.py": "7d2f8822355d3afe994370317915a33980252574ddaac460cbf6e2d3976dff6b",
+   "reproduce/lab/labstages.py": "d7520aee1ecdbb45252e926fd934ca4c4546806e08219a111d987a1535885a23",
+   "reproduce/manifest.json": "f7d6744c1fb039b338e058c359f4a7479aec5a66ddea237bf91c78a345b839a0",
+   "strategies/_common/binance_costs.py": "98e327653b797de402afc2a52646fc4fa1db360b6dd16158d2aac53fc8d4ca5f",
+   "strategies/_common/perp_book.py": "28cda0aa6f11b334314c682cb13238b5db358c74b579813eda6005d663ed3fed",
+   "strategies/_common/signals.py": "ba4b20d76b1c61f598bdb44e0ba8ba1971ddfddaca5873af128037265df86f16",
+   "strategies/_common/wide_universe.json": "0e9a5ac68279553e10454816b26e483562f5d535489bb49efd58a724f98d09eb",
+   "tools/reproduce.py": "03bf66c848511d22940e37ab043a243b2e7b2603b9c878ffb70d8aaa9d951fc0"
+  }
+ },
  "raw_base": "https://raw.githubusercontent.com/Protocolith/trading-strategy-registry/main/",
  "records": [
   {
