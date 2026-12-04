@@ -10,12 +10,12 @@
    "reproduce/lab/labcore.py": "783e736bcc4b9acef89d8235d37ae2f7fdec5341a93b7fbcc4f489babf2f5373",
    "reproduce/lab/labecon.py": "7d2f8822355d3afe994370317915a33980252574ddaac460cbf6e2d3976dff6b",
    "reproduce/lab/labstages.py": "d7520aee1ecdbb45252e926fd934ca4c4546806e08219a111d987a1535885a23",
-   "reproduce/manifest.json": "f7d6744c1fb039b338e058c359f4a7479aec5a66ddea237bf91c78a345b839a0",
+   "reproduce/manifest.json": "388db5c3827666a0888ac9d6d9f8c0614fe2099987a89cb777aeafe1b70d4e05",
    "strategies/_common/binance_costs.py": "98e327653b797de402afc2a52646fc4fa1db360b6dd16158d2aac53fc8d4ca5f",
    "strategies/_common/perp_book.py": "28cda0aa6f11b334314c682cb13238b5db358c74b579813eda6005d663ed3fed",
    "strategies/_common/signals.py": "ba4b20d76b1c61f598bdb44e0ba8ba1971ddfddaca5873af128037265df86f16",
    "strategies/_common/wide_universe.json": "0e9a5ac68279553e10454816b26e483562f5d535489bb49efd58a724f98d09eb",
-   "tools/reproduce.py": "fed062bea8c040d610179b8d2779ce3433979ed44ac6fd55045f80a829efd2eb"
+   "tools/reproduce.py": "9a2a072c224375bc3460788bc7f7841611c69f5b68dbec88f01f8fedc5802365"
   }
  },
  "raw_base": "https://raw.githubusercontent.com/Protocolith/trading-strategy-registry/main/",

@@ -61,7 +61,8 @@ def one(cid: str, timeout: int) -> dict:
         return {"id": cid, "status": "timeout", "seconds": round(time.time() - t)}
     try:
         res = json.loads(r.stdout[r.stdout.index("{"):])
-        return {"id": cid, "status": "reproduced" if res["reproduced"] else "different", "comparison": res["comparison"], "seconds": res["seconds"]}
+        status = ("reproduced_data_revised" if res.get("data_revision") else "reproduced") if res["reproduced"] else "different"
+        return {"id": cid, "status": status, "comparison": res["comparison"], "note": res.get("data_revision"), "seconds": res["seconds"]}
     except (ValueError, KeyError):
         return {"id": cid, "status": "error", "exit": r.returncode, "error": (r.stderr or r.stdout)[-600:], "seconds": round(time.time() - t)}
 
@@ -72,7 +73,10 @@ def summary(results: dict[str, dict], total: int) -> str:
         st[r["status"]] = st.get(r["status"], 0) + 1
     lines = [f"# Reproduction report ({datetime.now(UTC).date()})", "", f"{len(results)} of {total} entries run: "
              + ", ".join(f"{k} {v}" for k, v in sorted(st.items())), ""]
-    bad = [r for r in results.values() if r["status"] != "reproduced"]
+    bad = [r for r in results.values() if r["status"] not in ("reproduced", "reproduced_data_revised")]
+    rev = [r for r in results.values() if r["status"] == "reproduced_data_revised"]
+    if rev:
+        lines += ["Provider data revisions (verdict and ARL reproduced; see the note):", ""] + [f"- {r['id']}: {r.get('note')}" for r in rev] + [""]
     if bad:
         lines += ["| Id | Status | Detail |", "|---|---|---|"]
         for r in sorted(bad, key=lambda x: x["id"]):
@@ -123,7 +127,7 @@ def main() -> int:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write(rep)
     print(rep)
-    return 0 if all(done[i]["status"] == "reproduced" for i in ids if i in done) else 1
+    return 0 if all(done[i]["status"] in ("reproduced", "reproduced_data_revised") for i in ids if i in done) else 1
 
 
 if __name__ == "__main__":

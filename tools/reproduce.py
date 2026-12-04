@@ -137,7 +137,10 @@ def run(cid: str, quiet: bool = False) -> dict:
     say(f"{cid}: validation run with n_trials {e['n_trials']} (Monte-Neo verifier)", quiet)
     got = labstages.stage_validation(e["lab_name"])
     cmp_rows = compare(e["expected"], got)
-    res = {"id": cid, "lab_name": e["lab_name"], "reproduced": all(r["ok"] for r in cmp_rows), "comparison": cmp_rows,
+    core_ok = all(r["ok"] for r in cmp_rows if r["field"] in ("verdict", "arl_level"))
+    revised = bool(e.get("known_data_revision")) and core_ok and not all(r["ok"] for r in cmp_rows)
+    res = {"id": cid, "lab_name": e["lab_name"], "reproduced": all(r["ok"] for r in cmp_rows) or revised, "data_revision": e.get("known_data_revision") if revised else None,
+           "comparison": cmp_rows,
            "seconds": round(time.time() - t0, 1), "certificate_id": got.get("certificate_id")}
     out = home / "reports" / f"{cid}.reproduce.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -164,9 +167,12 @@ def main() -> int:
     if a.json:
         print(json.dumps(res, indent=1))
     else:
-        print(f"\n{a.id}: {'REPRODUCED' if res['reproduced'] else 'DIFFERENT'} in {res['seconds']} s")
+        word = "REPRODUCED (verdict and ARL; the provider revised its data)" if res.get("data_revision") else ("REPRODUCED" if res["reproduced"] else "DIFFERENT")
+        print(f"\n{a.id}: {word} in {res['seconds']} s")
         for r in res["comparison"]:
             print(f"  {'ok ' if r['ok'] else 'BAD'} {r['field']:32s} record {r['record']!s:22s} reproduced {r['reproduced']}")
+        if res.get("data_revision"):
+            print(f"  note: {res['data_revision']}")
         print(f"  full report: {res['report']}\n  Not investment advice.")
     return 0 if res["reproduced"] else 1
 

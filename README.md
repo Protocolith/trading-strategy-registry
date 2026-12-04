@@ -38,6 +38,8 @@ It downloads the public data (Yahoo for ETFs, data.binance.vision for crypto), r
 pipeline and Monte-Neo version as the original run, and prints the verdict, ARL and Sharpe next to the record's numbers.
 A single-asset strategy takes about a minute. A cross-sectional crypto strategy over the wide universe downloads the history
 of several hundred coins the first time (cached after that). `uv run tools/reproduce.py --list` prints every id.
+Data providers sometimes revise history (Yahoo revised the DBC volumes, for example). The record keeps the original
+result; when a revision moves a number, the tool says so and the verdict and ARL are still compared.
 
 **No install at all:** fork the repository, open *Actions → Reproduce a strategy → Run workflow*, type an id. GitHub runs it
 and shows the comparison in the job summary.

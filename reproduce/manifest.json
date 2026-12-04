@@ -929,7 +929,8 @@
     "arl_level": 3,
     "validation_net_sharpe": 0.457,
     "validation_net_sharpe_costs_x2": 0.44
-   }
+   },
+   "known_data_revision": "Yahoo revised the DBC volume history after the record was made (prices unchanged). Volume enters the capacity and impact costs, so the Sharpe moves (0.457 -> about 0.40); verdict and ARL are unchanged. With the original data it reproduces exactly."
   },
   "MN-TSM-ETF-002": {
    "lab_name": "r6_donchian_fxa",
