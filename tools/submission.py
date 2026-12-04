@@ -267,7 +267,7 @@ def comment(sub: dict, res: dict, cid: str | None = None) -> str:
     table = "\n".join(f"| {k} | {v} |" for k, v in rows)
     bad = [c for c in res.get("checks", []) if c["status"] in ("fail", "warn")]
     checks = "\n".join(f"- {c['status']}: {c['id']}: {c['summary']}" for c in bad[:10]) or "- none"
-    tail = (f"\n\nThe bot opened a pull request that adds it as **{cid}**; a maintainer merges it with one click." if cid else "")
+    tail = (f"\n\nThe bot prepared it as **{cid}** (branch `submission/issue-{sub['issue']}`); a maintainer merges it with one click." if cid else "")
     return (f"Evaluated by Monte-Neo on the catalog windows with your declared n_trials.\n\n| | |\n|---|---|\n{table}\n\n**Warnings and failures:**\n{checks}{tail}\n\n"
             "Failures are published like successes. A level above ARL 5 needs a forward record after this submission. *Not investment advice.*")
 

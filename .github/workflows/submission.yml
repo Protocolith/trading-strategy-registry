@@ -81,9 +81,15 @@ jobs:
             git commit -q -m "Submission from issue #$NUMBER: $cid"
             git push -q --force origin "$branch"
             if ! gh pr view "$branch" >/dev/null 2>&1; then
+              # Needs "Allow GitHub Actions to create and approve pull requests" (organization and repository settings).
+              # Without it the branch is still pushed and the comment carries a one-click link to open the pull request.
               gh pr create --head "$branch" --base main --title "Add $cid (submission from issue #$NUMBER)" \
-                --body "Adds **$cid**, evaluated by the submission bot. Closes #$NUMBER. Merge to publish it. Not investment advice."
+                --body "Adds **$cid**, evaluated by the submission bot. Closes #$NUMBER. Merge to publish it. Not investment advice." \
+                || echo "https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1" > out/pr_link.txt
             fi
           fi
           python3 tools/submission.py comment --sub out/sub.json --result out/result.json --cid "$cid" > out/comment.md
+          if [ -f out/pr_link.txt ]; then
+            printf '\n\nMaintainer: open the pull request with one click: %s\n' "$(cat out/pr_link.txt)" >> out/comment.md
+          fi
           gh issue comment "$NUMBER" --body-file out/comment.md
