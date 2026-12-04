@@ -2,13 +2,25 @@
  "catalog_id": "MN-CAR-CRY-003",
  "name": "Funding crowding: short coins with the highest trailing perpetual funding, long the lowest (BTC-hedged)",
  "rules": {
-  "universe": "BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, XRPUSDT, ADAUSDT, LTCUSDT, LINKUSDT, DOGEUSDT, DOTUSDT, AVAXUSDT, ATOMUSDT",
-  "family": "carry_signal",
   "title": "Funding crowding: short coins with the highest trailing perpetual funding, long the lowest (BTC-hedged)",
-  "execution": "daily bars; fills at the next close; per-coin Binance fees and spread (VIP0)",
+  "family": "carry_signal",
+  "universe": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "SOLUSDT",
+   "XRPUSDT",
+   "ADAUSDT",
+   "LTCUSDT",
+   "LINKUSDT",
+   "DOGEUSDT",
+   "DOTUSDT",
+   "AVAXUSDT",
+   "ATOMUSDT"
+  ],
   "portfolio": "long_short",
-  "hedge_btc": true,
-  "horizon": 7
+  "horizon": 7,
+  "hedge_btc": true
  },
  "params": {
   "lookback": 14,
@@ -21,18 +33,30 @@
    ]
   }
  },
- "public_code": {
-  "repository": "https://github.com/NeoZorK/Monte-Neo",
-  "ref": "v0.57.0",
-  "path": "examples/strategies/r3_funding_crowding/strategy.py",
-  "sha256": "89067244fd63ab9e93bc0e37b75498cf499bc640b34728cede27b2b3e9a72e35",
+ "code": {
+  "path": "strategies/MN-CAR-CRY-003/strategy.py",
+  "sha256": "47fe009c37739131b71de7ac94c0c718b5acb01fc0d94929828104b2d11946ba",
   "license": "MIT",
-  "note": "not copied into this registry; key is public_code (not code) because the file lives in Monte-Neo"
+  "interfaces": [
+   "scores"
+  ]
  },
  "data": {
-  "source": "binance-vision (data.binance.vision)",
-  "start": "2017-08-17",
-  "end": "2024-12-31",
-  "manifest_sha256": "4716aa00d399808174cb451e20ef4464a768272d37bf696a4eff532440355576"
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-CAR-CRY-003",
+  "lab_name": "r3_funding_crowding",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
  }
 }

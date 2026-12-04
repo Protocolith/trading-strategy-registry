@@ -1,0 +1,68 @@
+{
+ "catalog_id": "MN-XSM-ETF-011",
+ "name": "xs_resmom ASSET16 (ETF daily)",
+ "rules": {
+  "title": "xs_resmom ASSET16 (ETF daily)",
+  "family": "xs_resmom",
+  "universe": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "EFA",
+   "EEM",
+   "TLT",
+   "IEF",
+   "SHY",
+   "LQD",
+   "HYG",
+   "GLD",
+   "SLV",
+   "DBC",
+   "USO",
+   "UUP",
+   "VNQ"
+  ],
+  "portfolio": "long_short",
+  "horizon": 21,
+  "hedge_btc": false
+ },
+ "params": {
+  "lookback": 252,
+  "skip": 21,
+  "horizon": 21,
+  "grid_checked": {
+   "lookback": [
+    252
+   ],
+   "skip": [
+    21
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-XSM-ETF-011/strategy.py",
+  "sha256": "c9d03f3cd5d441a3bf1c3cd61c4c49efe59db14c81ee3c8713364aff4dd3520b",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-XSM-ETF-011",
+  "lab_name": "r6_xs_resmom_asset16",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

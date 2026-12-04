@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-016",
+ "name": "tsmom12 EEM (ETF daily)",
+ "rules": {
+  "title": "tsmom12 EEM (ETF daily)",
+  "family": "tsmom12",
+  "asset": "EEM",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 252,
+  "grid_checked": {
+   "lookback": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-016/strategy.py",
+  "sha256": "1b893965473cb13bfcc277461f09ce87cfa6a584f32ba096f1893788360171df",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-016",
+  "lab_name": "r6_tsmom12_eem",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

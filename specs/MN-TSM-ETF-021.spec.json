@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-021",
+ "name": "tsmom12 IEF (ETF daily)",
+ "rules": {
+  "title": "tsmom12 IEF (ETF daily)",
+  "family": "tsmom12",
+  "asset": "IEF",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 252,
+  "grid_checked": {
+   "lookback": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-021/strategy.py",
+  "sha256": "2cc309e37851066b534c40da351b153b375ee01cb7b0a86fb159f9b9d6779c94",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-021",
+  "lab_name": "r6_tsmom12_ief",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-VOL-ETF-001",
+ "name": "lowvolreg EEM (ETF daily)",
+ "rules": {
+  "title": "lowvolreg EEM (ETF daily)",
+  "family": "lowvolreg",
+  "asset": "EEM",
+  "side": "long_flat"
+ },
+ "params": {
+  "short": 20,
+  "long": 252,
+  "grid_checked": {
+   "short": [
+    20
+   ],
+   "long": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-VOL-ETF-001/strategy.py",
+  "sha256": "e56cfa31aef5019ade88780f0065fd7f66e9194204fe5dc5170e4198c03ca1dd",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-VOL-ETF-001",
+  "lab_name": "r6_lowvolreg_eem",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

@@ -15,7 +15,7 @@
   "preregistration_sha256": "8ffde117e2b7be68e2b68cffd7697a8442c2ba50251873520d8fdc77198100d5",
   "data_manifest_sha256": "4716aa00d399808174cb451e20ef4464a768272d37bf696a4eff532440355576",
   "spec_sha256": null,
-  "n_trials": 164,
+  "n_trials": 6881,
   "splits": {
    "discovery": "2017-08..2020-12",
    "validation": "2021-01..2024-12",
@@ -25,24 +25,28 @@
  },
  "evaluation": {
   "verifier": "monte-neo",
-  "verifier_version": "0.57.0",
+  "verifier_version": "0.57.1",
   "arl_rules_version": "arl-rules/2",
   "verdict": "NEEDS_MORE_EVIDENCE",
   "arl_level": 3,
   "arl_depth": 0,
-  "certificate_id": "247c24a045f454d5",
+  "certificate_id": "ae032c10a7c11547",
   "metrics": {
    "validation_net_sharpe": 1.202,
-   "validation_deflated_sharpe": 0.407,
+   "validation_net_sharpe_costs_x2": 1.167,
+   "validation_deflated_sharpe": 0.139,
    "validation_max_drawdown": -0.408,
+   "validation_total_return": 2.94,
    "validation_beta_btc": 0.108,
-   "validation_beta_share_btc": 0.039,
    "validation_alpha_t_vs_btc": 2.14,
    "btc_buy_and_hold_sharpe": 0.782,
-   "validation_net_sharpe_costs_x2": 1.167,
    "discovery_net_sharpe": 0.414,
    "discovery_net_sharpe_costs_x2": 0.376,
    "validation_by_year_net_sharpe": {
+    "2017": 1.09,
+    "2018": -0.85,
+    "2019": 1.92,
+    "2020": 0.85,
     "2021": 1.3,
     "2022": 1.34,
     "2023": 0.98,
@@ -51,21 +55,21 @@
   },
   "gate": {
    "name": "Strategy Lab validation gate",
-   "criteria": "not REJECT, positive net Sharpe also at doubled costs",
+   "criteria": "not REJECT, positive edge, positive net Sharpe also at doubled costs",
    "passed": true
   }
  },
- "outcome_summary": "NEEDS_MORE_EVIDENCE, ARL 3: validation net Sharpe 1.20 (1.17 at doubled costs, max drawdown -41 %) against 0.78 for BTC buy and hold; passed the lab validation gate, this is not a holdout result, the holdout was not opened. Not investment advice.",
+ "outcome_summary": "NEEDS_MORE_EVIDENCE, ARL 3: validation net Sharpe 1.20 (1.17 at doubled costs, max drawdown 41 %) against 0.78 for BTC buy and hold; passed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
  "notes": {
   "planned_trials_at_preregistration": 98,
   "preregistered_at": "2026-11-08T16:58:40.193762+00:00",
-  "validated_at": "2026-11-26T12:57:16+00:00",
+  "validated_at": "2026-11-26T22:23:22+00:00",
   "arl_provisional": true,
-  "n_trials_basis": "n_trials 164 is the Strategy Lab total used by the validation run; the pre-registration declared the planned_trials above",
-  "validation_run": "Monte-Neo v0.57.0 re-validation of the whole lab; discovery and validation windows only",
-  "evaluated_code": "the public strategy.py differs from the file evaluated in the lab only in its docstring (author line) and blank lines",
+  "arl_summary": "ARL 3/9 — blocked at 4: the signal predicts (timing_significance, selection_adjusted_sharpe)",
+  "n_trials_basis": "6881: every variant the Strategy Lab tried in all rounds, screened search variants included (conservative)",
   "data_note": "daily bars, fills at the next close, per-coin Binance fees + spread (VIP0), no funding on perpetual shorts, survivors-only universe",
-  "return_source": "low-beta characteristic"
+  "evaluated_code": "the published strategy.py differs from the evaluated file only in its docstring author line",
+  "reproduce": "uv run tools/reproduce.py MN-FAC-CRY-001"
  },
  "license": "CC-BY-4.0"
 }

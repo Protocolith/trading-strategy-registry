@@ -1,0 +1,16 @@
+{
+ "schema": "strategy-lab-data-breaks/1",
+ "created": "2026-11-26",
+ "rule": "A series is split at a break into two instruments: SYMBOL ends at last_before (treated as delisted: it stops trading, which the survivorship check needs to see) and SYMBOL__2 starts at resumes (a new listing). No return is ever computed across a break. Breaks were found by a mechanical scan of all 443 spot series (calendar gap > 7 days or a one-bar move above +300%), not by looking at strategy results; DOGE 2021-01-28 (+390%) and other moves without a gap were checked and kept as real market moves.",
+ "breaks": {
+  "LUNAUSDT":  {"last_before": "2022-05-13", "resumes": "2022-05-31", "why": "Terra collapse; the new LUNA (Terra 2.0) was listed under the same symbol: x177399 splice"},
+  "COCOSUSDT": {"last_before": "2021-01-19", "resumes": "2021-01-23", "why": "token swap / redenomination: x1294 jump"},
+  "DREPUSDT":  {"last_before": "2021-03-29", "resumes": "2021-04-02", "why": "token swap / redenomination: x107 jump"},
+  "FTTUSDT":   {"last_before": "2022-11-15", "resumes": "2023-09-22", "why": "FTX collapse: trading halted 311 days"},
+  "CVCUSDT":   {"last_before": "2022-12-09", "resumes": "2023-05-12", "why": "trading halted 154 days"},
+  "KEYUSDT":   {"last_before": "2023-02-10", "resumes": "2023-03-10", "why": "trading halted 28 days"},
+  "NBTUSDT":   {"last_before": "2022-09-11", "resumes": "2022-10-01", "why": "trading halted 20 days"},
+  "VIDTUSDT":  {"last_before": "2022-10-31", "resumes": "2022-11-09", "why": "9-day halt with a -95% gap (token migration)"},
+  "VENUSDT":   {"last_before": "2018-07-23", "resumes": "2018-10-19", "why": "VEN migrated to VET; stub series afterwards"}
+ }
+}

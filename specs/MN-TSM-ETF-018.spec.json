@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-018",
+ "name": "tsmom12 FXE (ETF daily)",
+ "rules": {
+  "title": "tsmom12 FXE (ETF daily)",
+  "family": "tsmom12",
+  "asset": "FXE",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 252,
+  "grid_checked": {
+   "lookback": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-018/strategy.py",
+  "sha256": "8db4038973de55605460496afb4bc9a9351a8780cb3221fd92ee21b390c156c6",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-018",
+  "lab_name": "r6_tsmom12_fxe",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

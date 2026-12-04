@@ -1,0 +1,47 @@
+{
+ "catalog_id": "MN-MAC-ETF-002",
+ "name": "credit HYG (ETF daily)",
+ "rules": {
+  "title": "credit HYG (ETF daily)",
+  "family": "credit",
+  "asset": "HYG",
+  "feeds": [
+   "IEF"
+  ],
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 50,
+  "grid_checked": {
+   "window": [
+    50
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MAC-ETF-002/strategy.py",
+  "sha256": "64c97b8eb8180376523b23b52447e93dde02182620a9d17d7c3917f37823ea81",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MAC-ETF-002",
+  "lab_name": "r6_credit_hyg",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

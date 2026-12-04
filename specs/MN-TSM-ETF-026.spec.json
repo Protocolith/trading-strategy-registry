@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-026",
+ "name": "tsmom12 VNQ (ETF daily)",
+ "rules": {
+  "title": "tsmom12 VNQ (ETF daily)",
+  "family": "tsmom12",
+  "asset": "VNQ",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 252,
+  "grid_checked": {
+   "lookback": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-026/strategy.py",
+  "sha256": "3634f6cfc0403d9bb9d2e74ddd993973d9b2f56bb960148949c7da34d3cff4cd",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-026",
+  "lab_name": "r6_tsmom12_vnq",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

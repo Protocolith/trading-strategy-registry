@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-MR-ETF-016",
+ "name": "rev5 TLT (ETF daily)",
+ "rules": {
+  "title": "rev5 TLT (ETF daily)",
+  "family": "rev5",
+  "asset": "TLT",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 5,
+  "hold": 5,
+  "grid_checked": {
+   "lookback": [
+    5
+   ],
+   "hold": [
+    5
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-016/strategy.py",
+  "sha256": "d7931ebc1aa0e22998283a9e8a4ed1482ba72e728f9282bf4aff3f6925485ef4",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-016",
+  "lab_name": "r6_rev5_tlt",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

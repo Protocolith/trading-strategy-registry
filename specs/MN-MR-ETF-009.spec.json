@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-MR-ETF-009",
+ "name": "ibs QQQ (ETF daily)",
+ "rules": {
+  "title": "ibs QQQ (ETF daily)",
+  "family": "ibs",
+  "asset": "QQQ",
+  "side": "long_flat"
+ },
+ "params": {
+  "entry": 0.2,
+  "grid_checked": {
+   "entry": [
+    0.2
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-009/strategy.py",
+  "sha256": "e961f446a1c784e1fe71ab8071e15a92fff33d6dc48465243607878b756e9daf",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-009",
+  "lab_name": "r6_ibs_qqq",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

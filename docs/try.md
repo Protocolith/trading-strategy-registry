@@ -1,6 +1,10 @@
 # Try a registry strategy yourself
 
 This page takes you from nothing to a running demo forward record of a public strategy. Every command is copy-paste.
+
+**Reproduce any record (all asset classes):** `uv run tools/reproduce.py <id>` from a clone of this repository, or
+*Actions -> Reproduce a strategy* in your fork (see the README). The steps below use the Monte-Neo `registry` commands,
+which work for single-asset Binance spot strategies with a `try` section in their spec (for example MN-TSM-CRY-002).
 **Not investment advice:** the records are research examples, many of them failed on purpose of being honest.
 
 ## 1. Install Monte-Neo
@@ -18,8 +22,8 @@ monte-neo registry list --deployable    # only those that can run on the Binance
 monte-neo registry show MN-TSM-CRY-002  # rules, verdict, ARL, the gate and why it passed or failed
 ```
 
-A record is **importable** when its author published code in `strategies/<id>/strategy.py`; records without code show
-their rules and evaluation only (some strategies are proprietary: only their protocol hashes and results are public).
+A record is **importable** when its code is in `strategies/<id>/strategy.py`: every strategy of the catalog except the
+multi-asset book MN-ALC-MLT-001, which is a returns-only record.
 
 ## 3. Import it, with proof that it is the evaluated code
 
@@ -62,8 +66,6 @@ store them with `monte-neo deploy keys`, and use `--mode testnet`. Real money is
 
 ## 7. Add your own strategy
 
-Open a pull request with `specs/<id>.spec.json`, `records/<id>.json` and, to make it importable,
-`strategies/<id>/strategy.py` with `signal(df)` and, for deployment, `target_weights(closes_by_symbol)`. See
-[CONTRIBUTING.md](../CONTRIBUTING.md).
+See [CONTRIBUTING.md](../CONTRIBUTING.md): code, card, pre-registration, certificate, pull request.
 
-If this helped you, please star [Monte-Neo](https://github.com/NeoZorK/Monte-Neo) on GitHub.
+If this helped you, please star this repository and [Monte-Neo](https://github.com/NeoZorK/Monte-Neo) on GitHub.

@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-TSM-ETF-001",
+ "name": "donchian DBC (ETF daily)",
+ "rules": {
+  "title": "donchian DBC (ETF daily)",
+  "family": "donchian",
+  "asset": "DBC",
+  "side": "long_short"
+ },
+ "params": {
+  "entry": 55,
+  "exit": 20,
+  "grid_checked": {
+   "entry": [
+    55
+   ],
+   "exit": [
+    20
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-001/strategy.py",
+  "sha256": "145b410e5ef9026f4882c7909b4758faf9721ce7a62c59443680575e3006ad2e",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-001",
+  "lab_name": "r6_donchian_dbc",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

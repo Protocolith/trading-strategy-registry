@@ -1,0 +1,75 @@
+{
+ "catalog_id": "MN-SA-CRY-003",
+ "name": "Pairs basket: six rolling-hedge spreads on perpetuals, equal risk",
+ "rules": {
+  "title": "Pairs basket: six rolling-hedge spreads on perpetuals, equal risk",
+  "family": "pairs",
+  "data": {
+   "perp": [
+    "ADAUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+   ],
+   "fund": [
+    "ADAUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+   ]
+  },
+  "structure": "MN"
+ },
+ "params": {
+  "window": 90,
+  "entry": 2.0,
+  "exit": 0.5,
+  "stop": 4.0,
+  "grid_checked": {
+   "window": [
+    60,
+    90,
+    120
+   ],
+   "entry": [
+    1.5,
+    2.0,
+    2.5
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-SA-CRY-003/strategy.py",
+  "sha256": "f5ab3b65bb4169a7ff64aa13668d287a9a6d1de6d198f8101f97d26fb8ab6654",
+  "license": "MIT",
+  "interfaces": [
+   "returns"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-SA-CRY-003",
+  "lab_name": "r5_pairs_basket",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

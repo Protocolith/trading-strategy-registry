@@ -2,10 +2,9 @@
  "catalog_id": "MN-TSM-CRY-005",
  "name": "Time-series momentum, BTC",
  "rules": {
-  "universe": "spot_BTCUSDT",
-  "family": "trend",
   "title": "Time-series momentum, BTC",
-  "execution": "daily bars; fills at the next close; per-coin Binance fees and spread (VIP0)"
+  "family": "trend",
+  "asset": "spot_BTCUSDT"
  },
  "params": {
   "lookback": 90,
@@ -18,18 +17,30 @@
    ]
   }
  },
- "public_code": {
-  "repository": "https://github.com/NeoZorK/Monte-Neo",
-  "ref": "v0.57.0",
-  "path": "examples/strategies/tsmom_btc/strategy.py",
-  "sha256": "2636b47d501d7391972ac67b7664d6d640641509f9db205abf8c84b83f579eff",
+ "code": {
+  "path": "strategies/MN-TSM-CRY-005/strategy.py",
+  "sha256": "41312198d236993c872075ec245db996e6b8a339a1fd32ae08bbba38fe8e39af",
   "license": "MIT",
-  "note": "not copied into this registry; key is public_code (not code) because the file lives in Monte-Neo"
+  "interfaces": [
+   "signal"
+  ]
  },
  "data": {
-  "source": "binance-vision (data.binance.vision)",
-  "start": "2017-08-17",
-  "end": "2024-12-31",
-  "manifest_sha256": "4716aa00d399808174cb451e20ef4464a768272d37bf696a4eff532440355576"
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-CRY-005",
+  "lab_name": "tsmom_btc",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
  }
 }

@@ -1,0 +1,68 @@
+{
+ "catalog_id": "MN-XSM-ETF-002",
+ "name": "xs_52wh COUNTRY20 (ETF daily)",
+ "rules": {
+  "title": "xs_52wh COUNTRY20 (ETF daily)",
+  "family": "xs_52wh",
+  "universe": [
+   "EWA",
+   "EWC",
+   "EWD",
+   "EWG",
+   "EWH",
+   "EWI",
+   "EWJ",
+   "EWK",
+   "EWL",
+   "EWM",
+   "EWN",
+   "EWO",
+   "EWP",
+   "EWQ",
+   "EWS",
+   "EWU",
+   "EWW",
+   "EWY",
+   "EWZ",
+   "EWT"
+  ],
+  "portfolio": "long_short",
+  "horizon": 21,
+  "hedge_btc": false
+ },
+ "params": {
+  "window": 252,
+  "horizon": 21,
+  "grid_checked": {
+   "window": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-XSM-ETF-002/strategy.py",
+  "sha256": "a9c53583460624448b4bad4e8d24f6a717b7cc0d517bc273d8eec072b8368915",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-XSM-ETF-002",
+  "lab_name": "r6_xs_52wh_country20",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

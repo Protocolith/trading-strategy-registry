@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-013",
+ "name": "sma200 SPY (ETF daily)",
+ "rules": {
+  "title": "sma200 SPY (ETF daily)",
+  "family": "sma200",
+  "asset": "SPY",
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 200,
+  "grid_checked": {
+   "window": [
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-013/strategy.py",
+  "sha256": "194f0991752dfbba59e91af9e9e62506b4d0c6fa85f37d1413efb70782ff39b8",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-013",
+  "lab_name": "r6_sma200_spy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

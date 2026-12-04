@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-MR-ETF-012",
+ "name": "ibs XLU (ETF daily)",
+ "rules": {
+  "title": "ibs XLU (ETF daily)",
+  "family": "ibs",
+  "asset": "XLU",
+  "side": "long_flat"
+ },
+ "params": {
+  "entry": 0.2,
+  "grid_checked": {
+   "entry": [
+    0.2
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-012/strategy.py",
+  "sha256": "ad719799914c411dd5af0d882370d96dab6e2d9a1ccb8df9aa2b7c397097ad6c",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-012",
+  "lab_name": "r6_ibs_xlu",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

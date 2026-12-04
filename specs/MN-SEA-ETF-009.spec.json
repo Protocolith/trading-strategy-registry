@@ -1,0 +1,57 @@
+{
+ "catalog_id": "MN-SEA-ETF-009",
+ "name": "xs_season SECTORS9 (ETF daily)",
+ "rules": {
+  "title": "xs_season SECTORS9 (ETF daily)",
+  "family": "xs_season",
+  "universe": [
+   "XLB",
+   "XLE",
+   "XLF",
+   "XLI",
+   "XLK",
+   "XLP",
+   "XLU",
+   "XLV",
+   "XLY"
+  ],
+  "portfolio": "long_short",
+  "horizon": 21,
+  "hedge_btc": false
+ },
+ "params": {
+  "years": 10,
+  "horizon": 21,
+  "grid_checked": {
+   "years": [
+    10
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-SEA-ETF-009/strategy.py",
+  "sha256": "2fbaa1c630cce3d3982504711952e2d0332613ac80b04cfaa6b11dc7cf150bd9",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-SEA-ETF-009",
+  "lab_name": "r6_xs_season_sectors9",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

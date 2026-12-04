@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-MR-ETF-008",
+ "name": "ibs IWM (ETF daily)",
+ "rules": {
+  "title": "ibs IWM (ETF daily)",
+  "family": "ibs",
+  "asset": "IWM",
+  "side": "long_flat"
+ },
+ "params": {
+  "entry": 0.2,
+  "grid_checked": {
+   "entry": [
+    0.2
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-008/strategy.py",
+  "sha256": "221aedbc9ab1381d34ab8fb9e051ef45efc779df05aa50ead7e683c14f745841",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-008",
+  "lab_name": "r6_ibs_iwm",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

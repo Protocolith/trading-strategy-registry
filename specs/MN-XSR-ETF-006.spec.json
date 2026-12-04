@@ -1,0 +1,57 @@
+{
+ "catalog_id": "MN-XSR-ETF-006",
+ "name": "xs_rev SECTORS9 (ETF daily)",
+ "rules": {
+  "title": "xs_rev SECTORS9 (ETF daily)",
+  "family": "xs_rev",
+  "universe": [
+   "XLB",
+   "XLE",
+   "XLF",
+   "XLI",
+   "XLK",
+   "XLP",
+   "XLU",
+   "XLV",
+   "XLY"
+  ],
+  "portfolio": "long_short",
+  "horizon": 5,
+  "hedge_btc": false
+ },
+ "params": {
+  "lookback": 5,
+  "horizon": 5,
+  "grid_checked": {
+   "lookback": [
+    5
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-XSR-ETF-006/strategy.py",
+  "sha256": "b19410f2e613ad2be859b1e6c1dae203f7a0540ce79db3fd551e5c70dd78f7dd",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-XSR-ETF-006",
+  "lab_name": "r6_xs_rev_sectors9",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

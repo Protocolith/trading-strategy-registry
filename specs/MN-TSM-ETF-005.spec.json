@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-TSM-ETF-005",
+ "name": "donchian GLD (ETF daily)",
+ "rules": {
+  "title": "donchian GLD (ETF daily)",
+  "family": "donchian",
+  "asset": "GLD",
+  "side": "long_short"
+ },
+ "params": {
+  "entry": 55,
+  "exit": 20,
+  "grid_checked": {
+   "entry": [
+    55
+   ],
+   "exit": [
+    20
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-005/strategy.py",
+  "sha256": "94aa650259aa7fc8c776dfb1607161ea03237afc74e26441c5ab17e9758bb104",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-005",
+  "lab_name": "r6_donchian_gld",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

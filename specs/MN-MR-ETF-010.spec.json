@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-MR-ETF-010",
+ "name": "ibs SPY (ETF daily)",
+ "rules": {
+  "title": "ibs SPY (ETF daily)",
+  "family": "ibs",
+  "asset": "SPY",
+  "side": "long_flat"
+ },
+ "params": {
+  "entry": 0.2,
+  "grid_checked": {
+   "entry": [
+    0.2
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-010/strategy.py",
+  "sha256": "956caa3fc20b199181fb12296094ba84e8e7d8fb68be1f480947ee1326fc0bc0",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-010",
+  "lab_name": "r6_ibs_spy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

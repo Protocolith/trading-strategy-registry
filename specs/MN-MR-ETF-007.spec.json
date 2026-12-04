@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-MR-ETF-007",
+ "name": "ibs EFA (ETF daily)",
+ "rules": {
+  "title": "ibs EFA (ETF daily)",
+  "family": "ibs",
+  "asset": "EFA",
+  "side": "long_flat"
+ },
+ "params": {
+  "entry": 0.2,
+  "grid_checked": {
+   "entry": [
+    0.2
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-007/strategy.py",
+  "sha256": "35f5fd338bc32b130cc498abb49518f7c1e8658ac6478a2d138c482f6934bebe",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-007",
+  "lab_name": "r6_ibs_efa",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

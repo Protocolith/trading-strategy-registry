@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-TSM-ETF-003",
+ "name": "donchian FXF (ETF daily)",
+ "rules": {
+  "title": "donchian FXF (ETF daily)",
+  "family": "donchian",
+  "asset": "FXF",
+  "side": "long_short"
+ },
+ "params": {
+  "entry": 55,
+  "exit": 20,
+  "grid_checked": {
+   "entry": [
+    55
+   ],
+   "exit": [
+    20
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-003/strategy.py",
+  "sha256": "6f9772015a8006acffb025744f97a043535ae6f395c0b22e7205dd5c99d6c050",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-003",
+  "lab_name": "r6_donchian_fxf",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

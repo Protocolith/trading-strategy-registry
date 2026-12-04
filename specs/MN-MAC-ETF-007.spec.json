@@ -1,0 +1,55 @@
+{
+ "catalog_id": "MN-MAC-ETF-007",
+ "name": "feedtimer SLV (ETF daily)",
+ "rules": {
+  "title": "feedtimer SLV (ETF daily)",
+  "family": "feedtimer",
+  "asset": "SLV",
+  "feeds": [
+   "UUP"
+  ],
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 200,
+  "feed": "UUP",
+  "above": false,
+  "grid_checked": {
+   "window": [
+    200
+   ],
+   "feed": [
+    "UUP"
+   ],
+   "above": [
+    false
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MAC-ETF-007/strategy.py",
+  "sha256": "8ff6f4ad42b657b0a5ed7470eff129d35f5ae9d95f6e118961edb48bfed52f9f",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MAC-ETF-007",
+  "lab_name": "r6_feedtimer_slv",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

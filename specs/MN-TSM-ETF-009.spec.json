@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-009",
+ "name": "sma200 EEM (ETF daily)",
+ "rules": {
+  "title": "sma200 EEM (ETF daily)",
+  "family": "sma200",
+  "asset": "EEM",
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 200,
+  "grid_checked": {
+   "window": [
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-009/strategy.py",
+  "sha256": "6b676387ac051d7c9e199289c84b16197770ff3ae7cca000bd7196e19bd824da",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-009",
+  "lab_name": "r6_sma200_eem",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

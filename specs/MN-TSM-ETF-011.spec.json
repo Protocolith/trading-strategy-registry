@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-011",
+ "name": "sma200 MDY (ETF daily)",
+ "rules": {
+  "title": "sma200 MDY (ETF daily)",
+  "family": "sma200",
+  "asset": "MDY",
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 200,
+  "grid_checked": {
+   "window": [
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-011/strategy.py",
+  "sha256": "cd4ddc0123c98e548d654cbbbe423826cbf3a9c2d84d42e6ae16299f6013d28e",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-011",
+  "lab_name": "r6_sma200_mdy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

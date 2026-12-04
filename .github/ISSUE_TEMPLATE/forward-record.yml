@@ -1,0 +1,30 @@
+name: Forward record (paper or demo account)
+description: Share a forward test of a catalog strategy. This is the evidence the catalog needs most.
+labels: [forward-record]
+body:
+  - type: input
+    id: id
+    attributes: {label: Catalog id}
+    validations: {required: true}
+  - type: input
+    id: venue
+    attributes: {label: Venue and account type, placeholder: "Binance spot testnet, paper account at ..., demo account at ..."}
+    validations: {required: true}
+  - type: input
+    id: start
+    attributes: {label: First day (UTC) and last day, placeholder: 2026-12-10 .. 2027-03-10}
+    validations: {required: true}
+  - type: textarea
+    id: returns
+    attributes: {label: Daily net returns (CSV date,return) or a link to them, render: text}
+    validations: {required: true}
+  - type: textarea
+    id: notes
+    attributes: {label: Deviations from the published rules (costs, fills, missed days)}
+  - type: checkboxes
+    id: honest
+    attributes:
+      label: Honesty
+      options:
+        - label: Every day of the record is included, losing days too, and the strategy code was not changed during the record.
+          required: true

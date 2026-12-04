@@ -1,0 +1,68 @@
+{
+ "catalog_id": "MN-FAC-ETF-008",
+ "name": "xs_skew COUNTRY20 (ETF daily)",
+ "rules": {
+  "title": "xs_skew COUNTRY20 (ETF daily)",
+  "family": "xs_skew",
+  "universe": [
+   "EWA",
+   "EWC",
+   "EWD",
+   "EWG",
+   "EWH",
+   "EWI",
+   "EWJ",
+   "EWK",
+   "EWL",
+   "EWM",
+   "EWN",
+   "EWO",
+   "EWP",
+   "EWQ",
+   "EWS",
+   "EWU",
+   "EWW",
+   "EWY",
+   "EWZ",
+   "EWT"
+  ],
+  "portfolio": "long_short",
+  "horizon": 21,
+  "hedge_btc": false
+ },
+ "params": {
+  "window": 63,
+  "horizon": 21,
+  "grid_checked": {
+   "window": [
+    63
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-FAC-ETF-008/strategy.py",
+  "sha256": "09936951efca97ed1ac160ca56a67750fe95305906ec22c5bdd4db6be4bc84af",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-FAC-ETF-008",
+  "lab_name": "r6_xs_skew_country20",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

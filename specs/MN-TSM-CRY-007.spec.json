@@ -1,0 +1,75 @@
+{
+ "catalog_id": "MN-TSM-CRY-007",
+ "name": "Time-series trend long/short on 12 perpetuals, inverse-volatility weights, funding paid",
+ "rules": {
+  "title": "Time-series trend long/short on 12 perpetuals, inverse-volatility weights, funding paid",
+  "family": "trend_following",
+  "data": {
+   "perp": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ],
+   "fund": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ]
+  },
+  "structure": "LS"
+ },
+ "params": {
+  "lookback": 60,
+  "grid_checked": {
+   "lookback": [
+    30,
+    60,
+    120
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-CRY-007/strategy.py",
+  "sha256": "1a45c86b1aa7ea58a97ada96e9be71908784a93c1c984263b3d310ef6e146b8f",
+  "license": "MIT",
+  "interfaces": [
+   "returns"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-CRY-007",
+  "lab_name": "r5_trend_ls_perps",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

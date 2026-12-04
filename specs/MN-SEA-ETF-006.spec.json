@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-SEA-ETF-006",
+ "name": "tom TLT (ETF daily)",
+ "rules": {
+  "title": "tom TLT (ETF daily)",
+  "family": "tom",
+  "asset": "TLT",
+  "side": "long_flat"
+ },
+ "params": {
+  "before": 1,
+  "after": 3,
+  "grid_checked": {
+   "before": [
+    1
+   ],
+   "after": [
+    3
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-SEA-ETF-006/strategy.py",
+  "sha256": "816fc6973d605c980b85b858a1c8ea2c5bd00609394ed2fa790d3ab3be6df488",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-SEA-ETF-006",
+  "lab_name": "r6_tom_tlt",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

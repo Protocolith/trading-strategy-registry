@@ -1,0 +1,55 @@
+{
+ "catalog_id": "MN-SA-CRY-002",
+ "name": "ETH/BTC relative trend: long ETH short BTC perpetual above the moving average of the ratio, the reverse below",
+ "rules": {
+  "title": "ETH/BTC relative trend: long ETH short BTC perpetual above the moving average of the ratio, the reverse below",
+  "family": "relative_value",
+  "data": {
+   "perp": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "fund": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ]
+  },
+  "structure": "MN"
+ },
+ "params": {
+  "window": 100,
+  "grid_checked": {
+   "window": [
+    50,
+    100,
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-SA-CRY-002/strategy.py",
+  "sha256": "32036b24d78b8466ebdde9807ea2e57d8c0f90fe65077b3ca63a7ac540d6f812",
+  "license": "MIT",
+  "interfaces": [
+   "returns"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-SA-CRY-002",
+  "lab_name": "r5_ethbtc_trend",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

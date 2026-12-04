@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-TSM-ETF-008",
+ "name": "donchian UUP (ETF daily)",
+ "rules": {
+  "title": "donchian UUP (ETF daily)",
+  "family": "donchian",
+  "asset": "UUP",
+  "side": "long_short"
+ },
+ "params": {
+  "entry": 55,
+  "exit": 20,
+  "grid_checked": {
+   "entry": [
+    55
+   ],
+   "exit": [
+    20
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-008/strategy.py",
+  "sha256": "94416c9604fd218c74d8e84ca42a0586c3e7981be0eb787afb7e6733e7c0e3f8",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-008",
+  "lab_name": "r6_donchian_uup",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

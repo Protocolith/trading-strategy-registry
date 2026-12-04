@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-014",
+ "name": "sma200 VNQ (ETF daily)",
+ "rules": {
+  "title": "sma200 VNQ (ETF daily)",
+  "family": "sma200",
+  "asset": "VNQ",
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 200,
+  "grid_checked": {
+   "window": [
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-014/strategy.py",
+  "sha256": "1301b8a3e8893b64d5cc2b4f672f02d8650a3d0f245b6c2c1310cd09e0ba0602",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-014",
+  "lab_name": "r6_sma200_vnq",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

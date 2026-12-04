@@ -1,0 +1,92 @@
+{
+ "schema_version": "strategy-evaluation/1",
+ "catalog_id": "MN-FAC-ETF-005",
+ "visibility": "public",
+ "taxonomy": {
+  "return_source": "lottery characteristic",
+  "signal": "lottery effect: short the largest recent daily jumps (Bali, Cakici, Whitelaw 2011)",
+  "structure": "basket",
+  "asset_class": "etf",
+  "instrument": "20 ETFs",
+  "horizon": "21 day rebalance",
+  "rules_version": "catalog-rules/1"
+ },
+ "protocol": {
+  "preregistration_sha256": "881c84a0f5b4ff828e61033449a753c5d4190aadf97463d9595f4c3b13574d46",
+  "data_manifest_sha256": null,
+  "spec_sha256": null,
+  "n_trials": 6881,
+  "splits": {
+   "discovery": "inception..2014-12",
+   "validation": "2015-01..2020-12",
+   "holdout": "none: 2021+ was already seen; the holdout is a forward record"
+  },
+  "holdout_opened": null
+ },
+ "evaluation": {
+  "verifier": "monte-neo",
+  "verifier_version": "0.57.1",
+  "arl_rules_version": "arl-rules/2",
+  "verdict": "REJECT",
+  "arl_level": 2,
+  "arl_depth": 0,
+  "certificate_id": "57f72d535b790edc",
+  "metrics": {
+   "validation_net_sharpe": -0.271,
+   "validation_net_sharpe_costs_x2": -0.344,
+   "validation_deflated_sharpe": 0.0,
+   "validation_max_drawdown": -0.146,
+   "validation_total_return": -0.081,
+   "validation_beta_spy": -0.067,
+   "validation_alpha_t_vs_spy": -0.2,
+   "spy_buy_and_hold_sharpe": 0.743,
+   "discovery_net_sharpe": -0.288,
+   "discovery_net_sharpe_costs_x2": -0.333,
+   "validation_by_year_net_sharpe": {
+    "1996": 0.54,
+    "1997": 0.92,
+    "1998": -0.09,
+    "1999": -1.6,
+    "2000": 0.29,
+    "2001": -0.85,
+    "2002": 0.82,
+    "2003": -0.65,
+    "2004": -0.46,
+    "2005": -1.52,
+    "2006": -0.56,
+    "2007": -1.42,
+    "2008": 0.66,
+    "2009": -1.76,
+    "2010": -0.1,
+    "2011": -0.44,
+    "2012": -0.49,
+    "2013": 0.28,
+    "2014": 0.11,
+    "2015": 0.19,
+    "2016": -0.66,
+    "2017": 0.17,
+    "2018": -0.66,
+    "2019": -0.37,
+    "2020": -0.35
+   }
+  },
+  "gate": {
+   "name": "Strategy Lab validation gate",
+   "criteria": "not REJECT, positive edge, positive net Sharpe also at doubled costs",
+   "passed": false
+  }
+ },
+ "outcome_summary": "Rejected by Monte-Neo (ARL 2): validation net Sharpe -0.27 (-0.34 at doubled costs, max drawdown 15 %) against 0.74 for SPY buy and hold; failed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
+ "notes": {
+  "planned_trials_at_preregistration": 269,
+  "preregistered_at": "2026-11-26T21:18:00.611426+00:00",
+  "validated_at": "2026-11-26T22:20:55+00:00",
+  "arl_provisional": true,
+  "arl_summary": "ARL 2/9 — not assessed beyond 2: it earns after costs (cost_margin (not run), cost_sensitivity (not run), market_impact (not run))",
+  "n_trials_basis": "6881: every variant the Strategy Lab tried in all rounds, screened search variants included (conservative)",
+  "data_note": "ETF round 6: daily adjusted bars, next-bar fills, 1 bps commission + 2 bps slippage per side, no short financing; 'validation' = 2015-2020, 'discovery' = before 2015; *_btc keys hold SPY buy-and-hold here",
+  "evaluated_code": "the published strategy.py differs from the evaluated file only in its docstring author line",
+  "reproduce": "uv run tools/reproduce.py MN-FAC-ETF-005"
+ },
+ "license": "CC-BY-4.0"
+}

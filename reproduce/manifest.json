@@ -1,0 +1,1848 @@
+{
+ "schema": "reproduce-manifest/1",
+ "verifier": "monte-neo==0.57.1",
+ "not_reproducible": {
+  "MN-ALC-MLT-001": "a returns-only record of a multi-asset book; its sleeves are not single strategies",
+  "MN-TSM-CRY-002": "monte-neo registry try MN-TSM-CRY-002 (its own published code and protocol)"
+ },
+ "entries": {
+  "MN-CAR-CRY-001": {
+   "lab_name": "funding_carry_basket",
+   "n_trials": 6881,
+   "title": "Funding carry: long spot / short perpetual basket",
+   "expected": {
+    "verdict": "PASS_WITH_WARNINGS",
+    "arl_level": 1,
+    "validation_net_sharpe": 5.689,
+    "validation_net_sharpe_costs_x2": null
+   }
+  },
+  "MN-CAR-CRY-002": {
+   "lab_name": "r2_carry_basket_v2",
+   "n_trials": 6881,
+   "title": "Funding carry v2: long spot / short perpetual, 12 coins, per-coin costs",
+   "expected": {
+    "verdict": "PASS_WITH_WARNINGS",
+    "arl_level": 1,
+    "validation_net_sharpe": 6.669,
+    "validation_net_sharpe_costs_x2": 4.999
+   }
+  },
+  "MN-CAR-CRY-003": {
+   "lab_name": "r3_funding_crowding",
+   "n_trials": 6881,
+   "title": "Funding crowding: short coins with the highest trailing perpetual funding, long the lowest (BTC-hedged)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.777,
+    "validation_net_sharpe_costs_x2": 0.696
+   }
+  },
+  "MN-CAR-CRY-004": {
+   "lab_name": "r5_basis_reversion",
+   "n_trials": 6881,
+   "title": "Basis reversion: long spot, short perpetual when the perpetual premium is stretched",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 1,
+    "validation_net_sharpe": -1.252,
+    "validation_net_sharpe_costs_x2": null
+   }
+  },
+  "MN-CAR-CRY-005": {
+   "lab_name": "r5_premium_xs",
+   "n_trials": 6881,
+   "title": "Perpetual premium cross-section: long the most discounted perpetuals, short the most stretched premium",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 1,
+    "validation_net_sharpe": 0.338,
+    "validation_net_sharpe_costs_x2": 0.058
+   }
+  },
+  "MN-FAC-CRY-001": {
+   "lab_name": "r3_bab_beta",
+   "n_trials": 6881,
+   "title": "Betting against beta: long low-beta, short high-beta coins (BTC-hedged)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.202,
+    "validation_net_sharpe_costs_x2": 1.167
+   }
+  },
+  "MN-FAC-CRY-002": {
+   "lab_name": "r3_max_lottery",
+   "n_trials": 6881,
+   "title": "Lottery effect: short coins with the largest recent daily jump, long the rest (BTC-hedged)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.813,
+    "validation_net_sharpe_costs_x2": -0.896
+   }
+  },
+  "MN-FAC-CRY-003": {
+   "lab_name": "r4_b1_2_67cbd4",
+   "n_trials": 6881,
+   "title": "Search candidate 67cbd439: bab {'window': 30} sign -1, top 30 liquid coins",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.781,
+    "validation_net_sharpe_costs_x2": 0.608
+   }
+  },
+  "MN-FAC-CRY-004": {
+   "lab_name": "r4_b3_8_2fbb8e",
+   "n_trials": 6881,
+   "title": "Search candidate 2fbb8ee2: bab2 {'window': 200} sign -1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.124,
+    "validation_net_sharpe_costs_x2": 1.06
+   }
+  },
+  "MN-FAC-CRY-005": {
+   "lab_name": "r4_b4_8_c36c6b",
+   "n_trials": 6881,
+   "title": "Search candidate c36c6b3e: bab {'window': 30} sign -1, top 60 liquid coins",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.537,
+    "validation_net_sharpe_costs_x2": -0.748
+   }
+  },
+  "MN-FAC-ETF-001": {
+   "lab_name": "r6_xs_lowvol_asset16",
+   "n_trials": 6881,
+   "title": "xs_lowvol ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.026,
+    "validation_net_sharpe_costs_x2": 0.023
+   }
+  },
+  "MN-FAC-ETF-002": {
+   "lab_name": "r6_xs_lowvol_country20",
+   "n_trials": 6881,
+   "title": "xs_lowvol COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.281,
+    "validation_net_sharpe_costs_x2": -0.29
+   }
+  },
+  "MN-FAC-ETF-003": {
+   "lab_name": "r6_xs_lowvol_sectors9",
+   "n_trials": 6881,
+   "title": "xs_lowvol SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.339,
+    "validation_net_sharpe_costs_x2": 0.332
+   }
+  },
+  "MN-FAC-ETF-004": {
+   "lab_name": "r6_xs_max_asset16",
+   "n_trials": 6881,
+   "title": "xs_max ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.092,
+    "validation_net_sharpe_costs_x2": -0.116
+   }
+  },
+  "MN-FAC-ETF-005": {
+   "lab_name": "r6_xs_max_country20",
+   "n_trials": 6881,
+   "title": "xs_max COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.271,
+    "validation_net_sharpe_costs_x2": -0.344
+   }
+  },
+  "MN-FAC-ETF-006": {
+   "lab_name": "r6_xs_max_sectors9",
+   "n_trials": 6881,
+   "title": "xs_max SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.092,
+    "validation_net_sharpe_costs_x2": -0.147
+   }
+  },
+  "MN-FAC-ETF-007": {
+   "lab_name": "r6_xs_skew_asset16",
+   "n_trials": 6881,
+   "title": "xs_skew ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.106,
+    "validation_net_sharpe_costs_x2": 0.071
+   }
+  },
+  "MN-FAC-ETF-008": {
+   "lab_name": "r6_xs_skew_country20",
+   "n_trials": 6881,
+   "title": "xs_skew COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.191,
+    "validation_net_sharpe_costs_x2": 0.13
+   }
+  },
+  "MN-FAC-ETF-009": {
+   "lab_name": "r6_xs_skew_sectors9",
+   "n_trials": 6881,
+   "title": "xs_skew SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.163,
+    "validation_net_sharpe_costs_x2": 0.121
+   }
+  },
+  "MN-MAC-ETF-001": {
+   "lab_name": "r6_credit_eem",
+   "n_trials": 6881,
+   "title": "credit EEM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.238,
+    "validation_net_sharpe_costs_x2": 0.199
+   }
+  },
+  "MN-MAC-ETF-002": {
+   "lab_name": "r6_credit_hyg",
+   "n_trials": 6881,
+   "title": "credit HYG (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.37,
+    "validation_net_sharpe_costs_x2": 0.239
+   }
+  },
+  "MN-MAC-ETF-003": {
+   "lab_name": "r6_credit_iwm",
+   "n_trials": 6881,
+   "title": "credit IWM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.712,
+    "validation_net_sharpe_costs_x2": 0.671
+   }
+  },
+  "MN-MAC-ETF-004": {
+   "lab_name": "r6_credit_spy",
+   "n_trials": 6881,
+   "title": "credit SPY (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.874,
+    "validation_net_sharpe_costs_x2": 0.817
+   }
+  },
+  "MN-MAC-ETF-005": {
+   "lab_name": "r6_feedtimer_eem",
+   "n_trials": 6881,
+   "title": "feedtimer EEM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.796,
+    "validation_net_sharpe_costs_x2": 0.785
+   }
+  },
+  "MN-MAC-ETF-006": {
+   "lab_name": "r6_feedtimer_gld",
+   "n_trials": 6881,
+   "title": "feedtimer GLD (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.206,
+    "validation_net_sharpe_costs_x2": 0.189
+   }
+  },
+  "MN-MAC-ETF-007": {
+   "lab_name": "r6_feedtimer_slv",
+   "n_trials": 6881,
+   "title": "feedtimer SLV (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.354,
+    "validation_net_sharpe_costs_x2": 0.346
+   }
+  },
+  "MN-MAC-ETF-008": {
+   "lab_name": "r6_feedtimer_tlt",
+   "n_trials": 6881,
+   "title": "feedtimer TLT (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.167,
+    "validation_net_sharpe_costs_x2": 0.149
+   }
+  },
+  "MN-MR-CRY-001": {
+   "lab_name": "bollinger_mr_eth",
+   "n_trials": 6881,
+   "title": "Bollinger band reversion, ETH",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.437,
+    "validation_net_sharpe_costs_x2": 0.397
+   }
+  },
+  "MN-MR-CRY-002": {
+   "lab_name": "r2_mean_reversion_basket",
+   "n_trials": 6881,
+   "title": "Short-term mean reversion basket, long-short, 18 coins",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -2.322,
+    "validation_net_sharpe_costs_x2": -2.924
+   }
+  },
+  "MN-MR-CRY-003": {
+   "lab_name": "r3_volume_reversal",
+   "n_trials": 6881,
+   "title": "High-volume reversal: fade the 5-day move, stronger when volume is unusual (BTC-hedged)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -1.102,
+    "validation_net_sharpe_costs_x2": -1.55
+   }
+  },
+  "MN-MR-CRY-004": {
+   "lab_name": "r4_b1_6_f00bda",
+   "n_trials": 6881,
+   "title": "Search candidate f00bda81: rev {'lookback': 3} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.839,
+    "validation_net_sharpe_costs_x2": 0.554
+   }
+  },
+  "MN-MR-CRY-005": {
+   "lab_name": "r4_b2_7_f672ef",
+   "n_trials": 6881,
+   "title": "Search candidate f672efd5: strev {'lookback': 5, 'mode': 'volnorm'} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.431,
+    "validation_net_sharpe_costs_x2": -0.016
+   }
+  },
+  "MN-MR-CRY-006": {
+   "lab_name": "r4_b3_3_1df4d9",
+   "n_trials": 6881,
+   "title": "Search candidate 1df4d9a2: rev {'lookback': 14} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.101,
+    "validation_net_sharpe_costs_x2": -0.454
+   }
+  },
+  "MN-MR-CRY-007": {
+   "lab_name": "r4_b3_6_2f0ff3",
+   "n_trials": 6881,
+   "title": "Search candidate 2f0ff35f: strev {'lookback': 5, 'mode': 'volnorm'} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.436,
+    "validation_net_sharpe_costs_x2": -0.108
+   }
+  },
+  "MN-MR-CRY-008": {
+   "lab_name": "r4_b4_10_d17472",
+   "n_trials": 6881,
+   "title": "Search candidate d17472fd: strev {'lookback': 5, 'mode': 'volnorm'} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.735,
+    "validation_net_sharpe_costs_x2": 0.458
+   }
+  },
+  "MN-MR-CRY-009": {
+   "lab_name": "rsi2_mr_btc",
+   "n_trials": 6881,
+   "title": "RSI(2) mean reversion in an uptrend, BTC",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.103,
+    "validation_net_sharpe_costs_x2": 0.016
+   }
+  },
+  "MN-MR-CRY-010": {
+   "lab_name": "r5_resid_reversal",
+   "n_trials": 6881,
+   "title": "Residual reversal on 12 perpetuals: long recent losers, short recent winners against the equal-weight index",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 1,
+    "validation_net_sharpe": -0.726,
+    "validation_net_sharpe_costs_x2": -1.078
+   }
+  },
+  "MN-MR-ETF-001": {
+   "lab_name": "r6_comp_mr_dia",
+   "n_trials": 6881,
+   "title": "comp_mr DIA (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.488,
+    "validation_net_sharpe_costs_x2": 0.305
+   }
+  },
+  "MN-MR-ETF-002": {
+   "lab_name": "r6_comp_mr_iwm",
+   "n_trials": 6881,
+   "title": "comp_mr IWM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.211,
+    "validation_net_sharpe_costs_x2": 0.045
+   }
+  },
+  "MN-MR-ETF-003": {
+   "lab_name": "r6_comp_mr_qqq",
+   "n_trials": 6881,
+   "title": "comp_mr QQQ (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.924,
+    "validation_net_sharpe_costs_x2": 0.766
+   }
+  },
+  "MN-MR-ETF-004": {
+   "lab_name": "r6_comp_mr_spy",
+   "n_trials": 6881,
+   "title": "comp_mr SPY (ETF daily)",
+   "expected": {
+    "verdict": "PASS_WITH_WARNINGS",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.656,
+    "validation_net_sharpe_costs_x2": 0.465
+   }
+  },
+  "MN-MR-ETF-005": {
+   "lab_name": "r6_ibs_dia",
+   "n_trials": 6881,
+   "title": "ibs DIA (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.208,
+    "validation_net_sharpe_costs_x2": 0.008
+   }
+  },
+  "MN-MR-ETF-006": {
+   "lab_name": "r6_ibs_eem",
+   "n_trials": 6881,
+   "title": "ibs EEM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.47,
+    "validation_net_sharpe_costs_x2": 0.22
+   }
+  },
+  "MN-MR-ETF-007": {
+   "lab_name": "r6_ibs_efa",
+   "n_trials": 6881,
+   "title": "ibs EFA (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.071,
+    "validation_net_sharpe_costs_x2": -0.186
+   }
+  },
+  "MN-MR-ETF-008": {
+   "lab_name": "r6_ibs_iwm",
+   "n_trials": 6881,
+   "title": "ibs IWM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.252,
+    "validation_net_sharpe_costs_x2": 0.024
+   }
+  },
+  "MN-MR-ETF-009": {
+   "lab_name": "r6_ibs_qqq",
+   "n_trials": 6881,
+   "title": "ibs QQQ (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.091,
+    "validation_net_sharpe_costs_x2": 0.9
+   }
+  },
+  "MN-MR-ETF-010": {
+   "lab_name": "r6_ibs_spy",
+   "n_trials": 6881,
+   "title": "ibs SPY (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.374,
+    "validation_net_sharpe_costs_x2": 0.165
+   }
+  },
+  "MN-MR-ETF-011": {
+   "lab_name": "r6_ibs_xlp",
+   "n_trials": 6881,
+   "title": "ibs XLP (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.074,
+    "validation_net_sharpe_costs_x2": -0.215
+   }
+  },
+  "MN-MR-ETF-012": {
+   "lab_name": "r6_ibs_xlu",
+   "n_trials": 6881,
+   "title": "ibs XLU (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.086,
+    "validation_net_sharpe_costs_x2": -0.102
+   }
+  },
+  "MN-MR-ETF-013": {
+   "lab_name": "r6_rev5_gld",
+   "n_trials": 6881,
+   "title": "rev5 GLD (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.341,
+    "validation_net_sharpe_costs_x2": 0.308
+   }
+  },
+  "MN-MR-ETF-014": {
+   "lab_name": "r6_rev5_ief",
+   "n_trials": 6881,
+   "title": "rev5 IEF (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.079,
+    "validation_net_sharpe_costs_x2": 0.006
+   }
+  },
+  "MN-MR-ETF-015": {
+   "lab_name": "r6_rev5_lqd",
+   "n_trials": 6881,
+   "title": "rev5 LQD (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.101,
+    "validation_net_sharpe_costs_x2": -0.123
+   }
+  },
+  "MN-MR-ETF-016": {
+   "lab_name": "r6_rev5_tlt",
+   "n_trials": 6881,
+   "title": "rev5 TLT (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.258,
+    "validation_net_sharpe_costs_x2": 0.231
+   }
+  },
+  "MN-MR-ETF-017": {
+   "lab_name": "r6_rev5_vnq",
+   "n_trials": 6881,
+   "title": "rev5 VNQ (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.098,
+    "validation_net_sharpe_costs_x2": -0.113
+   }
+  },
+  "MN-MR-ETF-018": {
+   "lab_name": "r6_rsi2_dia",
+   "n_trials": 6881,
+   "title": "rsi2 DIA (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.385,
+    "validation_net_sharpe_costs_x2": 0.32
+   }
+  },
+  "MN-MR-ETF-019": {
+   "lab_name": "r6_rsi2_ewg",
+   "n_trials": 6881,
+   "title": "rsi2 EWG (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.475,
+    "validation_net_sharpe_costs_x2": 0.426
+   }
+  },
+  "MN-MR-ETF-020": {
+   "lab_name": "r6_rsi2_ewj",
+   "n_trials": 6881,
+   "title": "rsi2 EWJ (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.096,
+    "validation_net_sharpe_costs_x2": 0.039
+   }
+  },
+  "MN-MR-ETF-021": {
+   "lab_name": "r6_rsi2_iwm",
+   "n_trials": 6881,
+   "title": "rsi2 IWM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.158,
+    "validation_net_sharpe_costs_x2": -0.187
+   }
+  },
+  "MN-MR-ETF-022": {
+   "lab_name": "r6_rsi2_mdy",
+   "n_trials": 6881,
+   "title": "rsi2 MDY (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.515,
+    "validation_net_sharpe_costs_x2": 0.454
+   }
+  },
+  "MN-MR-ETF-023": {
+   "lab_name": "r6_rsi2_qqq",
+   "n_trials": 6881,
+   "title": "rsi2 QQQ (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.412,
+    "validation_net_sharpe_costs_x2": 0.363
+   }
+  },
+  "MN-MR-ETF-024": {
+   "lab_name": "r6_rsi2_spy",
+   "n_trials": 6881,
+   "title": "rsi2 SPY (ETF daily)",
+   "expected": {
+    "verdict": "PASS_WITH_WARNINGS",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.542,
+    "validation_net_sharpe_costs_x2": 0.478
+   }
+  },
+  "MN-MR-ETF-025": {
+   "lab_name": "r6_rsi2_xle",
+   "n_trials": 6881,
+   "title": "rsi2 XLE (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.018,
+    "validation_net_sharpe_costs_x2": -0.019
+   }
+  },
+  "MN-MR-ETF-026": {
+   "lab_name": "r6_rsi2_xlf",
+   "n_trials": 6881,
+   "title": "rsi2 XLF (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.151,
+    "validation_net_sharpe_costs_x2": -0.178
+   }
+  },
+  "MN-MR-ETF-027": {
+   "lab_name": "r6_rsi2_xlk",
+   "n_trials": 6881,
+   "title": "rsi2 XLK (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.311,
+    "validation_net_sharpe_costs_x2": 0.262
+   }
+  },
+  "MN-SA-CRY-001": {
+   "lab_name": "pairs_btc_eth",
+   "n_trials": 6881,
+   "title": "Pairs: ETH vs BTC log-price spread (perpetuals)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 1,
+    "validation_net_sharpe": 0.004,
+    "validation_net_sharpe_costs_x2": null
+   }
+  },
+  "MN-SA-CRY-002": {
+   "lab_name": "r5_ethbtc_trend",
+   "n_trials": 6881,
+   "title": "ETH/BTC relative trend: long ETH short BTC perpetual above the moving average of the ratio, the reverse below",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 1,
+    "validation_net_sharpe": -0.364,
+    "validation_net_sharpe_costs_x2": -0.473
+   }
+  },
+  "MN-SA-CRY-003": {
+   "lab_name": "r5_pairs_basket",
+   "n_trials": 6881,
+   "title": "Pairs basket: six rolling-hedge spreads on perpetuals, equal risk",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 1,
+    "validation_net_sharpe": -0.288,
+    "validation_net_sharpe_costs_x2": null
+   }
+  },
+  "MN-SEA-CRY-001": {
+   "lab_name": "turn_of_month_btc",
+   "n_trials": 6881,
+   "title": "Turn-of-month seasonality, BTC",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.431,
+    "validation_net_sharpe_costs_x2": 0.284
+   }
+  },
+  "MN-SEA-ETF-001": {
+   "lab_name": "r6_preholiday_iwm",
+   "n_trials": 6881,
+   "title": "preholiday IWM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.647,
+    "validation_net_sharpe_costs_x2": 0.473
+   }
+  },
+  "MN-SEA-ETF-002": {
+   "lab_name": "r6_preholiday_spy",
+   "n_trials": 6881,
+   "title": "preholiday SPY (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.216,
+    "validation_net_sharpe_costs_x2": -0.014
+   }
+  },
+  "MN-SEA-ETF-003": {
+   "lab_name": "r6_tom_efa",
+   "n_trials": 6881,
+   "title": "tom EFA (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.335,
+    "validation_net_sharpe_costs_x2": 0.228
+   }
+  },
+  "MN-SEA-ETF-004": {
+   "lab_name": "r6_tom_iwm",
+   "n_trials": 6881,
+   "title": "tom IWM (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.202,
+    "validation_net_sharpe_costs_x2": 0.113
+   }
+  },
+  "MN-SEA-ETF-005": {
+   "lab_name": "r6_tom_spy",
+   "n_trials": 6881,
+   "title": "tom SPY (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.439,
+    "validation_net_sharpe_costs_x2": 0.335
+   }
+  },
+  "MN-SEA-ETF-006": {
+   "lab_name": "r6_tom_tlt",
+   "n_trials": 6881,
+   "title": "tom TLT (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.28,
+    "validation_net_sharpe_costs_x2": -0.409
+   }
+  },
+  "MN-SEA-ETF-007": {
+   "lab_name": "r6_xs_season_asset16",
+   "n_trials": 6881,
+   "title": "xs_season ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.175,
+    "validation_net_sharpe_costs_x2": -0.23
+   }
+  },
+  "MN-SEA-ETF-008": {
+   "lab_name": "r6_xs_season_country20",
+   "n_trials": 6881,
+   "title": "xs_season COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.845,
+    "validation_net_sharpe_costs_x2": -0.97
+   }
+  },
+  "MN-SEA-ETF-009": {
+   "lab_name": "r6_xs_season_sectors9",
+   "n_trials": 6881,
+   "title": "xs_season SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.357,
+    "validation_net_sharpe_costs_x2": -0.441
+   }
+  },
+  "MN-TSM-CRY-001": {
+   "lab_name": "r2_channel_basket",
+   "n_trials": 6881,
+   "title": "Donchian channel position basket, 18 coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.568,
+    "validation_net_sharpe_costs_x2": 1.542
+   },
+   "protocol_note": "the record holds a holdout result under its own gate; this re-runs the lab validation stage"
+  },
+  "MN-TSM-CRY-003": {
+   "lab_name": "r2_trend_basket",
+   "n_trials": 6881,
+   "title": "Trend basket: volatility-scaled time-series momentum, 18 coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.392,
+    "validation_net_sharpe_costs_x2": 1.375
+   }
+  },
+  "MN-TSM-CRY-004": {
+   "lab_name": "sma_trend_eth",
+   "n_trials": 6881,
+   "title": "SMA trend filter, ETH",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.674,
+    "validation_net_sharpe_costs_x2": 0.63
+   }
+  },
+  "MN-TSM-CRY-005": {
+   "lab_name": "tsmom_btc",
+   "n_trials": 6881,
+   "title": "Time-series momentum, BTC",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.828,
+    "validation_net_sharpe_costs_x2": 0.776
+   }
+  },
+  "MN-TSM-CRY-006": {
+   "lab_name": "voltarget_trend_btc",
+   "n_trials": 6881,
+   "title": "Volatility-targeted trend, BTC",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.92,
+    "validation_net_sharpe_costs_x2": 0.857
+   }
+  },
+  "MN-TSM-CRY-007": {
+   "lab_name": "r5_trend_ls_perps",
+   "n_trials": 6881,
+   "title": "Time-series trend long/short on 12 perpetuals, inverse-volatility weights, funding paid",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 1,
+    "validation_net_sharpe": 0.845,
+    "validation_net_sharpe_costs_x2": 0.761
+   }
+  },
+  "MN-TSM-ETF-001": {
+   "lab_name": "r6_donchian_dbc",
+   "n_trials": 6881,
+   "title": "donchian DBC (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.457,
+    "validation_net_sharpe_costs_x2": 0.44
+   }
+  },
+  "MN-TSM-ETF-002": {
+   "lab_name": "r6_donchian_fxa",
+   "n_trials": 6881,
+   "title": "donchian FXA (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.335,
+    "validation_net_sharpe_costs_x2": -0.37
+   }
+  },
+  "MN-TSM-ETF-003": {
+   "lab_name": "r6_donchian_fxf",
+   "n_trials": 6881,
+   "title": "donchian FXF (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.721,
+    "validation_net_sharpe_costs_x2": -0.748
+   }
+  },
+  "MN-TSM-ETF-004": {
+   "lab_name": "r6_donchian_fxy",
+   "n_trials": 6881,
+   "title": "donchian FXY (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.195,
+    "validation_net_sharpe_costs_x2": -0.226
+   }
+  },
+  "MN-TSM-ETF-005": {
+   "lab_name": "r6_donchian_gld",
+   "n_trials": 6881,
+   "title": "donchian GLD (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.048,
+    "validation_net_sharpe_costs_x2": -0.071
+   }
+  },
+  "MN-TSM-ETF-006": {
+   "lab_name": "r6_donchian_tlt",
+   "n_trials": 6881,
+   "title": "donchian TLT (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.152,
+    "validation_net_sharpe_costs_x2": 0.134
+   }
+  },
+  "MN-TSM-ETF-007": {
+   "lab_name": "r6_donchian_uso",
+   "n_trials": 6881,
+   "title": "donchian USO (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.229,
+    "validation_net_sharpe_costs_x2": 0.222
+   }
+  },
+  "MN-TSM-ETF-008": {
+   "lab_name": "r6_donchian_uup",
+   "n_trials": 6881,
+   "title": "donchian UUP (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.092,
+    "validation_net_sharpe_costs_x2": 0.059
+   }
+  },
+  "MN-TSM-ETF-009": {
+   "lab_name": "r6_sma200_eem",
+   "n_trials": 6881,
+   "title": "sma200 EEM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.254,
+    "validation_net_sharpe_costs_x2": 0.23
+   }
+  },
+  "MN-TSM-ETF-010": {
+   "lab_name": "r6_sma200_iwm",
+   "n_trials": 6881,
+   "title": "sma200 IWM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.54,
+    "validation_net_sharpe_costs_x2": 0.518
+   }
+  },
+  "MN-TSM-ETF-011": {
+   "lab_name": "r6_sma200_mdy",
+   "n_trials": 6881,
+   "title": "sma200 MDY (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.506,
+    "validation_net_sharpe_costs_x2": 0.49
+   }
+  },
+  "MN-TSM-ETF-012": {
+   "lab_name": "r6_sma200_qqq",
+   "n_trials": 6881,
+   "title": "sma200 QQQ (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.822,
+    "validation_net_sharpe_costs_x2": 0.811
+   }
+  },
+  "MN-TSM-ETF-013": {
+   "lab_name": "r6_sma200_spy",
+   "n_trials": 6881,
+   "title": "sma200 SPY (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.736,
+    "validation_net_sharpe_costs_x2": 0.722
+   }
+  },
+  "MN-TSM-ETF-014": {
+   "lab_name": "r6_sma200_vnq",
+   "n_trials": 6881,
+   "title": "sma200 VNQ (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.086,
+    "validation_net_sharpe_costs_x2": -0.121
+   }
+  },
+  "MN-TSM-ETF-015": {
+   "lab_name": "r6_tsmom12_dbc",
+   "n_trials": 6881,
+   "title": "tsmom12 DBC (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.12,
+    "validation_net_sharpe_costs_x2": 0.111
+   }
+  },
+  "MN-TSM-ETF-016": {
+   "lab_name": "r6_tsmom12_eem",
+   "n_trials": 6881,
+   "title": "tsmom12 EEM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.499,
+    "validation_net_sharpe_costs_x2": 0.482
+   }
+  },
+  "MN-TSM-ETF-017": {
+   "lab_name": "r6_tsmom12_efa",
+   "n_trials": 6881,
+   "title": "tsmom12 EFA (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.162,
+    "validation_net_sharpe_costs_x2": 0.121
+   }
+  },
+  "MN-TSM-ETF-018": {
+   "lab_name": "r6_tsmom12_fxe",
+   "n_trials": 6881,
+   "title": "tsmom12 FXE (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.223,
+    "validation_net_sharpe_costs_x2": 0.172
+   }
+  },
+  "MN-TSM-ETF-019": {
+   "lab_name": "r6_tsmom12_fxy",
+   "n_trials": 6881,
+   "title": "tsmom12 FXY (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.054,
+    "validation_net_sharpe_costs_x2": -0.112
+   }
+  },
+  "MN-TSM-ETF-020": {
+   "lab_name": "r6_tsmom12_gld",
+   "n_trials": 6881,
+   "title": "tsmom12 GLD (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.33,
+    "validation_net_sharpe_costs_x2": 0.312
+   }
+  },
+  "MN-TSM-ETF-021": {
+   "lab_name": "r6_tsmom12_ief",
+   "n_trials": 6881,
+   "title": "tsmom12 IEF (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.598,
+    "validation_net_sharpe_costs_x2": 0.586
+   }
+  },
+  "MN-TSM-ETF-022": {
+   "lab_name": "r6_tsmom12_slv",
+   "n_trials": 6881,
+   "title": "tsmom12 SLV (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.45,
+    "validation_net_sharpe_costs_x2": 0.442
+   }
+  },
+  "MN-TSM-ETF-023": {
+   "lab_name": "r6_tsmom12_spy",
+   "n_trials": 6881,
+   "title": "tsmom12 SPY (ETF daily)",
+   "expected": {
+    "verdict": "PASS_WITH_WARNINGS",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.362,
+    "validation_net_sharpe_costs_x2": 0.349
+   }
+  },
+  "MN-TSM-ETF-024": {
+   "lab_name": "r6_tsmom12_tlt",
+   "n_trials": 6881,
+   "title": "tsmom12 TLT (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.191,
+    "validation_net_sharpe_costs_x2": 0.175
+   }
+  },
+  "MN-TSM-ETF-025": {
+   "lab_name": "r6_tsmom12_uup",
+   "n_trials": 6881,
+   "title": "tsmom12 UUP (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.193,
+    "validation_net_sharpe_costs_x2": 0.177
+   }
+  },
+  "MN-TSM-ETF-026": {
+   "lab_name": "r6_tsmom12_vnq",
+   "n_trials": 6881,
+   "title": "tsmom12 VNQ (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.011,
+    "validation_net_sharpe_costs_x2": -0.035
+   }
+  },
+  "MN-VOL-ETF-001": {
+   "lab_name": "r6_lowvolreg_eem",
+   "n_trials": 6881,
+   "title": "lowvolreg EEM (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.317,
+    "validation_net_sharpe_costs_x2": 0.291
+   }
+  },
+  "MN-VOL-ETF-002": {
+   "lab_name": "r6_lowvolreg_efa",
+   "n_trials": 6881,
+   "title": "lowvolreg EFA (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.016,
+    "validation_net_sharpe_costs_x2": -0.06
+   }
+  },
+  "MN-VOL-ETF-003": {
+   "lab_name": "r6_lowvolreg_qqq",
+   "n_trials": 6881,
+   "title": "lowvolreg QQQ (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.352,
+    "validation_net_sharpe_costs_x2": 0.311
+   }
+  },
+  "MN-VOL-ETF-004": {
+   "lab_name": "r6_lowvolreg_spy",
+   "n_trials": 6881,
+   "title": "lowvolreg SPY (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.475,
+    "validation_net_sharpe_costs_x2": 0.436
+   }
+  },
+  "MN-XSM-CRY-001": {
+   "lab_name": "r2_relative_trend_neutral",
+   "n_trials": 6881,
+   "title": "Trend versus market: long-short on distance above SMA relative to BTC",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.012,
+    "validation_net_sharpe_costs_x2": 0.932
+   }
+  },
+  "MN-XSM-CRY-002": {
+   "lab_name": "r2_resid_mom_neutral",
+   "n_trials": 6881,
+   "title": "BTC-neutral residual momentum, long-short, 18 coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.882,
+    "validation_net_sharpe_costs_x2": 0.768
+   }
+  },
+  "MN-XSM-CRY-003": {
+   "lab_name": "r3_longterm_reversal",
+   "n_trials": 6881,
+   "title": "Long-term reversal: fade the 180-day loser/winner skipping the last month (BTC-hedged)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.79,
+    "validation_net_sharpe_costs_x2": 0.751
+   }
+  },
+  "MN-XSM-CRY-004": {
+   "lab_name": "r4_b1_1_a6e3c6",
+   "n_trials": 6881,
+   "title": "Search candidate a6e3c6e3: vsmom {'lookback': 30, 'vol_window': 30} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.688,
+    "validation_net_sharpe_costs_x2": 0.42
+   }
+  },
+  "MN-XSM-CRY-005": {
+   "lab_name": "r4_b1_3_30e0e5",
+   "n_trials": 6881,
+   "title": "Search candidate 30e0e5e4: voltrend {'lookback': 14, 'volume_window': 60} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.379,
+    "validation_net_sharpe_costs_x2": -0.0
+   }
+  },
+  "MN-XSM-CRY-006": {
+   "lab_name": "r4_b1_4_5ca9f9",
+   "n_trials": 6881,
+   "title": "Search candidate 5ca9f9d3: voltrend {'lookback': 5, 'volume_window': 60} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.763,
+    "validation_net_sharpe_costs_x2": 0.21
+   }
+  },
+  "MN-XSM-CRY-007": {
+   "lab_name": "r4_b1_5_ff0569",
+   "n_trials": 6881,
+   "title": "Search candidate ff056945: hi {'window': 30} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.088,
+    "validation_net_sharpe_costs_x2": 0.693
+   }
+  },
+  "MN-XSM-CRY-008": {
+   "lab_name": "r4_b2_10_75bb77",
+   "n_trials": 6881,
+   "title": "Search candidate 75bb775f: comp_MLI {'parts': ['M', 'L', 'I']} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.095,
+    "validation_net_sharpe_costs_x2": -0.221
+   }
+  },
+  "MN-XSM-CRY-009": {
+   "lab_name": "r4_b2_1_1d13a6",
+   "n_trials": 6881,
+   "title": "Search candidate 1d13a6fc: comp_LHZ {'parts': ['L', 'H', 'Z']} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 5,
+    "validation_net_sharpe": 1.219,
+    "validation_net_sharpe_costs_x2": 1.112
+   }
+  },
+  "MN-XSM-CRY-010": {
+   "lab_name": "r4_b2_2_878e53",
+   "n_trials": 6881,
+   "title": "Search candidate 878e5333: mom {'lookback': 14, 'skip': 0} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.101,
+    "validation_net_sharpe_costs_x2": -0.454
+   }
+  },
+  "MN-XSM-CRY-011": {
+   "lab_name": "r4_b2_3_5319b8",
+   "n_trials": 6881,
+   "title": "Search candidate 5319b885: comp_BH {'parts': ['B', 'H']} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.671,
+    "validation_net_sharpe_costs_x2": 0.583
+   }
+  },
+  "MN-XSM-CRY-012": {
+   "lab_name": "r4_b2_4_a401cf",
+   "n_trials": 6881,
+   "title": "Search candidate a401cfd2: resmom {'lookback': 30, 'beta_window': 90} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.256,
+    "validation_net_sharpe_costs_x2": -0.011
+   }
+  },
+  "MN-XSM-CRY-013": {
+   "lab_name": "r4_b2_5_b52573",
+   "n_trials": 6881,
+   "title": "Search candidate b525736d: comp_VLH {'parts': ['V', 'L', 'H']} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.667,
+    "validation_net_sharpe_costs_x2": 0.538
+   }
+  },
+  "MN-XSM-CRY-014": {
+   "lab_name": "r4_b2_6_f8e6f4",
+   "n_trials": 6881,
+   "title": "Search candidate f8e6f47c: comp_ML {'parts': ['M', 'L']} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.37,
+    "validation_net_sharpe_costs_x2": 0.221
+   }
+  },
+  "MN-XSM-CRY-015": {
+   "lab_name": "r4_b2_8_1d322a",
+   "n_trials": 6881,
+   "title": "Search candidate 1d322ac2: resmom {'lookback': 180, 'beta_window': 90} sign -1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.136,
+    "validation_net_sharpe_costs_x2": 0.062
+   }
+  },
+  "MN-XSM-CRY-016": {
+   "lab_name": "r4_b2_9_6fb801",
+   "n_trials": 6881,
+   "title": "Search candidate 6fb801b8: resmom {'lookback': 30, 'beta_window': 60} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.191,
+    "validation_net_sharpe_costs_x2": -0.208
+   }
+  },
+  "MN-XSM-CRY-017": {
+   "lab_name": "r4_b3_10_192ad0",
+   "n_trials": 6881,
+   "title": "Search candidate 192ad0ce: resmom {'lookback': 30, 'beta_window': 60} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.144,
+    "validation_net_sharpe_costs_x2": -0.122
+   }
+  },
+  "MN-XSM-CRY-018": {
+   "lab_name": "r4_b3_1_68ed02",
+   "n_trials": 6881,
+   "title": "Search candidate 68ed02db: comp_LHI {'parts': ['L', 'H', 'I']} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.302,
+    "validation_net_sharpe_costs_x2": 1.094
+   }
+  },
+  "MN-XSM-CRY-019": {
+   "lab_name": "r4_b3_2_0994ba",
+   "n_trials": 6881,
+   "title": "Search candidate 0994badf: comp_BHZ {'parts': ['B', 'H', 'Z']} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.265,
+    "validation_net_sharpe_costs_x2": 0.158
+   }
+  },
+  "MN-XSM-CRY-020": {
+   "lab_name": "r4_b3_4_2f7d69",
+   "n_trials": 6881,
+   "title": "Search candidate 2f7d69bd: hi52 {'window': 365, 'skip': 7} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.604,
+    "validation_net_sharpe_costs_x2": 0.475
+   }
+  },
+  "MN-XSM-CRY-021": {
+   "lab_name": "r4_b3_5_278b34",
+   "n_trials": 6881,
+   "title": "Search candidate 278b3425: comp_MLB {'parts': ['M', 'L', 'B']} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.849,
+    "validation_net_sharpe_costs_x2": 0.707
+   }
+  },
+  "MN-XSM-CRY-022": {
+   "lab_name": "r4_b3_7_e82a94",
+   "n_trials": 6881,
+   "title": "Search candidate e82a9495: resmom {'lookback': 180, 'beta_window': 90} sign -1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.02,
+    "validation_net_sharpe_costs_x2": -0.122
+   }
+  },
+  "MN-XSM-CRY-023": {
+   "lab_name": "r4_b3_9_e8aa17",
+   "n_trials": 6881,
+   "title": "Search candidate e8aa172c: comp_MLI {'parts': ['M', 'L', 'I']} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.47,
+    "validation_net_sharpe_costs_x2": -0.763
+   }
+  },
+  "MN-XSM-CRY-024": {
+   "lab_name": "r4_b4_1_c3f413",
+   "n_trials": 6881,
+   "title": "Search candidate c3f413c5: comp_LHZ {'parts': ['L', 'H', 'Z']} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.0,
+    "validation_net_sharpe_costs_x2": 0.895
+   }
+  },
+  "MN-XSM-CRY-025": {
+   "lab_name": "r4_b4_2_18bcb0",
+   "n_trials": 6881,
+   "title": "Search candidate 18bcb0d1: comp_LHI {'parts': ['L', 'H', 'I']} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 1.401,
+    "validation_net_sharpe_costs_x2": 1.191
+   }
+  },
+  "MN-XSM-CRY-026": {
+   "lab_name": "r4_b4_3_3decb4",
+   "n_trials": 6881,
+   "title": "Search candidate 3decb49b: vsmom {'lookback': 30, 'vol_window': 30} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.436,
+    "validation_net_sharpe_costs_x2": 0.029
+   }
+  },
+  "MN-XSM-CRY-027": {
+   "lab_name": "r4_b4_4_f02299",
+   "n_trials": 6881,
+   "title": "Search candidate f02299ee: comp_VH {'parts': ['V', 'H']} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.72,
+    "validation_net_sharpe_costs_x2": 0.445
+   }
+  },
+  "MN-XSM-CRY-028": {
+   "lab_name": "r4_b4_5_8b00f1",
+   "n_trials": 6881,
+   "title": "Search candidate 8b00f152: resmom {'lookback': 30, 'beta_window': 90} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.204,
+    "validation_net_sharpe_costs_x2": -0.207
+   }
+  },
+  "MN-XSM-CRY-029": {
+   "lab_name": "r4_b4_6_747d0b",
+   "n_trials": 6881,
+   "title": "Search candidate 747d0bb3: voltrend {'lookback': 14, 'volume_window': 60} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.783,
+    "validation_net_sharpe_costs_x2": 0.47
+   }
+  },
+  "MN-XSM-CRY-030": {
+   "lab_name": "r4_b4_7_0ea5fa",
+   "n_trials": 6881,
+   "title": "Search candidate 0ea5fa19: comp_VHZ {'parts': ['V', 'H', 'Z']} sign 1, top 30 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.212,
+    "validation_net_sharpe_costs_x2": -0.093
+   }
+  },
+  "MN-XSM-CRY-031": {
+   "lab_name": "r4_b4_9_43d226",
+   "n_trials": 6881,
+   "title": "Search candidate 43d226ce: hi52 {'window': 200, 'skip': 0} sign 1, top 60 liquid coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.598,
+    "validation_net_sharpe_costs_x2": 0.495
+   }
+  },
+  "MN-XSM-CRY-032": {
+   "lab_name": "xs_momentum_spot",
+   "n_trials": 6881,
+   "title": "Cross-sectional momentum, 10 USDT spot coins",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.198,
+    "validation_net_sharpe_costs_x2": 0.136
+   }
+  },
+  "MN-XSM-ETF-001": {
+   "lab_name": "r6_xs_52wh_asset16",
+   "n_trials": 6881,
+   "title": "xs_52wh ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.086,
+    "validation_net_sharpe_costs_x2": -0.105
+   }
+  },
+  "MN-XSM-ETF-002": {
+   "lab_name": "r6_xs_52wh_country20",
+   "n_trials": 6881,
+   "title": "xs_52wh COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.514,
+    "validation_net_sharpe_costs_x2": -0.554
+   }
+  },
+  "MN-XSM-ETF-003": {
+   "lab_name": "r6_xs_52wh_sectors9",
+   "n_trials": 6881,
+   "title": "xs_52wh SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.191,
+    "validation_net_sharpe_costs_x2": -0.225
+   }
+  },
+  "MN-XSM-ETF-004": {
+   "lab_name": "r6_xs_mom_asset16",
+   "n_trials": 6881,
+   "title": "xs_mom ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.014,
+    "validation_net_sharpe_costs_x2": -0.029
+   }
+  },
+  "MN-XSM-ETF-005": {
+   "lab_name": "r6_xs_mom_country20",
+   "n_trials": 6881,
+   "title": "xs_mom COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.629,
+    "validation_net_sharpe_costs_x2": -0.659
+   }
+  },
+  "MN-XSM-ETF-006": {
+   "lab_name": "r6_xs_mom_sectors9",
+   "n_trials": 6881,
+   "title": "xs_mom SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.041,
+    "validation_net_sharpe_costs_x2": -0.058
+   }
+  },
+  "MN-XSM-ETF-007": {
+   "lab_name": "r6_xs_multi_all45",
+   "n_trials": 6881,
+   "title": "xs_multi ALL45 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.089,
+    "validation_net_sharpe_costs_x2": 0.054
+   }
+  },
+  "MN-XSM-ETF-008": {
+   "lab_name": "r6_xs_multi_asset16",
+   "n_trials": 6881,
+   "title": "xs_multi ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "NEEDS_MORE_EVIDENCE",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.109,
+    "validation_net_sharpe_costs_x2": 0.085
+   }
+  },
+  "MN-XSM-ETF-009": {
+   "lab_name": "r6_xs_multi_country20",
+   "n_trials": 6881,
+   "title": "xs_multi COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.677,
+    "validation_net_sharpe_costs_x2": -0.731
+   }
+  },
+  "MN-XSM-ETF-010": {
+   "lab_name": "r6_xs_multi_sectors9",
+   "n_trials": 6881,
+   "title": "xs_multi SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.167,
+    "validation_net_sharpe_costs_x2": 0.135
+   }
+  },
+  "MN-XSM-ETF-011": {
+   "lab_name": "r6_xs_resmom_asset16",
+   "n_trials": 6881,
+   "title": "xs_resmom ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.258,
+    "validation_net_sharpe_costs_x2": 0.244
+   }
+  },
+  "MN-XSM-ETF-012": {
+   "lab_name": "r6_xs_resmom_country20",
+   "n_trials": 6881,
+   "title": "xs_resmom COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.474,
+    "validation_net_sharpe_costs_x2": -0.506
+   }
+  },
+  "MN-XSM-ETF-013": {
+   "lab_name": "r6_xs_resmom_sectors9",
+   "n_trials": 6881,
+   "title": "xs_resmom SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.162,
+    "validation_net_sharpe_costs_x2": 0.144
+   }
+  },
+  "MN-XSM-ETF-014": {
+   "lab_name": "r6_xs_tq_asset16",
+   "n_trials": 6881,
+   "title": "xs_tq ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.072,
+    "validation_net_sharpe_costs_x2": -0.085
+   }
+  },
+  "MN-XSM-ETF-015": {
+   "lab_name": "r6_xs_tq_country20",
+   "n_trials": 6881,
+   "title": "xs_tq COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": -0.403,
+    "validation_net_sharpe_costs_x2": -0.434
+   }
+  },
+  "MN-XSM-ETF-016": {
+   "lab_name": "r6_xs_tq_sectors9",
+   "n_trials": 6881,
+   "title": "xs_tq SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.071,
+    "validation_net_sharpe_costs_x2": 0.056
+   }
+  },
+  "MN-XSR-ETF-001": {
+   "lab_name": "r6_xs_rev21_asset16",
+   "n_trials": 6881,
+   "title": "xs_rev21 ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.106,
+    "validation_net_sharpe_costs_x2": 0.05
+   }
+  },
+  "MN-XSR-ETF-002": {
+   "lab_name": "r6_xs_rev21_country20",
+   "n_trials": 6881,
+   "title": "xs_rev21 COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": 0.052,
+    "validation_net_sharpe_costs_x2": -0.049
+   }
+  },
+  "MN-XSR-ETF-003": {
+   "lab_name": "r6_xs_rev21_sectors9",
+   "n_trials": 6881,
+   "title": "xs_rev21 SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 3,
+    "validation_net_sharpe": 0.607,
+    "validation_net_sharpe_costs_x2": 0.532
+   }
+  },
+  "MN-XSR-ETF-004": {
+   "lab_name": "r6_xs_rev_asset16",
+   "n_trials": 6881,
+   "title": "xs_rev ASSET16 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.428,
+    "validation_net_sharpe_costs_x2": -0.639
+   }
+  },
+  "MN-XSR-ETF-005": {
+   "lab_name": "r6_xs_rev_country20",
+   "n_trials": 6881,
+   "title": "xs_rev COUNTRY20 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.09,
+    "validation_net_sharpe_costs_x2": -0.488
+   }
+  },
+  "MN-XSR-ETF-006": {
+   "lab_name": "r6_xs_rev_sectors9",
+   "n_trials": 6881,
+   "title": "xs_rev SECTORS9 (ETF daily)",
+   "expected": {
+    "verdict": "REJECT",
+    "arl_level": 2,
+    "validation_net_sharpe": -0.716,
+    "validation_net_sharpe_costs_x2": -1.009
+   }
+  }
+ }
+}

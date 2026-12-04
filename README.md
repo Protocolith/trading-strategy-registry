@@ -1,99 +1,144 @@
 # Trading Strategy Registry
 
-Reproducible, pre-registered evaluations of trading strategies, recorded on a tamper-evident
-[Protocolith](https://github.com/Protocolith/protocolith) ledger. Every entry holds a verdict and an
-**ARL (Alpha Readiness Level)** from the open-source verifier
-[Monte-Neo](https://github.com/NeoZorK/Monte-Neo). Failed strategies are recorded too.
+**An open catalog of trading strategies with honest, reproducible evaluations, failures included.**
+Every strategy comes with its full source code (MIT), its pre-registered protocol, a verdict and an
+**ARL (Alpha Readiness Level)** from the open-source verifier [Monte-Neo](https://github.com/NeoZorK/Monte-Neo), and a
+hash-chained [Protocolith](https://github.com/Protocolith/protocolith) ledger entry. Anyone can re-run any of them with one command.
 
-> **Not investment advice. No trading signals.** An entry says how much evidence a backtest
-> carries under a stated protocol, not that a strategy will make money.
+> ### ⭐ If you find something useful or interesting here, please star this repository.
+> It costs you one click, and it is the only signal that tells us people want this kept open and growing.
+> Stars on [Monte-Neo](https://github.com/NeoZorK/Monte-Neo) (the verifier) help just as much.
 
-**Status:** under construction. The record schema is a draft.
+> **Not investment advice. Educational and research material.** These are backtests under a stated protocol, published as
+> they are, good and bad. Nothing here says a strategy will make money. Re-check everything yourself and make your own
+> decisions; trading can lose all of your capital.
 
-## Try a strategy yourself in five minutes
+## The catalog in numbers
 
-Records with public code can be imported into [Monte-Neo](https://github.com/NeoZorK/Monte-Neo), re-verified on
-public data on your machine, and run as a forward record on the Binance spot demo testnet:
+<!-- BEGIN SUMMARY -->
+- **169 strategies**, 168 reproducible with one command: 105 etf, 63 crypto, 1 multi-asset.
+- Verdicts: NEEDS_MORE_EVIDENCE 102, REJECT 61, PASS_WITH_WARNINGS 6.
+- ARL (Alpha Readiness Level, 0-9) under the current rules `arl-rules/2`: level 1: 9, level 2: 49, level 3: 107, level 5: 1. Highest: **5**. (3 earlier records keep their level under `arl-rules/1`: MN-ALC-MLT-001 1, MN-TSM-CRY-001 5, MN-TSM-CRY-002 4.)
+- Lab validation gate passed: 79 of 169. A passed gate is a backtest result, not a holdout or live result.
+- **No strategy here is proven robust yet.** None has a holdout or forward record above ARL 5. Finding one, together, is the point.
+<!-- END SUMMARY -->
+
+The goal of this project: **find a robust strategy together, in the open.** A backtest is the first gate, not the last. What is
+missing is forward evidence: paper and demo-account records over months. We do not have those records yet, so the
+strongest entries below are candidates, not winners. You can help (see [How to help](#how-to-help)).
+
+## Reproduce any strategy with one command
 
 ```bash
-pip install monte-neo                       # Python 3.11+
-monte-neo registry list                     # what is in the registry
-monte-neo registry show MN-TSM-CRY-002      # the evaluation and why it passed or failed
-monte-neo registry try MN-TSM-CRY-002       # download, check every hash against the ledger, re-run the verification
-monte-neo deploy init --strategy strategies/MN-TSM-CRY-002/strategy.py \
-  --certificate strategies/MN-TSM-CRY-002/certificate.json --symbols BTCUSDT --rebalance daily --mode dry
-monte-neo deploy run                        # a dry forward record with a dashboard: monte-neo deploy serve
+git clone https://github.com/Protocolith/trading-strategy-registry && cd trading-strategy-registry
+uv run tools/reproduce.py MN-MR-ETF-004      # any id from the tables below; uv: https://docs.astral.sh/uv/
 ```
 
-Every imported file is checked against `index.json` and against this ledger, so what you run is exactly what was
-evaluated. Step by step: [docs/try.md](docs/try.md).
+It downloads the public data (Yahoo for ETFs, data.binance.vision for crypto), runs the published code through the same
+pipeline and Monte-Neo version as the original run, and prints the verdict, ARL and Sharpe next to the record's numbers.
+A single-asset strategy takes about a minute. A cross-sectional crypto strategy over the wide universe downloads the history
+of several hundred coins the first time (cached after that). `uv run tools/reproduce.py --list` prints every id.
 
-If this is useful, a star on [Monte-Neo](https://github.com/NeoZorK/Monte-Neo) and on this repository helps others find it.
+**No install at all:** fork the repository, open *Actions → Reproduce a strategy → Run workflow*, type an id. GitHub runs it
+and shows the comparison in the job summary.
 
-## Records
+## Leaderboard
 
-| Id | Strategy | Verdict (full period) | Pre-registered gate | Result |
-|---|---|---|---|---|
-| [MN-TSM-CRY-001](records/MN-TSM-CRY-001.json) | Donchian channel basket, 18 crypto spot pairs | PASS_WITH_WARNINGS, ARL 5 | holdout 2025-01..2026-10, net Sharpe at 2x costs > 0 | **failed** (Sharpe -0.06 at 2x costs) |
-| [MN-ALC-MLT-001](records/MN-ALC-MLT-001.json) | Multi-asset ETF book: trend, risk parity, bond trend-carry | NEEDS_MORE_EVIDENCE (returns only) | holdout 2021-01..2026-11, net Sharpe at 2x costs >= 0.30, max DD >= -20 % | **passed** (Sharpe 0.70 at 2x costs, max DD -4.1 %, 2.4 % a year) |
+The 25 strongest entries that passed their gate, ranked by ARL, then by validation net Sharpe with **doubled** trading costs.
+Validation window: 2015-2020 for ETFs, 2021-2024 for crypto. The full list of every record is in **[docs/catalog.md](docs/catalog.md)**.
 
-## Strategy Lab results under Monte-Neo v0.57.0 (55 records)
+<!-- BEGIN LEADERBOARD -->
+| # | Id | Strategy | Asset | Verdict | ARL | Sharpe | Sharpe, 2x costs | Max DD | Reproduce |
+|---:|---|---|---|---|---:|---:|---:|---:|---|
+| 1 | [MN-XSM-CRY-009](records/MN-XSM-CRY-009.json) | Composite of cross-sectional scores (LHZ), long-short, BTC-hedged, top 60 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 5 | 1.22 | 1.11 | 30 % | `uv run tools/reproduce.py MN-XSM-CRY-009` |
+| 2 | [MN-TSM-CRY-003](records/MN-TSM-CRY-003.json) | Trend basket: volatility-scaled time-series momentum, 18 coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.39 | 1.38 | 57 % | `uv run tools/reproduce.py MN-TSM-CRY-003` |
+| 3 | [MN-XSM-CRY-025](records/MN-XSM-CRY-025.json) | Composite of cross-sectional scores (LHI), long-short, BTC-hedged, top 60 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.40 | 1.19 | 23 % | `uv run tools/reproduce.py MN-XSM-CRY-025` |
+| 4 | [MN-FAC-CRY-001](records/MN-FAC-CRY-001.json) | Betting against beta: long low-beta, short high-beta coins (BTC-hedged) | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.20 | 1.17 | 41 % | `uv run tools/reproduce.py MN-FAC-CRY-001` |
+| 5 | [MN-XSM-CRY-018](records/MN-XSM-CRY-018.json) | Composite of cross-sectional scores (LHI), long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.30 | 1.09 | 20 % | `uv run tools/reproduce.py MN-XSM-CRY-018` |
+| 6 | [MN-FAC-CRY-004](records/MN-FAC-CRY-004.json) | Betting against beta (long window), long-short, BTC-hedged, reversed sign, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.12 | 1.06 | 30 % | `uv run tools/reproduce.py MN-FAC-CRY-004` |
+| 7 | [MN-XSM-CRY-001](records/MN-XSM-CRY-001.json) | Trend versus market: long-short on distance above SMA relative to BTC | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.01 | 0.93 | 30 % | `uv run tools/reproduce.py MN-XSM-CRY-001` |
+| 8 | [MN-MR-ETF-009](records/MN-MR-ETF-009.json) | Internal bar strength reversion (Pagonidis 2013 (internal bar strength)), QQQ | etf | NEEDS_MORE_EVIDENCE | 3 | 1.09 | 0.90 | 14 % | `uv run tools/reproduce.py MN-MR-ETF-009` |
+| 9 | [MN-XSM-CRY-024](records/MN-XSM-CRY-024.json) | Composite of cross-sectional scores (LHZ), long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.00 | 0.90 | 28 % | `uv run tools/reproduce.py MN-XSM-CRY-024` |
+| 10 | [MN-TSM-CRY-006](records/MN-TSM-CRY-006.json) | Volatility-targeted trend, BTC | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.92 | 0.86 | 32 % | `uv run tools/reproduce.py MN-TSM-CRY-006` |
+| 11 | [MN-MAC-ETF-004](records/MN-MAC-ETF-004.json) | Credit spread timing (high yield vs Treasuries), SPY | etf | NEEDS_MORE_EVIDENCE | 3 | 0.87 | 0.82 | 13 % | `uv run tools/reproduce.py MN-MAC-ETF-004` |
+| 12 | [MN-TSM-ETF-012](records/MN-TSM-ETF-012.json) | 200-day moving average filter, QQQ | etf | NEEDS_MORE_EVIDENCE | 3 | 0.82 | 0.81 | 23 % | `uv run tools/reproduce.py MN-TSM-ETF-012` |
+| 13 | [MN-MAC-ETF-005](records/MN-MAC-ETF-005.json) | Intermarket timing from another market's trend, EEM | etf | NEEDS_MORE_EVIDENCE | 3 | 0.80 | 0.79 | 24 % | `uv run tools/reproduce.py MN-MAC-ETF-005` |
+| 14 | [MN-TSM-CRY-005](records/MN-TSM-CRY-005.json) | Time-series momentum, BTC | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.83 | 0.78 | 58 % | `uv run tools/reproduce.py MN-TSM-CRY-005` |
+| 15 | [MN-XSM-CRY-002](records/MN-XSM-CRY-002.json) | BTC-neutral residual momentum, long-short, 18 coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.88 | 0.77 | 20 % | `uv run tools/reproduce.py MN-XSM-CRY-002` |
+| 16 | [MN-MR-ETF-003](records/MN-MR-ETF-003.json) | Composite of four short-term reversion and calendar rules, QQQ | etf | NEEDS_MORE_EVIDENCE | 3 | 0.92 | 0.77 | 6 % | `uv run tools/reproduce.py MN-MR-ETF-003` |
+| 17 | [MN-TSM-ETF-013](records/MN-TSM-ETF-013.json) | 200-day moving average filter, SPY | etf | NEEDS_MORE_EVIDENCE | 3 | 0.74 | 0.72 | 18 % | `uv run tools/reproduce.py MN-TSM-ETF-013` |
+| 18 | [MN-XSM-CRY-021](records/MN-XSM-CRY-021.json) | Composite of cross-sectional scores (MLB), long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.85 | 0.71 | 23 % | `uv run tools/reproduce.py MN-XSM-CRY-021` |
+| 19 | [MN-CAR-CRY-003](records/MN-CAR-CRY-003.json) | Funding crowding: short coins with the highest trailing perpetual funding, long the lowest (BTC-hedged) | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.78 | 0.70 | 45 % | `uv run tools/reproduce.py MN-CAR-CRY-003` |
+| 20 | [MN-XSM-CRY-007](records/MN-XSM-CRY-007.json) | Distance to the recent high, long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.09 | 0.69 | 28 % | `uv run tools/reproduce.py MN-XSM-CRY-007` |
+| 21 | [MN-MAC-ETF-003](records/MN-MAC-ETF-003.json) | Credit spread timing (high yield vs Treasuries), IWM | etf | NEEDS_MORE_EVIDENCE | 3 | 0.71 | 0.67 | 17 % | `uv run tools/reproduce.py MN-MAC-ETF-003` |
+| 22 | [MN-TSM-CRY-004](records/MN-TSM-CRY-004.json) | SMA trend filter, ETH | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.67 | 0.63 | 75 % | `uv run tools/reproduce.py MN-TSM-CRY-004` |
+| 23 | [MN-TSM-ETF-021](records/MN-TSM-ETF-021.json) | 12-month time-series momentum, IEF | etf | NEEDS_MORE_EVIDENCE | 3 | 0.60 | 0.59 | 10 % | `uv run tools/reproduce.py MN-TSM-ETF-021` |
+| 24 | [MN-XSM-CRY-011](records/MN-XSM-CRY-011.json) | Composite of cross-sectional scores (BH), long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.67 | 0.58 | 36 % | `uv run tools/reproduce.py MN-XSM-CRY-011` |
+| 25 | [MN-XSM-CRY-013](records/MN-XSM-CRY-013.json) | Composite of cross-sectional scores (VLH), long-short, BTC-hedged, top 60 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.67 | 0.54 | 40 % | `uv run tools/reproduce.py MN-XSM-CRY-013` |
+<!-- END LEADERBOARD -->
 
-Every public strategy of the Monte-Neo Strategy Lab (code in `examples/strategies/` of Monte-Neo, tag `v0.57.0`) re-validated
-with Monte-Neo 0.57.0 under `arl-rules/2`, with the lab-wide trial count (`n_trials` = 164). Validation window only
-(2021-01..2024-12); the sealed holdout (2025-01 on) was **not** opened for any of them. Each record is frozen and recorded on the
-ledger with the hashes of its spec, record, public code and data manifest.
+How to read a row: **ARL** (0-9) measures how much evidence a backtest carries after paying for every variant tried (here
+`n_trials` = 6881, every variant the lab ever tried). Levels 1-3 mean "clean and honest, but not yet statistically proven";
+level 5 needs significance after that penalty; levels 7+ need an untouched holdout or a forward record. **Verdict** is the
+Monte-Neo verifier's (look-ahead, repaint, data, overfitting and cost checks). Read the record for the full metrics and
+the reasons.
 
-- Verdicts: NEEDS_MORE_EVIDENCE 36, REJECT 14, PASS_WITH_WARNINGS 5.
-- ARL: level 1: 3, level 2: 14, level 3: 38. No strategy reaches level 4: after paying for 164 trials no
-  signal is significant (`timing_significance`, `selection_adjusted_sharpe`).
-- Lab validation gate (not REJECT and positive net Sharpe also at doubled costs): 29 passed, 26 failed. A passed gate
-  is not a holdout result and not evidence of a tradable edge.
+## How to help
 
-The records are in `records/` (ids `MN-<category>-CRY-NNN`), the list with ledger status in `index.json`. The code is not copied
-here: each spec's `public_code` names the Monte-Neo file and its SHA-256 at `v0.57.0`.
+1. **Star the repository.** Visibility is what keeps an open project alive.
+2. **Reproduce a strategy** and tell us when your numbers differ: [open an issue](../../issues/new/choose).
+3. **Forward-test a candidate** on a paper or demo account and share the record (an issue with your daily returns).
+   Forward records are the evidence that can move a strategy above ARL 5, and the thing this catalog lacks most.
+4. **Submit your own strategy**, good or bad. A well-documented failure saves everyone else the time:
+   see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## What is stored
+## Submit your strategy
 
-Not code and not market data. Each entry is a **reproducible experiment**:
+Short version (details in [CONTRIBUTING.md](CONTRIBUTING.md)):
 
-| Part | Content |
-|---|---|
-| Specification | exact rules (entry, exit, sizing, rebalancing), universe, instruments, costs |
-| Data manifest | data source, instruments, period, content hash (the data itself is not published) |
-| Pre-registration | parameter grid, number of trials, discovery / validation / holdout split, frozen before validation is read |
-| Evaluation | Monte-Neo verdict, ARL level and depth, key metrics, signed certificate id |
-| Ledger record | Protocolith freeze and record, hash-chained, anchored in time |
+1. Write `strategy.py` with `signal(df)` (or `scores` / `returns`, as in `strategies/`) and fix its parameters.
+2. Pre-register it with Monte-Neo **before** you look at the validation data.
+3. Verify it with the full number of variants you tried (`n_trials`), every discarded one included.
+4. Open a pull request with the code, the card and the certificate. CI re-runs it; a maintainer records it on the ledger.
 
-Some entries are **result-only**: the strategy idea stays private and only the protocol hashes,
-the verdict and the certificate are public.
+## Special thanks
+
+People who support this project with a strategy of their own that reaches **ARL above 5** under its pre-registered protocol:
+
+<!-- BEGIN THANKS -->
+*No one yet. Be the first: contribute a strategy that reaches **ARL above 5** under its pre-registered protocol and your name goes here, with a link to your record.*
+<!-- END THANKS -->
+
+## What an entry holds
+
+| Part | Where | Content |
+|---|---|---|
+| Code | `strategies/<id>/strategy.py` | the exact strategy (MIT), its SHA-256 on the ledger |
+| Card | `strategies/<id>/card.md` | hypothesis, reference, fixed parameters, how it was tested |
+| Specification | `specs/<id>.spec.json` | rules, universe, parameters, costs, data source, reproduce command |
+| Evaluation | `records/<id>.json` | verdict, ARL, metrics by window and year, gate, protocol hashes |
+| Ledger | `ledger/ledger.jsonl` | Protocolith freeze and record entries, hash-chained |
+| Pipeline | `reproduce/lab/` | the lab code that produced every number (data slices, costs, economics) |
+
+Market data is never stored here; the reproduce tool downloads it from the public source.
+
+Catalog ids: `MN-<category>-<asset class>-<number>`, for example `MN-TSM-ETF-003` (time-series momentum on an ETF). Ids are
+never reused; a re-evaluated strategy gets a new protocol version on the ledger under the same id.
 
 ## Layout
 
 ```
-index.json   one entry per record with its files and their SHA-256 (read by `monte-neo registry`)
-strategies/  public reference code of a record, when the author publishes it (licence in the file)
-specs/    strategy specifications (one JSON file per catalog id, e.g. MN-TSM-FX-001.spec.json)
-ledger/   Protocolith ledger (freeze and record entries)
-schema/   JSON schema of an evaluation record (draft: strategy-evaluation/1)
-docs/     taxonomy, ARL summary, how to submit
+records/     evaluation records (schema: schema/strategy-evaluation-1.draft.json)
+specs/       specifications
+strategies/  code and cards (MIT); strategies/_common holds shared helpers
+reproduce/   lab pipeline and manifest.json (id -> lab idea, n_trials, expected numbers)
+ledger/      Protocolith ledger
+tools/       reproduce.py, reproduce_all.py, build_catalog.py, build_index.py, check_records.py
+docs/        catalog.md (every record), try.md, index.md
+index.json   machine-readable list read by `monte-neo registry`
 ```
-
-## Catalog ids
-
-`MN-<signal>-<asset class>-<number>`, for example `MN-TSM-FX-001` (time-series momentum on FX).
-Ids are never reused; a changed strategy gets a new version of its record, not a new id.
-
-## How an entry is made
-
-1. Write the specification and the data manifest.
-2. Freeze the pre-registration on the ledger before any validation data is read.
-3. Run Monte-Neo (`monte-neo verify` or `monte-neo research`) with the full number of trials.
-4. Export the evaluation and append it to the ledger.
-5. CI checks the ledger chain and rebuilds the catalog pages.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Apache-2.0 for the repository content. Each record names its own license (default CC BY 4.0).
+Code and tools: [MIT](LICENSE). Evaluation records: CC BY 4.0 (named in each record). Market data belongs to its providers
+and is not redistributed.

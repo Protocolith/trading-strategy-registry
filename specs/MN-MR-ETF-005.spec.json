@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-MR-ETF-005",
+ "name": "ibs DIA (ETF daily)",
+ "rules": {
+  "title": "ibs DIA (ETF daily)",
+  "family": "ibs",
+  "asset": "DIA",
+  "side": "long_flat"
+ },
+ "params": {
+  "entry": 0.2,
+  "grid_checked": {
+   "entry": [
+    0.2
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-005/strategy.py",
+  "sha256": "47db0a37cba30a15c99947e66ee25f6a2e25e8cc8ff2241115e9baff513a5416",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-005",
+  "lab_name": "r6_ibs_dia",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

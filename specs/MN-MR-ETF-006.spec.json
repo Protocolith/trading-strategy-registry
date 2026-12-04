@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-MR-ETF-006",
+ "name": "ibs EEM (ETF daily)",
+ "rules": {
+  "title": "ibs EEM (ETF daily)",
+  "family": "ibs",
+  "asset": "EEM",
+  "side": "long_flat"
+ },
+ "params": {
+  "entry": 0.2,
+  "grid_checked": {
+   "entry": [
+    0.2
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-006/strategy.py",
+  "sha256": "71abf442d84942bc405d520ceeee398a8332cfb7b58e1e3f0dedb943325ac0b7",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-006",
+  "lab_name": "r6_ibs_eem",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

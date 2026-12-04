@@ -1,7 +1,9 @@
 # Documentation
 
-- [Try a registry strategy yourself](try.md): import, re-verify and deploy with Monte-Neo.
-
-- Taxonomy of strategies (eleven facets, automatic labelling rules): planned, with the Monte-Neo `catalog-rules/1`.
+- [Catalog](catalog.md): every record, by category, with its verdict, ARL, Sharpe and the command that reproduces it.
+- [Try a registry strategy yourself](try.md): reproduce, import, re-verify and deploy with Monte-Neo.
+- [Contributing a strategy](../CONTRIBUTING.md): pre-registration, verification, pull request, special thanks.
+- Reproduction pipeline: [`reproduce/lab/`](../reproduce/lab) (lab code), [`reproduce/manifest.json`](../reproduce/manifest.json)
+  (id, lab idea, n_trials, expected numbers), [`tools/reproduce.py`](../tools/reproduce.py), [`tools/reproduce_all.py`](../tools/reproduce_all.py).
 - ARL levels and depth: see the [Monte-Neo ARL guide](https://github.com/NeoZorK/Monte-Neo).
 - Record schema: [`schema/strategy-evaluation-1.draft.json`](../schema/strategy-evaluation-1.draft.json).

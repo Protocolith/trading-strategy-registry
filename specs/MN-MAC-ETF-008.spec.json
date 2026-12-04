@@ -1,0 +1,55 @@
+{
+ "catalog_id": "MN-MAC-ETF-008",
+ "name": "feedtimer TLT (ETF daily)",
+ "rules": {
+  "title": "feedtimer TLT (ETF daily)",
+  "family": "feedtimer",
+  "asset": "TLT",
+  "feeds": [
+   "SPY"
+  ],
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 200,
+  "feed": "SPY",
+  "above": false,
+  "grid_checked": {
+   "window": [
+    200
+   ],
+   "feed": [
+    "SPY"
+   ],
+   "above": [
+    false
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MAC-ETF-008/strategy.py",
+  "sha256": "d1e1d379d2e0d3f741a6285a6f60a8761b0926b66c01a3181523e394aad189a7",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MAC-ETF-008",
+  "lab_name": "r6_feedtimer_tlt",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

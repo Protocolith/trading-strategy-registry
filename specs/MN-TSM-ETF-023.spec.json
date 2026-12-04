@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-023",
+ "name": "tsmom12 SPY (ETF daily)",
+ "rules": {
+  "title": "tsmom12 SPY (ETF daily)",
+  "family": "tsmom12",
+  "asset": "SPY",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 252,
+  "grid_checked": {
+   "lookback": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-023/strategy.py",
+  "sha256": "051a74fcab2410df7a06a0c11b15367122ae9eb4f1bb441081aac2d3857ea246",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-023",
+  "lab_name": "r6_tsmom12_spy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

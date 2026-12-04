@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-VOL-ETF-004",
+ "name": "lowvolreg SPY (ETF daily)",
+ "rules": {
+  "title": "lowvolreg SPY (ETF daily)",
+  "family": "lowvolreg",
+  "asset": "SPY",
+  "side": "long_flat"
+ },
+ "params": {
+  "short": 20,
+  "long": 252,
+  "grid_checked": {
+   "short": [
+    20
+   ],
+   "long": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-VOL-ETF-004/strategy.py",
+  "sha256": "1135e76aaf6b1627452c135ed4e2ee3c344a7f3348340ab101105e1b31bfa914",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-VOL-ETF-004",
+  "lab_name": "r6_lowvolreg_spy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

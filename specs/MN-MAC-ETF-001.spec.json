@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-MAC-ETF-001",
+ "name": "credit EEM (ETF daily)",
+ "rules": {
+  "title": "credit EEM (ETF daily)",
+  "family": "credit",
+  "asset": "EEM",
+  "feeds": [
+   "HYG",
+   "IEF"
+  ],
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 50,
+  "grid_checked": {
+   "window": [
+    50
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MAC-ETF-001/strategy.py",
+  "sha256": "1bd3de58ccaffbc943c71e6129c09ca210417dc53eb3ac2f3a9ff1eea7314d56",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MAC-ETF-001",
+  "lab_name": "r6_credit_eem",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "catalog_id": "MN-SEA-ETF-001",
+ "name": "preholiday IWM (ETF daily)",
+ "rules": {
+  "title": "preholiday IWM (ETF daily)",
+  "family": "preholiday",
+  "asset": "IWM",
+  "side": "long_flat"
+ },
+ "params": {
+  "grid_checked": {}
+ },
+ "code": {
+  "path": "strategies/MN-SEA-ETF-001/strategy.py",
+  "sha256": "024a930f025a95f71cb5aa791150f0380506d88dc74041c42c51d523e5bcc068",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-SEA-ETF-001",
+  "lab_name": "r6_preholiday_iwm",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

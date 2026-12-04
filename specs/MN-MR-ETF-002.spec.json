@@ -1,0 +1,69 @@
+{
+ "catalog_id": "MN-MR-ETF-002",
+ "name": "comp_mr IWM (ETF daily)",
+ "rules": {
+  "title": "comp_mr IWM (ETF daily)",
+  "family": "comp_mr",
+  "asset": "IWM",
+  "side": "long_flat",
+  "positions": "weight"
+ },
+ "params": {
+  "rsi": 2,
+  "entry": 10,
+  "exit": 70,
+  "trend": 200,
+  "ibs_entry": 0.2,
+  "before": 1,
+  "after": 3,
+  "grid_checked": {
+   "rsi": [
+    2
+   ],
+   "entry": [
+    10
+   ],
+   "exit": [
+    70
+   ],
+   "trend": [
+    200
+   ],
+   "ibs_entry": [
+    0.2
+   ],
+   "before": [
+    1
+   ],
+   "after": [
+    3
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-002/strategy.py",
+  "sha256": "907e6b7fe44252b16e0677173fc3f905179c8f9eeadb4c323ad3226c59fcb733",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-002",
+  "lab_name": "r6_comp_mr_iwm",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

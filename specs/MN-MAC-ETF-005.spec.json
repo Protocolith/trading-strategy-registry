@@ -1,0 +1,55 @@
+{
+ "catalog_id": "MN-MAC-ETF-005",
+ "name": "feedtimer EEM (ETF daily)",
+ "rules": {
+  "title": "feedtimer EEM (ETF daily)",
+  "family": "feedtimer",
+  "asset": "EEM",
+  "feeds": [
+   "UUP"
+  ],
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 200,
+  "feed": "UUP",
+  "above": false,
+  "grid_checked": {
+   "window": [
+    200
+   ],
+   "feed": [
+    "UUP"
+   ],
+   "above": [
+    false
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MAC-ETF-005/strategy.py",
+  "sha256": "552e8f1dae8fb0847d4f256dcb09391ea716fbfbdb91d16bd3974a9f1e58aa92",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MAC-ETF-005",
+  "lab_name": "r6_feedtimer_eem",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

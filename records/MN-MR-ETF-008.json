@@ -1,0 +1,88 @@
+{
+ "schema_version": "strategy-evaluation/1",
+ "catalog_id": "MN-MR-ETF-008",
+ "visibility": "public",
+ "taxonomy": {
+  "return_source": "mean reversion",
+  "signal": "internal bar strength reversion (Pagonidis 2013 (internal bar strength))",
+  "structure": "single asset",
+  "asset_class": "etf",
+  "instrument": "ETF IWM",
+  "horizon": "days to months",
+  "rules_version": "catalog-rules/1"
+ },
+ "protocol": {
+  "preregistration_sha256": "f2304686cb40a7ed033830ec829c87e924b59de5b70c69c2c222ad606f81f6ca",
+  "data_manifest_sha256": null,
+  "spec_sha256": null,
+  "n_trials": 6881,
+  "splits": {
+   "discovery": "inception..2014-12",
+   "validation": "2015-01..2020-12",
+   "holdout": "none: 2021+ was already seen; the holdout is a forward record"
+  },
+  "holdout_opened": null
+ },
+ "evaluation": {
+  "verifier": "monte-neo",
+  "verifier_version": "0.57.1",
+  "arl_rules_version": "arl-rules/2",
+  "verdict": "NEEDS_MORE_EVIDENCE",
+  "arl_level": 2,
+  "arl_depth": 2,
+  "certificate_id": "2066ef967f873f77",
+  "metrics": {
+   "validation_net_sharpe": 0.252,
+   "validation_net_sharpe_costs_x2": 0.024,
+   "validation_deflated_sharpe": 0.001,
+   "validation_max_drawdown": -0.173,
+   "validation_total_return": 0.129,
+   "validation_beta_spy": 0.246,
+   "validation_alpha_t_vs_spy": -0.23,
+   "spy_buy_and_hold_sharpe": 0.743,
+   "discovery_net_sharpe": 0.807,
+   "discovery_net_sharpe_costs_x2": 0.61,
+   "validation_by_year_net_sharpe": {
+    "2000": 0.59,
+    "2001": 0.08,
+    "2002": 1.31,
+    "2003": 0.65,
+    "2004": 0.06,
+    "2005": -1.61,
+    "2006": 0.28,
+    "2007": 1.79,
+    "2008": 1.79,
+    "2009": 1.45,
+    "2010": 1.75,
+    "2011": 1.15,
+    "2012": -0.51,
+    "2013": 0.66,
+    "2014": 0.14,
+    "2015": -0.12,
+    "2016": 1.24,
+    "2017": 0.83,
+    "2018": -0.4,
+    "2019": 0.4,
+    "2020": 0.3
+   }
+  },
+  "gate": {
+   "name": "Strategy Lab validation gate",
+   "criteria": "not REJECT, positive edge, positive net Sharpe also at doubled costs",
+   "passed": true
+  }
+ },
+ "outcome_summary": "NEEDS_MORE_EVIDENCE, ARL 2: validation net Sharpe 0.25 (0.02 at doubled costs, max drawdown 17 %) against 0.74 for SPY buy and hold; passed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
+ "notes": {
+  "planned_trials_at_preregistration": 269,
+  "preregistered_at": "2026-11-26T21:14:59.098336+00:00",
+  "validated_at": "2026-11-26T22:19:00+00:00",
+  "arl_provisional": true,
+  "arl_summary": "ARL 2/9 — blocked at 3: it earns after costs (cost_margin)",
+  "n_trials_basis": "6881: every variant the Strategy Lab tried in all rounds, screened search variants included (conservative)",
+  "data_note": "ETF round 6: daily adjusted bars, next-bar fills, 1 bps commission + 2 bps slippage per side, no short financing; 'validation' = 2015-2020, 'discovery' = before 2015; *_btc keys hold SPY buy-and-hold here",
+  "evaluated_code": "the published strategy.py differs from the evaluated file only in its docstring author line",
+  "reproduce": "uv run tools/reproduce.py MN-MR-ETF-008"
+ },
+ "license": "CC-BY-4.0"
+}

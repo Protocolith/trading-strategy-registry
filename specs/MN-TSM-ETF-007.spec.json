@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-TSM-ETF-007",
+ "name": "donchian USO (ETF daily)",
+ "rules": {
+  "title": "donchian USO (ETF daily)",
+  "family": "donchian",
+  "asset": "USO",
+  "side": "long_short"
+ },
+ "params": {
+  "entry": 55,
+  "exit": 20,
+  "grid_checked": {
+   "entry": [
+    55
+   ],
+   "exit": [
+    20
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-007/strategy.py",
+  "sha256": "50d8da464a5c6c5d20a061d01b6cbb256e7f79fa48205ab702533817031e3660",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-007",
+  "lab_name": "r6_donchian_uso",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

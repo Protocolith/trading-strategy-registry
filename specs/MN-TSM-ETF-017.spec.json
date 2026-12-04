@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-017",
+ "name": "tsmom12 EFA (ETF daily)",
+ "rules": {
+  "title": "tsmom12 EFA (ETF daily)",
+  "family": "tsmom12",
+  "asset": "EFA",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 252,
+  "grid_checked": {
+   "lookback": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-017/strategy.py",
+  "sha256": "d4556dea9285ee19b19b75b37218ba10a1cf56e87d519038922468b5ef713d8b",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-017",
+  "lab_name": "r6_tsmom12_efa",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

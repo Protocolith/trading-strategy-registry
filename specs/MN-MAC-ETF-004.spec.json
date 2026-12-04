@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-MAC-ETF-004",
+ "name": "credit SPY (ETF daily)",
+ "rules": {
+  "title": "credit SPY (ETF daily)",
+  "family": "credit",
+  "asset": "SPY",
+  "feeds": [
+   "HYG",
+   "IEF"
+  ],
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 50,
+  "grid_checked": {
+   "window": [
+    50
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MAC-ETF-004/strategy.py",
+  "sha256": "7ce92cce410be708d446f283f630c8db2e228e5788299d360e314eb31f14148a",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MAC-ETF-004",
+  "lab_name": "r6_credit_spy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

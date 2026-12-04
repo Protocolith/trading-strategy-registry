@@ -1,0 +1,56 @@
+{
+ "catalog_id": "MN-MR-ETF-020",
+ "name": "rsi2 EWJ (ETF daily)",
+ "rules": {
+  "title": "rsi2 EWJ (ETF daily)",
+  "family": "rsi2",
+  "asset": "EWJ",
+  "side": "long_flat"
+ },
+ "params": {
+  "rsi": 2,
+  "entry": 10,
+  "exit": 70,
+  "trend": 200,
+  "grid_checked": {
+   "rsi": [
+    2
+   ],
+   "entry": [
+    10
+   ],
+   "exit": [
+    70
+   ],
+   "trend": [
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-020/strategy.py",
+  "sha256": "244a86c853beec256d6d4212a5246f6867c1a771689ecec4e659241aaeafd291",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-020",
+  "lab_name": "r6_rsi2_ewj",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

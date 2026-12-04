@@ -1,0 +1,57 @@
+{
+ "catalog_id": "MN-FAC-ETF-006",
+ "name": "xs_max SECTORS9 (ETF daily)",
+ "rules": {
+  "title": "xs_max SECTORS9 (ETF daily)",
+  "family": "xs_max",
+  "universe": [
+   "XLB",
+   "XLE",
+   "XLF",
+   "XLI",
+   "XLK",
+   "XLP",
+   "XLU",
+   "XLV",
+   "XLY"
+  ],
+  "portfolio": "long_short",
+  "horizon": 21,
+  "hedge_btc": false
+ },
+ "params": {
+  "window": 21,
+  "horizon": 21,
+  "grid_checked": {
+   "window": [
+    21
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-FAC-ETF-006/strategy.py",
+  "sha256": "66a8fd46a3b36f4381a1a038f16aa425279f3c99e2a8629e57bf91dc1c253249",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-FAC-ETF-006",
+  "lab_name": "r6_xs_max_sectors9",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

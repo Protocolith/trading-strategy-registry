@@ -1,0 +1,56 @@
+{
+ "catalog_id": "MN-MR-ETF-022",
+ "name": "rsi2 MDY (ETF daily)",
+ "rules": {
+  "title": "rsi2 MDY (ETF daily)",
+  "family": "rsi2",
+  "asset": "MDY",
+  "side": "long_flat"
+ },
+ "params": {
+  "rsi": 2,
+  "entry": 10,
+  "exit": 70,
+  "trend": 200,
+  "grid_checked": {
+   "rsi": [
+    2
+   ],
+   "entry": [
+    10
+   ],
+   "exit": [
+    70
+   ],
+   "trend": [
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-022/strategy.py",
+  "sha256": "fd92c73c2b2a4afaf8829e1936aaaaef0eb5a9188694b4f6e909438a4b263df3",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-022",
+  "lab_name": "r6_rsi2_mdy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-SEA-ETF-005",
+ "name": "tom SPY (ETF daily)",
+ "rules": {
+  "title": "tom SPY (ETF daily)",
+  "family": "tom",
+  "asset": "SPY",
+  "side": "long_flat"
+ },
+ "params": {
+  "before": 1,
+  "after": 3,
+  "grid_checked": {
+   "before": [
+    1
+   ],
+   "after": [
+    3
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-SEA-ETF-005/strategy.py",
+  "sha256": "c95d518573cd5fb7e4ccb3de76913a0f930b0fa0f57aca8aac5d36d67017a134",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-SEA-ETF-005",
+  "lab_name": "r6_tom_spy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

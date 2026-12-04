@@ -1,0 +1,56 @@
+{
+ "catalog_id": "MN-MR-ETF-024",
+ "name": "rsi2 SPY (ETF daily)",
+ "rules": {
+  "title": "rsi2 SPY (ETF daily)",
+  "family": "rsi2",
+  "asset": "SPY",
+  "side": "long_flat"
+ },
+ "params": {
+  "rsi": 2,
+  "entry": 10,
+  "exit": 70,
+  "trend": 200,
+  "grid_checked": {
+   "rsi": [
+    2
+   ],
+   "entry": [
+    10
+   ],
+   "exit": [
+    70
+   ],
+   "trend": [
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-024/strategy.py",
+  "sha256": "35654cbf600e2363e07e34699513fd2c843ecd07a9ad74e4b711fd035237d084",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-024",
+  "lab_name": "r6_rsi2_spy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

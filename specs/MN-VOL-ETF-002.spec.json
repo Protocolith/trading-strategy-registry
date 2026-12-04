@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-VOL-ETF-002",
+ "name": "lowvolreg EFA (ETF daily)",
+ "rules": {
+  "title": "lowvolreg EFA (ETF daily)",
+  "family": "lowvolreg",
+  "asset": "EFA",
+  "side": "long_flat"
+ },
+ "params": {
+  "short": 20,
+  "long": 252,
+  "grid_checked": {
+   "short": [
+    20
+   ],
+   "long": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-VOL-ETF-002/strategy.py",
+  "sha256": "90757900937576f139e047eb4b6ef9f145c9b73b84962260d53be4a714b961c0",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-VOL-ETF-002",
+  "lab_name": "r6_lowvolreg_efa",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "catalog_id": "MN-CAR-CRY-005",
+ "name": "Perpetual premium cross-section: long the most discounted perpetuals, short the most stretched premium",
+ "rules": {
+  "title": "Perpetual premium cross-section: long the most discounted perpetuals, short the most stretched premium",
+  "family": "basis_arbitrage",
+  "data": {
+   "spot": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ],
+   "perp": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ],
+   "fund": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ]
+  },
+  "structure": "MN"
+ },
+ "params": {
+  "window": 30,
+  "grid_checked": {
+   "window": [
+    14,
+    30,
+    60
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-CAR-CRY-005/strategy.py",
+  "sha256": "9f3825d24b4db0c2ffd595bced4d1ee51a281983dff217ebd60a52de21cf545f",
+  "license": "MIT",
+  "interfaces": [
+   "returns"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-CAR-CRY-005",
+  "lab_name": "r5_premium_xs",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

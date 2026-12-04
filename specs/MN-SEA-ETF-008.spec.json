@@ -1,0 +1,68 @@
+{
+ "catalog_id": "MN-SEA-ETF-008",
+ "name": "xs_season COUNTRY20 (ETF daily)",
+ "rules": {
+  "title": "xs_season COUNTRY20 (ETF daily)",
+  "family": "xs_season",
+  "universe": [
+   "EWA",
+   "EWC",
+   "EWD",
+   "EWG",
+   "EWH",
+   "EWI",
+   "EWJ",
+   "EWK",
+   "EWL",
+   "EWM",
+   "EWN",
+   "EWO",
+   "EWP",
+   "EWQ",
+   "EWS",
+   "EWU",
+   "EWW",
+   "EWY",
+   "EWZ",
+   "EWT"
+  ],
+  "portfolio": "long_short",
+  "horizon": 21,
+  "hedge_btc": false
+ },
+ "params": {
+  "years": 10,
+  "horizon": 21,
+  "grid_checked": {
+   "years": [
+    10
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-SEA-ETF-008/strategy.py",
+  "sha256": "40ca9f7def984d9269331d0222c596da0f17ff7fce376da5f8d02f03ab11757d",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-SEA-ETF-008",
+  "lab_name": "r6_xs_season_country20",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

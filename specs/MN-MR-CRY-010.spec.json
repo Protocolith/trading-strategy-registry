@@ -1,0 +1,75 @@
+{
+ "catalog_id": "MN-MR-CRY-010",
+ "name": "Residual reversal on 12 perpetuals: long recent losers, short recent winners against the equal-weight index",
+ "rules": {
+  "title": "Residual reversal on 12 perpetuals: long recent losers, short recent winners against the equal-weight index",
+  "family": "mean_reversion",
+  "data": {
+   "perp": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ],
+   "fund": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ]
+  },
+  "structure": "MN"
+ },
+ "params": {
+  "lookback": 3,
+  "grid_checked": {
+   "lookback": [
+    1,
+    3,
+    5
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-CRY-010/strategy.py",
+  "sha256": "637ad8dd0a916fdd5c0b1fb06cf4e8898ecba6879e63bbedef1807d802a2a2f9",
+  "license": "MIT",
+  "interfaces": [
+   "returns"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-CRY-010",
+  "lab_name": "r5_resid_reversal",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

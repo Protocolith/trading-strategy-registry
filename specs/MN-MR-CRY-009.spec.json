@@ -2,10 +2,9 @@
  "catalog_id": "MN-MR-CRY-009",
  "name": "RSI(2) mean reversion in an uptrend, BTC",
  "rules": {
-  "universe": "spot_BTCUSDT",
-  "family": "mean_reversion",
   "title": "RSI(2) mean reversion in an uptrend, BTC",
-  "execution": "daily bars; fills at the next close; per-coin Binance fees and spread (VIP0)"
+  "family": "mean_reversion",
+  "asset": "spot_BTCUSDT"
  },
  "params": {
   "rsi_len": 2,
@@ -24,18 +23,30 @@
    ]
   }
  },
- "public_code": {
-  "repository": "https://github.com/NeoZorK/Monte-Neo",
-  "ref": "v0.57.0",
-  "path": "examples/strategies/rsi2_mr_btc/strategy.py",
-  "sha256": "c32f7ff5f1f758f708127c7ec1f3b44db0b5fd4d913fe4c8c6527152b74051d6",
+ "code": {
+  "path": "strategies/MN-MR-CRY-009/strategy.py",
+  "sha256": "019547c156e499cf7adbd34c309531f9b6c964fa4ad479abd7746be317df9058",
   "license": "MIT",
-  "note": "not copied into this registry; key is public_code (not code) because the file lives in Monte-Neo"
+  "interfaces": [
+   "signal"
+  ]
  },
  "data": {
-  "source": "binance-vision (data.binance.vision)",
-  "start": "2017-08-17",
-  "end": "2024-12-31",
-  "manifest_sha256": "4716aa00d399808174cb451e20ef4464a768272d37bf696a4eff532440355576"
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-CRY-009",
+  "lab_name": "rsi2_mr_btc",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
  }
 }

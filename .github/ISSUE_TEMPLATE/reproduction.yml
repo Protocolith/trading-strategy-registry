@@ -1,0 +1,15 @@
+name: Reproduction report
+description: You re-ran a strategy and your numbers differ (or match: that is useful too).
+labels: [reproduction]
+body:
+  - type: input
+    id: id
+    attributes: {label: Catalog id, placeholder: MN-MR-ETF-004}
+    validations: {required: true}
+  - type: textarea
+    id: output
+    attributes: {label: Output of uv run tools/reproduce.py <id>, render: text}
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes: {label: OS, Python and uv versions}

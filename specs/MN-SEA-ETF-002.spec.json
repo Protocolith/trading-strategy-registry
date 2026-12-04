@@ -1,0 +1,39 @@
+{
+ "catalog_id": "MN-SEA-ETF-002",
+ "name": "preholiday SPY (ETF daily)",
+ "rules": {
+  "title": "preholiday SPY (ETF daily)",
+  "family": "preholiday",
+  "asset": "SPY",
+  "side": "long_flat"
+ },
+ "params": {
+  "grid_checked": {}
+ },
+ "code": {
+  "path": "strategies/MN-SEA-ETF-002/strategy.py",
+  "sha256": "ac93c17bc49689d1d8ea04a253fe87500d8536a3d336b05ed95f198e21222253",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-SEA-ETF-002",
+  "lab_name": "r6_preholiday_spy",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

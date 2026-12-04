@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Submit an evaluation
+  - name: Submit a strategy (pull request)
     url: https://github.com/Protocolith/trading-strategy-registry/blob/main/CONTRIBUTING.md
-    about: Evaluations arrive as pull requests; read the rules first.
+    about: Strategies arrive as pull requests; read the rules first.

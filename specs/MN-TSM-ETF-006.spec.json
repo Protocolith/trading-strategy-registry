@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-TSM-ETF-006",
+ "name": "donchian TLT (ETF daily)",
+ "rules": {
+  "title": "donchian TLT (ETF daily)",
+  "family": "donchian",
+  "asset": "TLT",
+  "side": "long_short"
+ },
+ "params": {
+  "entry": 55,
+  "exit": 20,
+  "grid_checked": {
+   "entry": [
+    55
+   ],
+   "exit": [
+    20
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-006/strategy.py",
+  "sha256": "efb9d3d7ca33297b1c4be622527224a32bccbd66e8df917dd89336e1bb6e95cf",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-006",
+  "lab_name": "r6_donchian_tlt",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

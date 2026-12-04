@@ -1,0 +1,64 @@
+{
+ "catalog_id": "MN-FAC-ETF-007",
+ "name": "xs_skew ASSET16 (ETF daily)",
+ "rules": {
+  "title": "xs_skew ASSET16 (ETF daily)",
+  "family": "xs_skew",
+  "universe": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "EFA",
+   "EEM",
+   "TLT",
+   "IEF",
+   "SHY",
+   "LQD",
+   "HYG",
+   "GLD",
+   "SLV",
+   "DBC",
+   "USO",
+   "UUP",
+   "VNQ"
+  ],
+  "portfolio": "long_short",
+  "horizon": 21,
+  "hedge_btc": false
+ },
+ "params": {
+  "window": 63,
+  "horizon": 21,
+  "grid_checked": {
+   "window": [
+    63
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-FAC-ETF-007/strategy.py",
+  "sha256": "4dc026b30fa25866febeb14b913cb805147ed79c8d14b494936834cfde38ba59",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-FAC-ETF-007",
+  "lab_name": "r6_xs_skew_asset16",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

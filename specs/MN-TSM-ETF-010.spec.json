@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-TSM-ETF-010",
+ "name": "sma200 IWM (ETF daily)",
+ "rules": {
+  "title": "sma200 IWM (ETF daily)",
+  "family": "sma200",
+  "asset": "IWM",
+  "side": "long_flat"
+ },
+ "params": {
+  "window": 200,
+  "grid_checked": {
+   "window": [
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-ETF-010/strategy.py",
+  "sha256": "b442eae8ff0b9de41516fdc8dd97d4fb1e0f36464394d39b896b94ce6ac8593d",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-ETF-010",
+  "lab_name": "r6_sma200_iwm",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "catalog_id": "MN-MR-ETF-018",
+ "name": "rsi2 DIA (ETF daily)",
+ "rules": {
+  "title": "rsi2 DIA (ETF daily)",
+  "family": "rsi2",
+  "asset": "DIA",
+  "side": "long_flat"
+ },
+ "params": {
+  "rsi": 2,
+  "entry": 10,
+  "exit": 70,
+  "trend": 200,
+  "grid_checked": {
+   "rsi": [
+    2
+   ],
+   "entry": [
+    10
+   ],
+   "exit": [
+    70
+   ],
+   "trend": [
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-018/strategy.py",
+  "sha256": "263d8526bf18c0464423d0e6a950bb2997f525599801acfac1ce9f4aeb5c4158",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-018",
+  "lab_name": "r6_rsi2_dia",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

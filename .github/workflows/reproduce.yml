@@ -1,0 +1,28 @@
+name: Reproduce a strategy
+
+# One click: Actions -> Reproduce a strategy -> Run workflow -> type an id (see docs/catalog.md).
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Catalog id, e.g. MN-MR-ETF-004"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - name: Reproduce ${{ inputs.id }}
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          set -o pipefail
+          uv run tools/reproduce.py "$ID" | tee out.txt
+          { echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

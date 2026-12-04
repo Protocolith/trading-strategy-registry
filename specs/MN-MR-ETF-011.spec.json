@@ -1,0 +1,44 @@
+{
+ "catalog_id": "MN-MR-ETF-011",
+ "name": "ibs XLP (ETF daily)",
+ "rules": {
+  "title": "ibs XLP (ETF daily)",
+  "family": "ibs",
+  "asset": "XLP",
+  "side": "long_flat"
+ },
+ "params": {
+  "entry": 0.2,
+  "grid_checked": {
+   "entry": [
+    0.2
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-011/strategy.py",
+  "sha256": "fc56a8a91905d7d6704b4c83ffbd971ff641c6763aac34578751f9c8684dce1d",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-011",
+  "lab_name": "r6_ibs_xlp",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

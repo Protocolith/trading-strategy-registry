@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-MR-ETF-013",
+ "name": "rev5 GLD (ETF daily)",
+ "rules": {
+  "title": "rev5 GLD (ETF daily)",
+  "family": "rev5",
+  "asset": "GLD",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 5,
+  "hold": 5,
+  "grid_checked": {
+   "lookback": [
+    5
+   ],
+   "hold": [
+    5
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-013/strategy.py",
+  "sha256": "0a11d1944b713745127ce7a3d65304f9c7bfffe6009ec04938d7a5a16cdccc53",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-013",
+  "lab_name": "r6_rev5_gld",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-MR-ETF-015",
+ "name": "rev5 LQD (ETF daily)",
+ "rules": {
+  "title": "rev5 LQD (ETF daily)",
+  "family": "rev5",
+  "asset": "LQD",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 5,
+  "hold": 5,
+  "grid_checked": {
+   "lookback": [
+    5
+   ],
+   "hold": [
+    5
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-015/strategy.py",
+  "sha256": "60b0649049db3d80dce2ac0e29c0f02e552e8ad070a6b1bc378a94018eec117b",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-015",
+  "lab_name": "r6_rev5_lqd",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-MR-ETF-017",
+ "name": "rev5 VNQ (ETF daily)",
+ "rules": {
+  "title": "rev5 VNQ (ETF daily)",
+  "family": "rev5",
+  "asset": "VNQ",
+  "side": "long_flat"
+ },
+ "params": {
+  "lookback": 5,
+  "hold": 5,
+  "grid_checked": {
+   "lookback": [
+    5
+   ],
+   "hold": [
+    5
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-ETF-017/strategy.py",
+  "sha256": "24cd8de92e91b660b32b5f898cd78d64d928c71406886960707562ea614bd801",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-ETF-017",
+  "lab_name": "r6_rev5_vnq",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}

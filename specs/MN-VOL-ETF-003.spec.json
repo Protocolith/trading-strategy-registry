@@ -1,0 +1,48 @@
+{
+ "catalog_id": "MN-VOL-ETF-003",
+ "name": "lowvolreg QQQ (ETF daily)",
+ "rules": {
+  "title": "lowvolreg QQQ (ETF daily)",
+  "family": "lowvolreg",
+  "asset": "QQQ",
+  "side": "long_flat"
+ },
+ "params": {
+  "short": 20,
+  "long": 252,
+  "grid_checked": {
+   "short": [
+    20
+   ],
+   "long": [
+    252
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-VOL-ETF-003/strategy.py",
+  "sha256": "3a01474b4f9df10235ae13f359df66af2cb2df9b2274147450f23eca1a56a9b3",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "Yahoo chart API, daily adjusted bars (not republished)",
+  "end_used": "2020-12-31"
+ },
+ "costs": {
+  "commission_bps": 1,
+  "slippage_bps": 2,
+  "periods_per_year": 252
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-VOL-ETF-003",
+  "lab_name": "r6_lowvolreg_qqq",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "ETF strategy"
+ }
+}
