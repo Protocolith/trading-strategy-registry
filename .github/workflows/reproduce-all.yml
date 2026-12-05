@@ -1,6 +1,7 @@
 name: Reproduce every strategy
 
-# Re-runs every entry of reproduce/manifest.json from public data, in 8 parallel shards. Monthly and on demand.
+# Re-runs every entry of reproduce/manifest.json from public data. The data is downloaded once (job "data") into the
+# Actions cache; 8 shards then restore it and run in parallel. Monthly and on demand.
 on:
   workflow_dispatch:
   schedule:
@@ -10,7 +11,22 @@ permissions:
   contents: read
 
 jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/.cache/trading-strategy-registry/lab
+          key: reproduce-data-${{ hashFiles('reproduce/manifest.json') }}
+          restore-keys: reproduce-data-
+      - name: Download the data of every entry once
+        run: uv run tools/reproduce.py --prefetch
+
   shard:
+    needs: data
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -20,5 +36,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/.cache/trading-strategy-registry/lab
+          key: reproduce-data-${{ hashFiles('reproduce/manifest.json') }}
+          restore-keys: reproduce-data-
       - name: Reproduce shard ${{ matrix.shard }} of 8
         run: uv run tools/reproduce_all.py --shard ${{ matrix.shard }}/8

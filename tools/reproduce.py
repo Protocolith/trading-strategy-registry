@@ -92,7 +92,8 @@ def fetch(home: Path, need: dict[str, list[str]], quiet: bool) -> None:
             time.sleep(1.0)
         return
     cmd = [sys.executable, str(LAB_CODE / "fetch_data.py"), "--root", str(home / "data"), "--start", "2017-08", "--end", "2026-10",
-           "--spot", ",".join(need["spot"]), "--perp", ",".join(need["perp"])]
+           "--spot", ",".join(need["spot"]), "--perp", ",".join(need["perp"]),
+           "--threads", os.environ.get("REPRODUCE_THREADS", "12")]
     say(f"download {len(need['spot'])} spot and {len(need['perp'])} perpetual series from data.binance.vision (cached after the first run)", quiet)
     r = subprocess.run(cmd, stdout=None if not quiet else subprocess.DEVNULL)
     if r.returncode == 1:
@@ -149,12 +150,39 @@ def run(cid: str, quiet: bool = False) -> dict:
     return res
 
 
+def prefetch(quiet: bool = False) -> None:
+    """Download the data of every manifest entry once (one ETF pass, one crypto pass), e.g. for a CI cache."""
+    man = json.loads(MANIFEST.read_text())["entries"]
+    home = cache_home() / "lab"
+    os.environ.update(STRATEGY_LAB_HOME=str(home), LAB_ETF_OHLCV_DIR=str(home / "data_etf_ohlcv"), LAB_DATA_DIR=str(home / "data_wide"))
+    etf, spot, perp = set(), set(), set()
+    for cid, e in sorted(man.items()):
+        view = strategy_view(home, cid, e["lab_name"])
+        os.environ["LAB_STRATS"] = str(view)
+        sys.path.insert(0, str(LAB_CODE))
+        import labcore as lc
+
+        n = needs(lc.load_module(e["lab_name"]).META, (view / e["lab_name"] / "strategy.py").read_text())
+        etf.update(n.get("etf", []))
+        spot.update(n.get("spot", []))
+        perp.update(n.get("perp", []))
+    say(f"prefetch: {len(etf)} ETFs, {len(spot)} spot and {len(perp)} perpetual series", quiet)
+    if etf:
+        fetch(home, {"etf": sorted(etf)}, quiet)
+    if spot or perp:
+        fetch(home, {"spot": sorted(spot), "perp": sorted(perp)}, quiet)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("id", nargs="?")
     ap.add_argument("--list", action="store_true", help="print every reproducible id")
     ap.add_argument("--json", action="store_true", help="print the result as JSON")
+    ap.add_argument("--prefetch", action="store_true", help="download the data of every entry once (for a cache), then exit")
     a = ap.parse_args()
+    if a.prefetch:
+        prefetch()
+        return 0
     if a.list or not a.id:
         for cid, e in sorted(json.loads(MANIFEST.read_text())["entries"].items()):
             print(f"{cid}  {e['title']}")
