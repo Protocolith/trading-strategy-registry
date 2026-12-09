@@ -13,6 +13,13 @@ hash-chained [Protocolith](https://github.com/Protocolith/protocolith) ledger en
 > they are, good and bad. Nothing here says a strategy will make money. Re-check everything yourself and make your own
 > decisions; trading can lose all of your capital.
 
+## Related research
+
+- **The Alpha Readiness Level: A Calibrated Evidence Scale for Trading-Strategy Backtests** — [Zenodo](https://doi.org/10.5281/zenodo.24630078) · [SSRN](https://ssrn.com/abstract=7764318) · [SSRN DOI](https://doi.org/10.2139/ssrn.7764318).
+- **Phantom Mean Reversion: How Rolling Hedge Ratios Manufacture Profits in Pairs-Trading Backtests** — [Zenodo](https://doi.org/10.5281/zenodo.24561375) · [SSRN](https://ssrn.com/abstract=7757379) · [SSRN DOI](https://doi.org/10.2139/ssrn.7757379).
+
+> The current strategy catalog is an evolving research release. A more comprehensive version will be published after the complete verification and validation of Monte-Neo v0.58.0.
+
 ## The catalog in numbers
 
 <!-- BEGIN SUMMARY -->
