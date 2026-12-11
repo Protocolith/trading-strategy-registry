@@ -79,14 +79,14 @@ def leaderboard(rows: list[dict]) -> str:
     note = " (rows marked * have no public code: result only)" if any(not x["how"].startswith(REPRO) for x in ranked) else ""
     out = [f"Reproduce any row with one command: `uv run tools/reproduce.py <Id>`{note}.",
            "",
-           "| # | Strategy | Asset | Verdict | ARL | Sharpe | Sharpe 2x costs | Max DD |",
-           "|---:|---|---|---|:---:|---:|---:|---:|"]
+           "| # | Strategy | Asset | Verdict | ARL | Sharpe (2x costs) | Max DD |",
+           "|---:|---|---|---|:---:|---:|---:|"]
     for i, x in enumerate(ranked, 1):
         dd = f"{abs(x['dd']) * 100:.0f}%" if x["dd"] is not None else ""
         star = "" if x["how"].startswith(REPRO) else " *"
         verdict = VERDICT_SHORT.get(x["verdict"], x["verdict"].lower().replace("_", " "))
         out.append(f"| {i} | {link(x)}{star}<br><sub>{x['name']}</sub> | {x['asset']} | {verdict} | **{x['arl']}** "
-                   f"| {num(x['sharpe'])} | {num(x['x2'])} | {dd} |")
+                   f"| {num(x['sharpe'])} ({num(x['x2'])}) | {dd} |")
     return "\n".join(out)
 
 
