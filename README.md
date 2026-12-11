@@ -57,33 +57,35 @@ The 25 strongest entries that passed their gate, ranked by ARL, then by validati
 Validation window: 2015-2020 for ETFs, 2021-2024 for crypto. The full list of every record is in **[docs/catalog.md](docs/catalog.md)**.
 
 <!-- BEGIN LEADERBOARD -->
-| # | Id | Strategy | Asset | Verdict | ARL | Sharpe | Sharpe, 2x costs | Max DD | Reproduce |
-|---:|---|---|---|---|---:|---:|---:|---:|---|
-| 1 | [MN-XSM-CRY-009](records/MN-XSM-CRY-009.json) | Composite of cross-sectional scores (LHZ), long-short, BTC-hedged, top 60 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 5 | 1.22 | 1.11 | 30 % | `uv run tools/reproduce.py MN-XSM-CRY-009` |
-| 2 | [MN-TSM-CRY-003](records/MN-TSM-CRY-003.json) | Trend basket: volatility-scaled time-series momentum, 18 coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.39 | 1.38 | 57 % | `uv run tools/reproduce.py MN-TSM-CRY-003` |
-| 3 | [MN-XSM-CRY-025](records/MN-XSM-CRY-025.json) | Composite of cross-sectional scores (LHI), long-short, BTC-hedged, top 60 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.40 | 1.19 | 23 % | `uv run tools/reproduce.py MN-XSM-CRY-025` |
-| 4 | [MN-FAC-CRY-001](records/MN-FAC-CRY-001.json) | Betting against beta: long low-beta, short high-beta coins (BTC-hedged) | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.20 | 1.17 | 41 % | `uv run tools/reproduce.py MN-FAC-CRY-001` |
-| 5 | [MN-XSM-CRY-018](records/MN-XSM-CRY-018.json) | Composite of cross-sectional scores (LHI), long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.30 | 1.09 | 20 % | `uv run tools/reproduce.py MN-XSM-CRY-018` |
-| 6 | [MN-FAC-CRY-004](records/MN-FAC-CRY-004.json) | Betting against beta (long window), long-short, BTC-hedged, reversed sign, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.12 | 1.06 | 30 % | `uv run tools/reproduce.py MN-FAC-CRY-004` |
-| 7 | [MN-XSM-CRY-001](records/MN-XSM-CRY-001.json) | Trend versus market: long-short on distance above SMA relative to BTC | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.01 | 0.93 | 30 % | `uv run tools/reproduce.py MN-XSM-CRY-001` |
-| 8 | [MN-MR-ETF-009](records/MN-MR-ETF-009.json) | Internal bar strength reversion (Pagonidis 2013 (internal bar strength)), QQQ | etf | NEEDS_MORE_EVIDENCE | 3 | 1.09 | 0.90 | 14 % | `uv run tools/reproduce.py MN-MR-ETF-009` |
-| 9 | [MN-XSM-CRY-024](records/MN-XSM-CRY-024.json) | Composite of cross-sectional scores (LHZ), long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.00 | 0.90 | 28 % | `uv run tools/reproduce.py MN-XSM-CRY-024` |
-| 10 | [MN-TSM-CRY-006](records/MN-TSM-CRY-006.json) | Volatility-targeted trend, BTC | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.92 | 0.86 | 32 % | `uv run tools/reproduce.py MN-TSM-CRY-006` |
-| 11 | [MN-MAC-ETF-004](records/MN-MAC-ETF-004.json) | Credit spread timing (high yield vs Treasuries), SPY | etf | NEEDS_MORE_EVIDENCE | 3 | 0.87 | 0.82 | 13 % | `uv run tools/reproduce.py MN-MAC-ETF-004` |
-| 12 | [MN-TSM-ETF-012](records/MN-TSM-ETF-012.json) | 200-day moving average filter, QQQ | etf | NEEDS_MORE_EVIDENCE | 3 | 0.82 | 0.81 | 23 % | `uv run tools/reproduce.py MN-TSM-ETF-012` |
-| 13 | [MN-MAC-ETF-005](records/MN-MAC-ETF-005.json) | Intermarket timing from another market's trend, EEM | etf | NEEDS_MORE_EVIDENCE | 3 | 0.80 | 0.79 | 24 % | `uv run tools/reproduce.py MN-MAC-ETF-005` |
-| 14 | [MN-TSM-CRY-005](records/MN-TSM-CRY-005.json) | Time-series momentum, BTC | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.83 | 0.78 | 58 % | `uv run tools/reproduce.py MN-TSM-CRY-005` |
-| 15 | [MN-XSM-CRY-002](records/MN-XSM-CRY-002.json) | BTC-neutral residual momentum, long-short, 18 coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.88 | 0.77 | 20 % | `uv run tools/reproduce.py MN-XSM-CRY-002` |
-| 16 | [MN-MR-ETF-003](records/MN-MR-ETF-003.json) | Composite of four short-term reversion and calendar rules, QQQ | etf | NEEDS_MORE_EVIDENCE | 3 | 0.92 | 0.77 | 6 % | `uv run tools/reproduce.py MN-MR-ETF-003` |
-| 17 | [MN-TSM-ETF-013](records/MN-TSM-ETF-013.json) | 200-day moving average filter, SPY | etf | NEEDS_MORE_EVIDENCE | 3 | 0.74 | 0.72 | 18 % | `uv run tools/reproduce.py MN-TSM-ETF-013` |
-| 18 | [MN-XSM-CRY-021](records/MN-XSM-CRY-021.json) | Composite of cross-sectional scores (MLB), long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.85 | 0.71 | 23 % | `uv run tools/reproduce.py MN-XSM-CRY-021` |
-| 19 | [MN-CAR-CRY-003](records/MN-CAR-CRY-003.json) | Funding crowding: short coins with the highest trailing perpetual funding, long the lowest (BTC-hedged) | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.78 | 0.70 | 45 % | `uv run tools/reproduce.py MN-CAR-CRY-003` |
-| 20 | [MN-XSM-CRY-007](records/MN-XSM-CRY-007.json) | Distance to the recent high, long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 1.09 | 0.69 | 28 % | `uv run tools/reproduce.py MN-XSM-CRY-007` |
-| 21 | [MN-MAC-ETF-003](records/MN-MAC-ETF-003.json) | Credit spread timing (high yield vs Treasuries), IWM | etf | NEEDS_MORE_EVIDENCE | 3 | 0.71 | 0.67 | 17 % | `uv run tools/reproduce.py MN-MAC-ETF-003` |
-| 22 | [MN-TSM-CRY-004](records/MN-TSM-CRY-004.json) | SMA trend filter, ETH | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.67 | 0.63 | 75 % | `uv run tools/reproduce.py MN-TSM-CRY-004` |
-| 23 | [MN-TSM-ETF-021](records/MN-TSM-ETF-021.json) | 12-month time-series momentum, IEF | etf | NEEDS_MORE_EVIDENCE | 3 | 0.60 | 0.59 | 10 % | `uv run tools/reproduce.py MN-TSM-ETF-021` |
-| 24 | [MN-XSM-CRY-011](records/MN-XSM-CRY-011.json) | Composite of cross-sectional scores (BH), long-short, BTC-hedged, top 30 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.67 | 0.58 | 36 % | `uv run tools/reproduce.py MN-XSM-CRY-011` |
-| 25 | [MN-XSM-CRY-013](records/MN-XSM-CRY-013.json) | Composite of cross-sectional scores (VLH), long-short, BTC-hedged, top 60 liquid coins | crypto | NEEDS_MORE_EVIDENCE | 3 | 0.67 | 0.54 | 40 % | `uv run tools/reproduce.py MN-XSM-CRY-013` |
+Reproduce any row with one command: `uv run tools/reproduce.py <Id>`.
+
+| # | Strategy | Asset | Verdict | ARL | Sharpe | Sharpe 2x costs | Max DD |
+|---:|---|---|---|:---:|---:|---:|---:|
+| 1 | [MN-XSM-CRY-009](records/MN-XSM-CRY-009.json)<br><sub>Composite of cross-sectional scores (LHZ), long-short, BTC-hedged, top 60 liquid coins</sub> | crypto | more evidence | **5** | 1.22 | 1.11 | 30% |
+| 2 | [MN-TSM-CRY-003](records/MN-TSM-CRY-003.json)<br><sub>Trend basket: volatility-scaled time-series momentum, 18 coins</sub> | crypto | more evidence | **3** | 1.39 | 1.38 | 57% |
+| 3 | [MN-XSM-CRY-025](records/MN-XSM-CRY-025.json)<br><sub>Composite of cross-sectional scores (LHI), long-short, BTC-hedged, top 60 liquid coins</sub> | crypto | more evidence | **3** | 1.40 | 1.19 | 23% |
+| 4 | [MN-FAC-CRY-001](records/MN-FAC-CRY-001.json)<br><sub>Betting against beta: long low-beta, short high-beta coins (BTC-hedged)</sub> | crypto | more evidence | **3** | 1.20 | 1.17 | 41% |
+| 5 | [MN-XSM-CRY-018](records/MN-XSM-CRY-018.json)<br><sub>Composite of cross-sectional scores (LHI), long-short, BTC-hedged, top 30 liquid coins</sub> | crypto | more evidence | **3** | 1.30 | 1.09 | 20% |
+| 6 | [MN-FAC-CRY-004](records/MN-FAC-CRY-004.json)<br><sub>Betting against beta (long window), long-short, BTC-hedged, reversed sign, top 30 liquid coins</sub> | crypto | more evidence | **3** | 1.12 | 1.06 | 30% |
+| 7 | [MN-XSM-CRY-001](records/MN-XSM-CRY-001.json)<br><sub>Trend versus market: long-short on distance above SMA relative to BTC</sub> | crypto | more evidence | **3** | 1.01 | 0.93 | 30% |
+| 8 | [MN-MR-ETF-009](records/MN-MR-ETF-009.json)<br><sub>Internal bar strength reversion (Pagonidis 2013 (internal bar strength)), QQQ</sub> | etf | more evidence | **3** | 1.09 | 0.90 | 14% |
+| 9 | [MN-XSM-CRY-024](records/MN-XSM-CRY-024.json)<br><sub>Composite of cross-sectional scores (LHZ), long-short, BTC-hedged, top 30 liquid coins</sub> | crypto | more evidence | **3** | 1.00 | 0.90 | 28% |
+| 10 | [MN-TSM-CRY-006](records/MN-TSM-CRY-006.json)<br><sub>Volatility-targeted trend, BTC</sub> | crypto | more evidence | **3** | 0.92 | 0.86 | 32% |
+| 11 | [MN-MAC-ETF-004](records/MN-MAC-ETF-004.json)<br><sub>Credit spread timing (high yield vs Treasuries), SPY</sub> | etf | more evidence | **3** | 0.87 | 0.82 | 13% |
+| 12 | [MN-TSM-ETF-012](records/MN-TSM-ETF-012.json)<br><sub>200-day moving average filter, QQQ</sub> | etf | more evidence | **3** | 0.82 | 0.81 | 23% |
+| 13 | [MN-MAC-ETF-005](records/MN-MAC-ETF-005.json)<br><sub>Intermarket timing from another market's trend, EEM</sub> | etf | more evidence | **3** | 0.80 | 0.79 | 24% |
+| 14 | [MN-TSM-CRY-005](records/MN-TSM-CRY-005.json)<br><sub>Time-series momentum, BTC</sub> | crypto | more evidence | **3** | 0.83 | 0.78 | 58% |
+| 15 | [MN-XSM-CRY-002](records/MN-XSM-CRY-002.json)<br><sub>BTC-neutral residual momentum, long-short, 18 coins</sub> | crypto | more evidence | **3** | 0.88 | 0.77 | 20% |
+| 16 | [MN-MR-ETF-003](records/MN-MR-ETF-003.json)<br><sub>Composite of four short-term reversion and calendar rules, QQQ</sub> | etf | more evidence | **3** | 0.92 | 0.77 | 6% |
+| 17 | [MN-TSM-ETF-013](records/MN-TSM-ETF-013.json)<br><sub>200-day moving average filter, SPY</sub> | etf | more evidence | **3** | 0.74 | 0.72 | 18% |
+| 18 | [MN-XSM-CRY-021](records/MN-XSM-CRY-021.json)<br><sub>Composite of cross-sectional scores (MLB), long-short, BTC-hedged, top 30 liquid coins</sub> | crypto | more evidence | **3** | 0.85 | 0.71 | 23% |
+| 19 | [MN-CAR-CRY-003](records/MN-CAR-CRY-003.json)<br><sub>Funding crowding: short coins with the highest trailing perpetual funding, long the lowest (BTC-hedged)</sub> | crypto | more evidence | **3** | 0.78 | 0.70 | 45% |
+| 20 | [MN-XSM-CRY-007](records/MN-XSM-CRY-007.json)<br><sub>Distance to the recent high, long-short, BTC-hedged, top 30 liquid coins</sub> | crypto | more evidence | **3** | 1.09 | 0.69 | 28% |
+| 21 | [MN-MAC-ETF-003](records/MN-MAC-ETF-003.json)<br><sub>Credit spread timing (high yield vs Treasuries), IWM</sub> | etf | more evidence | **3** | 0.71 | 0.67 | 17% |
+| 22 | [MN-TSM-CRY-004](records/MN-TSM-CRY-004.json)<br><sub>SMA trend filter, ETH</sub> | crypto | more evidence | **3** | 0.67 | 0.63 | 75% |
+| 23 | [MN-TSM-ETF-021](records/MN-TSM-ETF-021.json)<br><sub>12-month time-series momentum, IEF</sub> | etf | more evidence | **3** | 0.60 | 0.59 | 10% |
+| 24 | [MN-XSM-CRY-011](records/MN-XSM-CRY-011.json)<br><sub>Composite of cross-sectional scores (BH), long-short, BTC-hedged, top 30 liquid coins</sub> | crypto | more evidence | **3** | 0.67 | 0.58 | 36% |
+| 25 | [MN-XSM-CRY-013](records/MN-XSM-CRY-013.json)<br><sub>Composite of cross-sectional scores (VLH), long-short, BTC-hedged, top 60 liquid coins</sub> | crypto | more evidence | **3** | 0.67 | 0.54 | 40% |
 <!-- END LEADERBOARD -->
 
 How to read a row: **ARL** (0-9) measures how much evidence a backtest carries after paying for every variant tried (here
