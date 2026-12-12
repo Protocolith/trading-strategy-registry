@@ -933,6 +933,7 @@
    "known_data_revision": "Yahoo revised the DBC volume history after the record was made (prices unchanged). Volume enters the capacity and impact costs, so the Sharpe moves (0.457 -> about 0.40); verdict and ARL are unchanged. With the original data it reproduces exactly."
   },
   "MN-TSM-ETF-002": {
+   "known_data_revision": "Tie-sensitive rule. Yahoo rescaled the dividend-adjusted FXA prices (factor about 0.16 %). FXA closes sit on the Donchian channel edge on 42 occasions and the rule compares strictly, so float rounding flips the position on 4 days: Sharpe with doubled costs moves (-0.37 -> about -0.42); verdict and ARL are unchanged. With the original data it reproduces exactly.",
    "lab_name": "r6_donchian_fxa",
    "n_trials": 6881,
    "title": "donchian FXA (ETF daily)",
@@ -999,6 +1000,7 @@
    }
   },
   "MN-TSM-ETF-008": {
+   "known_data_revision": "Tie-sensitive rule. Yahoo recomputed the dividend-adjusted UUP prices (relative change up to 3e-7). UUP closes sit exactly on the Donchian channel edge on 119 occasions and the rule compares strictly, so this float noise flips the position on 65 days: Sharpe moves (0.092 -> between 0.03 and 0.12); verdict and ARL are unchanged. With the original data it reproduces exactly.",
    "lab_name": "r6_donchian_uup",
    "n_trials": 6881,
    "title": "donchian UUP (ETF daily)",

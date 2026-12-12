@@ -47,6 +47,8 @@ A single-asset strategy takes about a minute. A cross-sectional crypto strategy 
 of several hundred coins the first time (cached after that). `uv run tools/reproduce.py --list` prints every id.
 Data providers sometimes revise history (Yahoo revised the DBC volumes, for example). The record keeps the original
 result; when a revision moves a number, the tool says so and the verdict and ARL are still compared.
+Some rules are fragile to this: MN-TSM-ETF-002 and MN-TSM-ETF-008 (channel breakouts on thin currency ETFs) flip
+positions on rounding-level price changes. The tool marks them; it is a real weakness of such rules, not hidden.
 
 **Without cloning** (Monte-Neo 0.58 or newer, `pip install -U 'monte-neo[parquet]'`):
 
