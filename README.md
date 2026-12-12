@@ -5,6 +5,10 @@ Every strategy comes with its full source code (MIT), its pre-registered protoco
 **ARL (Alpha Readiness Level)** from the open-source verifier [Monte-Neo](https://github.com/NeoZorK/Monte-Neo), and a
 hash-chained [Protocolith](https://github.com/Protocolith/protocolith) ledger entry. Anyone can re-run any of them with one command.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NeoZorK/Monte-Neo/main/docs/assets/overview-catalog.png" alt="The open catalog: 169 strategies, 79 pass validation, 61 rejected, 110 reach evidence level ARL 3 or higher" width="860"/>
+</p>
+
 > ### ⭐ If you find something useful or interesting here, please star this repository.
 > It costs you one click, and it is the only signal that tells us people want this kept open and growing.
 > Stars on [Monte-Neo](https://github.com/NeoZorK/Monte-Neo) (the verifier) help just as much.
