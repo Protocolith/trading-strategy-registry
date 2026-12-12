@@ -48,6 +48,15 @@ of several hundred coins the first time (cached after that). `uv run tools/repro
 Data providers sometimes revise history (Yahoo revised the DBC volumes, for example). The record keeps the original
 result; when a revision moves a number, the tool says so and the verdict and ARL are still compared.
 
+**Without cloning** (Monte-Neo 0.58 or newer, `pip install -U monte-neo`):
+
+```bash
+monte-neo registry try MN-MR-ETF-004
+```
+
+It downloads the record and its pipeline, checks every file hash against the ledger, fetches the public data, re-runs the
+evaluation and compares the result with the record.
+
 **No install at all:** fork the repository, open *Actions → Reproduce a strategy → Run workflow*, type an id. GitHub runs it
 and shows the comparison in the job summary.
 
