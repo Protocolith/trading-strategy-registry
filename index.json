@@ -1,5 +1,5 @@
 {
- "ledger_head": "b93b778d6d9f1ae13897ec6f4757cb4d758bf92bbac9a8e42178a4e19b09651c",
+ "ledger_head": "3a6ce44c836e1ad05f9f5057fe18067399eadfeccef78e478c89a452365313d5",
  "pipeline": {
   "entry": "tools/reproduce.py",
   "files": {
@@ -143,7 +143,7 @@
     },
     "record": {
      "path": "records/MN-CAR-CRY-003.json",
-     "sha256": "f1cc57a0126f9a91f69f60d59a2bf5aa5c6d1ab5d6a07b1d9618ef3affa2ed22"
+     "sha256": "87b4f41fe01cd3f2970016769b262e78b75b9e88e87a9059f991f6b61dccd0d3"
     },
     "spec": {
      "path": "specs/MN-CAR-CRY-003.spec.json",
@@ -257,7 +257,7 @@
     },
     "record": {
      "path": "records/MN-FAC-CRY-001.json",
-     "sha256": "efe1902e45c50085914644727944092bdee6b730a2241c1d07a14a1e7f405a17"
+     "sha256": "c059a84454615837b4b1c10c488d2c44b857e902ccca273320e4a874a5023a72"
     },
     "spec": {
      "path": "specs/MN-FAC-CRY-001.spec.json",
@@ -295,7 +295,7 @@
     },
     "record": {
      "path": "records/MN-FAC-CRY-002.json",
-     "sha256": "f7f291070a8e9a6100a3269faa1dac087255056e68ea4b1dbe82659077e1249d"
+     "sha256": "89f5505fb5ccd1ff20fc407eb2cf64aa98b157fda13bac2b69b29aa45ba27323"
     },
     "spec": {
      "path": "specs/MN-FAC-CRY-002.spec.json",
@@ -333,7 +333,7 @@
     },
     "record": {
      "path": "records/MN-FAC-CRY-003.json",
-     "sha256": "d7ab51b1b0966343c16f4593fb95a4c2d7bb163280ffc3853f0d893d073b3ba5"
+     "sha256": "e4b44bbcdd4f56d937d3f27410ffc6df0a0256ee428cc39839a219bd926d01c5"
     },
     "spec": {
      "path": "specs/MN-FAC-CRY-003.spec.json",
@@ -371,7 +371,7 @@
     },
     "record": {
      "path": "records/MN-FAC-CRY-004.json",
-     "sha256": "86a25a2467f25f16beeefd7860206ee48a257d79e1136477e88d25631bf0e5bf"
+     "sha256": "11aa7637defe89f2b4a3c60dc83e43142e34e00bb39b84855de3333125304599"
     },
     "spec": {
      "path": "specs/MN-FAC-CRY-004.spec.json",
@@ -409,7 +409,7 @@
     },
     "record": {
      "path": "records/MN-FAC-CRY-005.json",
-     "sha256": "49c1e7835f23ecb9723c268037ba00519b8f5c3a8f75237a892b5dc9db3e393d"
+     "sha256": "29dfeb9c14d4bade06200f3c3a062d08078ecd8e90e34dadb313db62909cdc5a"
     },
     "spec": {
      "path": "specs/MN-FAC-CRY-005.spec.json",
@@ -447,7 +447,7 @@
     },
     "record": {
      "path": "records/MN-FAC-ETF-001.json",
-     "sha256": "f582888a057a60dae0eb6e048894cb449a99d7890f81973ea0f6fdb8e072149e"
+     "sha256": "a8b6caae0292f07ae1e2cd5576a6fb9e054ab4a23747c44d7ebadeabcfc8c13f"
     },
     "spec": {
      "path": "specs/MN-FAC-ETF-001.spec.json",
@@ -485,7 +485,7 @@
     },
     "record": {
      "path": "records/MN-FAC-ETF-002.json",
-     "sha256": "b32d452af4d79eef4b46dafd1947d14aca27cbc373d8c4930aef34e7386efc76"
+     "sha256": "f4759b45ac308c1cd153940349c6cb2b742d08c2365546e56c27981c6f77d181"
     },
     "spec": {
      "path": "specs/MN-FAC-ETF-002.spec.json",
@@ -523,7 +523,7 @@
     },
     "record": {
      "path": "records/MN-FAC-ETF-003.json",
-     "sha256": "5c46f4456abec922ade93a9e1414a2242f5f48b9a6182864ccc74c2db208fefd"
+     "sha256": "8a0f76e67e4df228a0c4077d284e80a8c41a4b3826b1e5a9596fee354a8a3a39"
     },
     "spec": {
      "path": "specs/MN-FAC-ETF-003.spec.json",
@@ -561,7 +561,7 @@
     },
     "record": {
      "path": "records/MN-FAC-ETF-004.json",
-     "sha256": "9cf6909bb5ce710597737015d1fc3e8ad40691c20698b7f0c9567b9761ef117e"
+     "sha256": "c6df7c7008cb4342fd35b2503fd7c825af6d87284e607c40f1b3b36c1e7f6e29"
     },
     "spec": {
      "path": "specs/MN-FAC-ETF-004.spec.json",
@@ -599,7 +599,7 @@
     },
     "record": {
      "path": "records/MN-FAC-ETF-005.json",
-     "sha256": "617ba680061f028ec2e186d96dd886b62d9857d702e4ffcdea8e770c3ec2b97c"
+     "sha256": "492684d2b6c0654d7f829b55ed0e55abff8d31eb0b419fa4aa5a44a6d24a4811"
     },
     "spec": {
      "path": "specs/MN-FAC-ETF-005.spec.json",
@@ -637,7 +637,7 @@
     },
     "record": {
      "path": "records/MN-FAC-ETF-006.json",
-     "sha256": "47c33defac821d92aa476345985c706ddb039a16580c00afeab4ba38d68608ea"
+     "sha256": "c5539bbd3a1914be4f9ce9013ad121aff6e3c266e1e220da0ae46a691ac1eb85"
     },
     "spec": {
      "path": "specs/MN-FAC-ETF-006.spec.json",
@@ -675,7 +675,7 @@
     },
     "record": {
      "path": "records/MN-FAC-ETF-007.json",
-     "sha256": "d0271f72c265a51e2bc96e2af3d41ef534a2f37aa2232e4c82cf3622ab0aca3e"
+     "sha256": "46cc8f7a2f8aa0f0b91cf0a2158a97510bbeb6b84d92e54462f7921d83c5b76b"
     },
     "spec": {
      "path": "specs/MN-FAC-ETF-007.spec.json",
@@ -713,7 +713,7 @@
     },
     "record": {
      "path": "records/MN-FAC-ETF-008.json",
-     "sha256": "0ee5e89c055669b441067a9b5e98ef369e9755db589eaf33806cc886f062bf96"
+     "sha256": "6230471dae5f15d7d7dce88e2f2a58e049c749480a211f0fc02b4aa96c6a5d51"
     },
     "spec": {
      "path": "specs/MN-FAC-ETF-008.spec.json",
@@ -751,7 +751,7 @@
     },
     "record": {
      "path": "records/MN-FAC-ETF-009.json",
-     "sha256": "479710c88eadcf3525b7b70832188cd67684e9015c09d84be49fc02a7b8420c2"
+     "sha256": "e8cd2f8f720d7b8620b7b9359a91a8dae4801b8aa4a9183bc2e1dce79964ed0e"
     },
     "spec": {
      "path": "specs/MN-FAC-ETF-009.spec.json",
@@ -1131,7 +1131,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-002.json",
-     "sha256": "78b02d9ead0e9468c987115235eef205d0bd384a714d5e10ec6d094eab9e7e63"
+     "sha256": "82087b0bbcd6bfd968bb7de486c4652f69f456f63bbed326e31bc7f606918557"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-002.spec.json",
@@ -1169,7 +1169,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-003.json",
-     "sha256": "8cc4918246a4a2ea1c06c0261fcd53bb4fa965ca7663a51490072572f4b8c710"
+     "sha256": "11debd8da690116a8b2c1794c4fa93d9d219000adcca25d006eeb5880ad32850"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-003.spec.json",
@@ -1207,7 +1207,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-004.json",
-     "sha256": "36b1e03fd36e06f4d7fc2030142564d83d9f566645fcb257049f8cbb703cbccd"
+     "sha256": "d9c374ed929b95eee57798dd8945d5660ed4c91cf19face697e88f7910a26147"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-004.spec.json",
@@ -1245,7 +1245,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-005.json",
-     "sha256": "ccf331419b2ffd18f2484ffe166f576c294ad165d3fdb5ece466a44c0f2671f1"
+     "sha256": "bf57f455750d95ea78eb21f06839c110726a6ac34b752f1dd0da55734ae967ae"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-005.spec.json",
@@ -1283,7 +1283,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-006.json",
-     "sha256": "124abaab41d6c604a8e44bfc0ab918c94e107602bb451e5035eb12d30edc602a"
+     "sha256": "fdba08627261c49fa4ff0ee1e752f7fa212e621e9c8bc71ff39756875151e2e5"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-006.spec.json",
@@ -1321,7 +1321,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-007.json",
-     "sha256": "c970bde3de5e5b013a4be6075809efafae30584df66fc248486aa72cdf1e6376"
+     "sha256": "b5ee4e53d9977f7724efe6c345593fd670ec77db1a05b89fd83e308e9c4204e1"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-007.spec.json",
@@ -1359,7 +1359,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-008.json",
-     "sha256": "a28754da4f999dd3813d08623c671ed17bda7ba77b963a95209580f9fdd8c350"
+     "sha256": "483755c582948c1ff2f038ff750172621a34143a15091e1fb5f829c73d0f25dd"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-008.spec.json",
@@ -2879,7 +2879,7 @@
     },
     "record": {
      "path": "records/MN-SEA-ETF-007.json",
-     "sha256": "9c77da4c291fcb66ebdf0bcd0b301d6e34e1e0e3027c9311fea423dcf20d07db"
+     "sha256": "c5c763089e72b471dca67c4b5f761c34390889a3c0624072595b6a2010875254"
     },
     "spec": {
      "path": "specs/MN-SEA-ETF-007.spec.json",
@@ -2917,7 +2917,7 @@
     },
     "record": {
      "path": "records/MN-SEA-ETF-008.json",
-     "sha256": "22c6bad5d8be7a98295a92067ec0c45a1eb3247e029839e2a80b6de43f97c11f"
+     "sha256": "c870e31cb9a0b238d8a91731c7489a31656cfd20d1b661cdce84f4f8e91e8b0d"
     },
     "spec": {
      "path": "specs/MN-SEA-ETF-008.spec.json",
@@ -2955,7 +2955,7 @@
     },
     "record": {
      "path": "records/MN-SEA-ETF-009.json",
-     "sha256": "b5b7af694fa32f821b41f5c4e6be141c8e0ea5c72bc3a32e37ae64cc0e3a1d90"
+     "sha256": "2e34b1afaaf6eed2a4173395bf305c32c7d1cbc22c0edb4c20b23c3c1f1c8367"
     },
     "spec": {
      "path": "specs/MN-SEA-ETF-009.spec.json",
@@ -3075,7 +3075,7 @@
     },
     "record": {
      "path": "records/MN-TSM-CRY-003.json",
-     "sha256": "83e295cd665fd2efcb1bae0977449cf963b4054fa262da6cd1d539337a5c35c8"
+     "sha256": "1194663b10693890087d6557e4ee3d2bee59be7b6a1b813edb09860cc0b481f2"
     },
     "spec": {
      "path": "specs/MN-TSM-CRY-003.spec.json",
@@ -4405,7 +4405,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-001.json",
-     "sha256": "9cc44028dab8a1fba201c7ba0f5587d38dcd44632aecca9688ae14c607742fd1"
+     "sha256": "9970b04cd3e42a4391be5bb56e35affa90695b34582b2e1b98c59096dfed9bc2"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-001.spec.json",
@@ -4443,7 +4443,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-002.json",
-     "sha256": "5868db4e35ff38f46565d8cd3a297e0db541bc668c3ff4be9968eaa21b28e1ca"
+     "sha256": "38f7269cebaec11bb638a5eff49b46e176c88303b304d4f6f47abfacf209d354"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-002.spec.json",
@@ -4481,7 +4481,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-003.json",
-     "sha256": "56c339d550c8cf43cadb66f3b680a06ad41487612fe5a2054ea2bc3a951e0974"
+     "sha256": "e0865dc5737fae24e9fed0a744e4b0bee4683b3c5a82190939b7a36155dcc5d7"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-003.spec.json",
@@ -4519,7 +4519,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-004.json",
-     "sha256": "163f98f0145c017a7fc44d084319b25a080d53e9fe31306909ee19b4c18ebd80"
+     "sha256": "3a9c354d0e322a746a62aefb52f10651b36b42d0a73b2f46aa3bbfb307cb64b9"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-004.spec.json",
@@ -4557,7 +4557,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-005.json",
-     "sha256": "668b8c321680725805ce2040afc664cb117b8d44436a8a6b04ac8a7fd60cefb5"
+     "sha256": "78325fe3ec5e84dd1e9ca70580967a2bc7395ad7824d93c2d36df16ceeb7cbe3"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-005.spec.json",
@@ -4595,7 +4595,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-006.json",
-     "sha256": "081503bcb75e666ec3db29c2492d7d3c264bde12a5ea5d5a2120df76a0b538b7"
+     "sha256": "17bf0e5951c4e5c3e01c412536dde1b114168293beecf43254adfed46e668a2c"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-006.spec.json",
@@ -4633,7 +4633,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-007.json",
-     "sha256": "7ff35e7b7c8638297705cfd16831dbb2cdda985fb0ba5f9bcc3e782eb3920b57"
+     "sha256": "a015faf599967dfd9e753b2d98f8f30f622a5a943df809bb7938c3d8bc93aeac"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-007.spec.json",
@@ -4671,7 +4671,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-008.json",
-     "sha256": "4c33239ba5f9892b59dc9e4230ff01d5f1cf8c4cdf9e1b9915ef27d5e9387d06"
+     "sha256": "e99baee1c270bd168d38a407b90e0939db891b020cb87f8f30f5f19e27ca9e65"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-008.spec.json",
@@ -4709,7 +4709,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-009.json",
-     "sha256": "28b991d4a26c70cf0476af8fceff338496fa83ebf3e042263be572680107e480"
+     "sha256": "dbb34b07098142aac52f6137eebdd238bdf7198b0d208049fb868e781378835a"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-009.spec.json",
@@ -4747,7 +4747,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-010.json",
-     "sha256": "bbdd9fa01b680ccdb193b2007f9e2d445057c485676250bd0ea1b7c50bc93c50"
+     "sha256": "6590071d454f6818a259ba7151d312b21ec0860776c21c07b218c7ad23792568"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-010.spec.json",
@@ -4785,7 +4785,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-011.json",
-     "sha256": "943a65b9f5c7848eab48ff21e096a4821cbc38f703ed51d95bd0e4686655d840"
+     "sha256": "215001afe23c37881eba6791f70da37f6bd6633c6e3091bddd1bc31f2f595791"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-011.spec.json",
@@ -4823,7 +4823,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-012.json",
-     "sha256": "8b16517ef780bae557334e9d118b04e7f50ac166d77c85d41e87a6507dafb81c"
+     "sha256": "3b7a7940476dd25b48d1a1ce08443cbebf81692c1d7eb0ef8f3d401f97ac8944"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-012.spec.json",
@@ -4861,7 +4861,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-013.json",
-     "sha256": "56f09abb11b3622a9cf6c2bfe0b402cb0f06754f231a974777ca82ab95a57dd9"
+     "sha256": "7e9ddef8374ce56cf462cfe37a4b6ac5cb779c0986f616240110ab86268f4188"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-013.spec.json",
@@ -4899,7 +4899,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-014.json",
-     "sha256": "4f396b4744fab7f7de36c7c26570a1c6986ae945e717999f31770eb1858667fa"
+     "sha256": "9d63c3dad5cc685fe8a0be43a5e4a3db9549814c8d4621f1b4da0fc6e61b709e"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-014.spec.json",
@@ -4937,7 +4937,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-015.json",
-     "sha256": "2485f498743c5d50ef5dd727ca80221d48e93a4a3deee40ca813aff804da8640"
+     "sha256": "77016d1220eaffea8961182a1eb84db5830e53f1e3bc7943cfd566d5c9baa8a5"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-015.spec.json",
@@ -4975,7 +4975,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-016.json",
-     "sha256": "d8d263b539a70bd44dc21f487f6e72a49e1e2af2dcda113ce04d6045d48207b3"
+     "sha256": "2560783eaa7f2d1e8591d04f4be540a69bd3f513933a432a0eea6d93e5dccf11"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-016.spec.json",
@@ -5013,7 +5013,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-017.json",
-     "sha256": "ef553fdc3dae82febed5ed469aacfb4db63ebd244fa18f97c11f7b71dbebc518"
+     "sha256": "e6b8c4959297b707c9a4a0babdbb38d3130a11cb698d6b58069218d81b3ffbdc"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-017.spec.json",
@@ -5051,7 +5051,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-018.json",
-     "sha256": "fd6908c4a191c205aa2da45075a99d9cbb0b8588f120f55fe6b0a3db27955590"
+     "sha256": "b304306915b7d64b17ecb2df2db8ac533fdd7bc0fc0014a9b941493f4d5f8cbd"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-018.spec.json",
@@ -5089,7 +5089,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-019.json",
-     "sha256": "5b68a010a0a7aa00372c7d375577f9c8adbcbae7f9922fe143120a20808da18a"
+     "sha256": "d8f63f4e46bf85f93ba7270c453d5beec837f915dc353b573c04818f49bd37a8"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-019.spec.json",
@@ -5127,7 +5127,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-020.json",
-     "sha256": "4f4a1979daba009fc41dbe79d0c525715cca5a6ae9fdbed620605d15d85e6097"
+     "sha256": "2a7e9a6b66c4e02e0f0cfdc462343086c8f1b4223b83a1d8612c7b838312e35f"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-020.spec.json",
@@ -5165,7 +5165,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-021.json",
-     "sha256": "be88c212cdae4318ae572d4a0c08fced23eb08ab1ddc4658045b588d3367aa20"
+     "sha256": "98bb10493e4df1634ac6f5e2308044fe59d3492b2b9c038517642615ed2e3b8c"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-021.spec.json",
@@ -5203,7 +5203,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-022.json",
-     "sha256": "6a4f14cfe24fffefd6dc184a9b65c02ca8f985be8bc508e441db987b3c03080a"
+     "sha256": "3c36fb966cd75e00d14a454d666d601427794e371cdcc38ffc260dc2347df312"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-022.spec.json",
@@ -5241,7 +5241,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-023.json",
-     "sha256": "caa1af5f45e1f2e6285e70242a6853701d6efcedc07e8d28c92d0e221bb6edba"
+     "sha256": "a8dab6f887c3872ba19438de45c2fb32b9cbad4d9f928a7452b861c6c2ab3963"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-023.spec.json",
@@ -5279,7 +5279,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-024.json",
-     "sha256": "2b57614da9c603b51ba6fb58f089dd2d85d9f29c74d12b3521b12ef34056d1ca"
+     "sha256": "62fea0ce2080fc314f794b3f686e0e7bc07d032c7bfaed624b695385dc7ae6ff"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-024.spec.json",
@@ -5317,7 +5317,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-025.json",
-     "sha256": "8378430e2c3149b8ad968e8c5312136fecebcab73d3f3d1a4fa094de66315ef6"
+     "sha256": "95d7f0b60e524da8561892e7eb9420014234ba844dad3fe89971c88a45990612"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-025.spec.json",
@@ -5355,7 +5355,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-026.json",
-     "sha256": "7fd0e643f0b05189fd8ae3694c96ed5d7feed1caf1496b9d74ceb38c470dc74c"
+     "sha256": "efbaa2994e8af3f23d545155cf5459ea8117bef44fa106cc7ed8c54cda384c75"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-026.spec.json",
@@ -5393,7 +5393,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-027.json",
-     "sha256": "4ec633d1dbfcc867e8b6a1f5aa81f93a5d572bad2dede35f7c576a8568ba8548"
+     "sha256": "084b51e987b80d1bfaecc00cd683f065243023bd7ad6ba5fe806300c43fabc16"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-027.spec.json",
@@ -5431,7 +5431,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-028.json",
-     "sha256": "1f1ef4fff973ad3a7f2de889b06dabc123651eeee3edb16671ffa23bddbc48e8"
+     "sha256": "704f52bf70083cad05fab809c20fadf810778326387278548cda20558c758794"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-028.spec.json",
@@ -5469,7 +5469,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-029.json",
-     "sha256": "9fb3c6cb5e4deb2c2f2cfb529319bd2022d3312f325b3c0b09e1a37f8f2b9695"
+     "sha256": "e6999e4e2de7da0f787e4ce6486e5d91b27e96df977347a9b70025ffa7f0d11d"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-029.spec.json",
@@ -5507,7 +5507,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-030.json",
-     "sha256": "fe4bbfa780c87d596843b7e7e3369add66007e685fd679201f9e75c0dd018855"
+     "sha256": "8f28c07d7072f88468106b415540c6be78a55847a9d93c6a0bc440a05c5a1d47"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-030.spec.json",
@@ -5545,7 +5545,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-031.json",
-     "sha256": "ee95432944563036403c352893f059162755230c5a5bd59c72fd77cb3382bb92"
+     "sha256": "210d09055ac9eacbc348c97e0f1b0b98acbc59411107b25376b5b5757b6c4452"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-031.spec.json",
@@ -5583,7 +5583,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-032.json",
-     "sha256": "3234a73d53f9dd777a01e9b3ff8886c74148124423f16f9e6dc4e1cdc8e31b6b"
+     "sha256": "5ca641bcb6fd856797651fb840cc52b004746ca31fc747e7e82d378c77855e9d"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-032.spec.json",
@@ -5621,7 +5621,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-001.json",
-     "sha256": "c3616292ca3b864ac77b86e78413825fbab497bbf5e355f21952773874b38a93"
+     "sha256": "a24cbc2c73376683600314cc084c600b5882af280aa6f51a6e5852012be2dbd7"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-001.spec.json",
@@ -5659,7 +5659,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-002.json",
-     "sha256": "938229afe48e3f999727e51c0042442cc0a464eda938e50846e07025b7aa661c"
+     "sha256": "37b0081907f35175de8b3bd99ee7bb318e76ff15c13b7b47218994071bc932ea"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-002.spec.json",
@@ -5697,7 +5697,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-003.json",
-     "sha256": "12a97c9741259b00237b53730e52aef3572bbd06e75d1a0f600aae46ff753afe"
+     "sha256": "2cd2f7e82c279073f4dd2af6b2a80b78211db6d51b93950f82b1fb2abe429eb3"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-003.spec.json",
@@ -5735,7 +5735,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-004.json",
-     "sha256": "c815ae3dec19a26b3a236acc68a48893567a7d2b14adfeb2ac1e37a05a27429d"
+     "sha256": "1b10db3906ef585612f5d977a75f0de486bb98c51ab30c164c04cd7ddfe36952"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-004.spec.json",
@@ -5773,7 +5773,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-005.json",
-     "sha256": "be7c70eb78ec1d92a9518371b4a9fab7c0726786f72a9d81974db91abeea690b"
+     "sha256": "aa70bcf5d9223789159eb3016e159f49a4e5e730c0614313a060e3a3ff091943"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-005.spec.json",
@@ -5811,7 +5811,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-006.json",
-     "sha256": "f45980fd0546171d9588eb0826518a8b6a340929561e957a641b2cc945d5da3b"
+     "sha256": "865f1f15270c210311d4e558c7579716d26e9eb54e4b957a6fe794cbdf3566a9"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-006.spec.json",
@@ -5849,7 +5849,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-007.json",
-     "sha256": "a0c21af167cf9bf311c00e797e22309a9849a7c0f0098f30edd521fa71d54389"
+     "sha256": "a616b3a249c7fa9ed2eaedaab87283f4d0ccb816f64e61c363854366d59da4e5"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-007.spec.json",
@@ -5887,7 +5887,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-008.json",
-     "sha256": "4632e8eb3845844c26cbda7718ac3c9a6b350f3eb008c9b93000948d02112c63"
+     "sha256": "7fad4ce7812d78705fb54ece96665340c1325aa5e83209e90db546db557a1fcf"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-008.spec.json",
@@ -5925,7 +5925,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-009.json",
-     "sha256": "d6d37ad8075a16c0506d94fe3ec1024083514a433e83c64d87b90c1982d17fd2"
+     "sha256": "d508ea639b559379f7e55ed3d44261ded6b892cc742831d9d457a9a0afe809cb"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-009.spec.json",
@@ -5963,7 +5963,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-010.json",
-     "sha256": "bbc026f7605973176fd248739b476bb941d2ed370d659a32705a0b670e6df80d"
+     "sha256": "2435739204976830734845746bb00dd75dad5ff0d285b520c89204591a99bb01"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-010.spec.json",
@@ -6001,7 +6001,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-011.json",
-     "sha256": "9b3f3be5f70f7d25e53bd69fcd989672ecf5cc026d9149273c0667f69e43239d"
+     "sha256": "859fd4f3feba5fb26b29797cd21a18c25bcd46c3889fb9a2c7a4093cdbcf70e5"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-011.spec.json",
@@ -6039,7 +6039,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-012.json",
-     "sha256": "8681f47de477b19d0a3bdd0b91949be7df5fc52044625c055faedef98875c546"
+     "sha256": "fd2aee724b62de30f316b9195e180f46329bc3ce71a27f49c4917aa457d53c16"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-012.spec.json",
@@ -6077,7 +6077,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-013.json",
-     "sha256": "306c254da7f879fa87431cbe2346d65d8a93959334996e90543ab7d14e13592f"
+     "sha256": "f163a70cb988c5a9d3d0dc16dbd53b05566248c042ba395de2e59dc50b23df9d"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-013.spec.json",
@@ -6115,7 +6115,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-014.json",
-     "sha256": "345b241f2f5cbe2db73739387ad6a5ca0758d7a3759340214d6a845daa28d400"
+     "sha256": "ad59fd7990bed990b76cbb2d975d277275a5756cee9f1e6d8ede6b20ac751577"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-014.spec.json",
@@ -6153,7 +6153,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-015.json",
-     "sha256": "42ab3e8a609680c056276debbccc0e68dc44944ae45e554018fb8b981abba7f6"
+     "sha256": "b4a94966652b581b7805d2eced17b3311e3e50b279954daffde2fde38fad0285"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-015.spec.json",
@@ -6191,7 +6191,7 @@
     },
     "record": {
      "path": "records/MN-XSM-ETF-016.json",
-     "sha256": "b5db5cde1500fb424e750adc2d891f4ee06e616084439aaf89dd01b291c6aa95"
+     "sha256": "53937819a9f397e203033418446cd23ca786a40e67cd3bfb7c9ff3c01e3c5392"
     },
     "spec": {
      "path": "specs/MN-XSM-ETF-016.spec.json",
@@ -6229,7 +6229,7 @@
     },
     "record": {
      "path": "records/MN-XSR-ETF-001.json",
-     "sha256": "7df34162007b6b8b475bf2e590a269484ccfdf94e1196bdbaf740134fb4c608c"
+     "sha256": "7ca6331ce9d5e04410a7a900c29d61c2bdc2502c52140bea36641174ecb60f46"
     },
     "spec": {
      "path": "specs/MN-XSR-ETF-001.spec.json",
@@ -6267,7 +6267,7 @@
     },
     "record": {
      "path": "records/MN-XSR-ETF-002.json",
-     "sha256": "0813c1bee01d94947eb3e8c8eeba1416bd26d9e77d83945a4e9aa500bcdbe360"
+     "sha256": "f30f6f2db5dbab3cded09e81357bb8ba5e5f8ccd19736e342fc35f3614c01f62"
     },
     "spec": {
      "path": "specs/MN-XSR-ETF-002.spec.json",
@@ -6305,7 +6305,7 @@
     },
     "record": {
      "path": "records/MN-XSR-ETF-003.json",
-     "sha256": "94633b325157dbe7c13cbab355754056cead272da201085d77c28c1cdd2456b7"
+     "sha256": "700d5f2e730a1f3dbf371120a09e1629fab59f54f4c74b0e57e8b9dd0101cfae"
     },
     "spec": {
      "path": "specs/MN-XSR-ETF-003.spec.json",
@@ -6343,7 +6343,7 @@
     },
     "record": {
      "path": "records/MN-XSR-ETF-004.json",
-     "sha256": "eba27b5942f449455f2f653f051305ad47a4ca37b2176606ad48a90bdb40d578"
+     "sha256": "1f7423c6c463e684616184f018f67a071d50138a34dbad24673649c6eed5b7ae"
     },
     "spec": {
      "path": "specs/MN-XSR-ETF-004.spec.json",
@@ -6381,7 +6381,7 @@
     },
     "record": {
      "path": "records/MN-XSR-ETF-005.json",
-     "sha256": "8d8af3eed374096c76bc6fdbb9c17f62efb698799c8fe1ec11d54c63b3561da6"
+     "sha256": "c2b1c0393e680d28e25412602c7f47a24fe4dc1cc431d931746c63e9c694b408"
     },
     "spec": {
      "path": "specs/MN-XSR-ETF-005.spec.json",
@@ -6419,7 +6419,7 @@
     },
     "record": {
      "path": "records/MN-XSR-ETF-006.json",
-     "sha256": "6faba0c04b577e405a63232cb332df029069c312e6e26616280a4a9f650204a5"
+     "sha256": "dcb1ee36af72d7d12b140fcb9362057621b2c72e2c8abbc3234d068826050c84"
     },
     "spec": {
      "path": "specs/MN-XSR-ETF-006.spec.json",

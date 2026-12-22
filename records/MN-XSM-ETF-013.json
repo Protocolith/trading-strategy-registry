@@ -84,7 +84,16 @@
   "n_trials_basis": "6881: every variant the Strategy Lab tried in all rounds, screened search variants included (conservative)",
   "data_note": "ETF round 6: daily adjusted bars, next-bar fills, 1 bps commission + 2 bps slippage per side, no short financing; 'validation' = 2015-2020, 'discovery' = before 2015; *_btc keys hold SPY buy-and-hold here",
   "evaluated_code": "the published strategy.py differs from the evaluated file only in its docstring author line",
-  "reproduce": "uv run tools/reproduce.py MN-XSM-ETF-013"
+  "reproduce": "uv run tools/reproduce.py MN-XSM-ETF-013",
+  "book_certificate": {
+   "certificate_id": "3f7933b63b441415",
+   "verdict": "NEEDS_MORE_EVIDENCE",
+   "arl_level": 3,
+   "deflated_sharpe": 0.001,
+   "signal_arl_level": 2,
+   "data": "discovery and validation together",
+   "note": "evaluation.arl_level comes from this book certificate (the traded positions); evaluation.verdict and evaluation.certificate_id come from the signal certificate"
+  }
  },
  "license": "CC-BY-4.0"
 }

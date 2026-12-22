@@ -105,9 +105,16 @@ Reproduce any row with one command: `uv run tools/reproduce.py <Id>`.
 
 How to read a row: **ARL** (0-9) measures how much evidence a backtest carries after paying for every variant tried (here
 `n_trials` = 6881, every variant the lab ever tried). Levels 1-3 mean "clean and honest, but not yet statistically proven";
-level 5 needs significance after that penalty; levels 7+ need an untouched holdout or a forward record. **Verdict** is the
-Monte-Neo verifier's (look-ahead, repaint, data, overfitting and cost checks). Read the record for the full metrics and
-the reasons.
+level 4 needs a Deflated Sharpe of at least 0.8 after that penalty and level 5 adds alpha beyond known factors, but only
+level 6 means "it survives the search", and no strategy here has reached it; levels 7+ need an untouched holdout or a
+forward record. **Verdict** is the Monte-Neo verifier's (look-ahead, repaint, data, overfitting and cost checks). Read the
+record for the full metrics and the reasons.
+
+For cross-sectional strategies Monte-Neo issues two certificates: one for the signal (scores) and one for the book (the
+traded positions). In those records `verdict` and `certificate_id` come from the signal certificate, while `arl_level` comes
+from the book certificate, so the two can differ; `notes.book_certificate` names it. Example, MN-XSM-CRY-009: the signal certificate `95e219b03b82643d` is at
+ARL 3 (Deflated Sharpe 0.118); the book certificate `b1533c59c1152319` is at ARL 5 (0.901, discovery and validation
+together). The record's `validation_deflated_sharpe` of 0.115 covers the validation years only.
 
 ## How to help
 
