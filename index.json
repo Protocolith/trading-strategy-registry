@@ -1,5 +1,5 @@
 {
- "ledger_head": "3a6ce44c836e1ad05f9f5057fe18067399eadfeccef78e478c89a452365313d5",
+ "ledger_head": "cbb67176cb9dce308bb809d8e3485e247ef38d5d99d7d72382229c11c75c6ace",
  "pipeline": {
   "entry": "tools/reproduce.py",
   "files": {
@@ -8,9 +8,9 @@
    "reproduce/lab/etf_ohlcv.py": "f83412f8b1c6feed57ac73addb07abcc221100d19223ca6ff612867d1d6e563e",
    "reproduce/lab/fetch_data.py": "346d0b4caeb60dd7498d1a271b7c2be65545048a4f942010fa3aac649479ed71",
    "reproduce/lab/labcore.py": "783e736bcc4b9acef89d8235d37ae2f7fdec5341a93b7fbcc4f489babf2f5373",
-   "reproduce/lab/labecon.py": "7d2f8822355d3afe994370317915a33980252574ddaac460cbf6e2d3976dff6b",
-   "reproduce/lab/labstages.py": "d7520aee1ecdbb45252e926fd934ca4c4546806e08219a111d987a1535885a23",
-   "reproduce/manifest.json": "cf8597d6f65eed60c78a729ed64789a464fbd89722c8cc1ae83a21144631660d",
+   "reproduce/lab/labecon.py": "55f822c78edc79a9510ee71b1b4bb39c829e44df51d116e4411a0ddfc8a70c95",
+   "reproduce/lab/labstages.py": "a0360be308f25facbcf288d56ddbfc3a6b1c7ac699dd621d97c4bcac186b72a0",
+   "reproduce/manifest.json": "db6bb3a9f4de7c43c50a85ea6d54c3f26ad92060b62437d8299082c34d330bfb",
    "strategies/_common/binance_costs.py": "98e327653b797de402afc2a52646fc4fa1db360b6dd16158d2aac53fc8d4ca5f",
    "strategies/_common/perp_book.py": "28cda0aa6f11b334314c682cb13238b5db358c74b579813eda6005d663ed3fed",
    "strategies/_common/signals.py": "ba4b20d76b1c61f598bdb44e0ba8ba1971ddfddaca5873af128037265df86f16",
@@ -67,7 +67,7 @@
     },
     "record": {
      "path": "records/MN-CAR-CRY-001.json",
-     "sha256": "870d71206eb67c0938b1aa676c87cd549aa2d2bff8f094a5e594747445e34919"
+     "sha256": "9475a3e96f735b85f057a159b866c63440f03ce5cb91248d6e2568b8c8c0c876"
     },
     "spec": {
      "path": "specs/MN-CAR-CRY-001.spec.json",
@@ -83,7 +83,7 @@
    "ledger_status": "PASSED_UNDER_PROTOCOL",
    "name": "Funding carry: long spot / short perpetual basket",
    "signal": "perpetual funding carry (long spot, short perpetual)",
-   "summary": "PASS_WITH_WARNINGS, ARL 1: validation net Sharpe 5.69 (doubled-cost Sharpe not computed, max drawdown 3 %) against 0.78 for BTC buy and hold; passed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
+   "summary": "PASS_WITH_WARNINGS, ARL 1: validation net Sharpe 5.69 (3.20 at doubled costs, max drawdown 3 %) against 0.78 for BTC buy and hold; passed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
    "try": null,
    "verdict": "PASS_WITH_WARNINGS"
   },

@@ -14,7 +14,7 @@
     "verdict": "PASS_WITH_WARNINGS",
     "arl_level": 1,
     "validation_net_sharpe": 5.689,
-    "validation_net_sharpe_costs_x2": null
+    "validation_net_sharpe_costs_x2": 3.202
    }
   },
   "MN-CAR-CRY-002": {
