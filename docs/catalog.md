@@ -200,8 +200,8 @@ doubled-cost Sharpe. Sharpe and drawdown are on the validation window of the rec
 |---|---|---|---|---:|---|---:|---:|---|
 | [MN-CAR-CRY-003](../records/MN-CAR-CRY-003.json) | Funding crowding: short coins with the highest trailing perpetual funding, long the lowest (BTC-hedged) | crypto | NEEDS_MORE_EVIDENCE | 3 | passed | 0.78 | 0.70 | `uv run tools/reproduce.py MN-CAR-CRY-003` |
 | [MN-CAR-CRY-002](../records/MN-CAR-CRY-002.json) | Funding carry v2: long spot / short perpetual, 12 coins, per-coin costs | crypto | PASS_WITH_WARNINGS | 1 | passed | 6.67 | 5.00 | `uv run tools/reproduce.py MN-CAR-CRY-002` |
+| [MN-CAR-CRY-001](../records/MN-CAR-CRY-001.json) | Funding carry: long spot / short perpetual basket | crypto | PASS_WITH_WARNINGS | 1 | passed | 5.69 | 3.20 | `uv run tools/reproduce.py MN-CAR-CRY-001` |
 | [MN-CAR-CRY-005](../records/MN-CAR-CRY-005.json) | Perpetual premium cross-section: long the most discounted perpetuals, short the most stretched premium | crypto | NEEDS_MORE_EVIDENCE | 1 | passed | 0.34 | 0.06 | `uv run tools/reproduce.py MN-CAR-CRY-005` |
-| [MN-CAR-CRY-001](../records/MN-CAR-CRY-001.json) | Funding carry: long spot / short perpetual basket | crypto | PASS_WITH_WARNINGS | 1 | passed | 5.69 |  | `uv run tools/reproduce.py MN-CAR-CRY-001` |
 | [MN-CAR-CRY-004](../records/MN-CAR-CRY-004.json) | Basis reversion: long spot, short perpetual when the perpetual premium is stretched | crypto | NEEDS_MORE_EVIDENCE | 1 | failed | -1.25 |  | `uv run tools/reproduce.py MN-CAR-CRY-004` |
 
 ## Volatility timing (VOL, 4)

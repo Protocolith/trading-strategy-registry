@@ -65,8 +65,17 @@ def net_returns(name: str, cut: pd.Timestamp | None, cost_mult: float = 1.0, pan
     if meta["kind"] == "returns":
         try:
             return mod.returns(lc.panel(meta, cut), **meta["params"], **({"cost_mult": cost_mult} if cost_mult != 1.0 else {})).rename("net")
-        except TypeError:
-            return None if cost_mult != 1.0 else mod.returns(lc.panel(meta, cut), **meta["params"]).rename("net")
+        except TypeError:  # no cost_mult parameter: scale the module's own cost constant instead (funding_carry_basket)
+            if cost_mult == 1.0:
+                return mod.returns(lc.panel(meta, cut), **meta["params"]).rename("net")
+            if not hasattr(mod, "SWITCH_COST"):
+                return None  # costs cannot be scaled: the doubled-cost Sharpe stays missing and the gate stays closed
+            base = mod.SWITCH_COST
+            try:
+                mod.SWITCH_COST = base * cost_mult
+                return mod.returns(lc.panel(meta, cut), **meta["params"]).rename("net")
+            finally:
+                mod.SWITCH_COST = base
     df = lc.load_series("spot", meta["asset"].split("_")[1], cut)  # verify kind: the signal file, next-bar fills
     pos = pd.Series(np.nan_to_num(mod.signal(df, **meta["params"])), index=df["timestamp"]).shift(1).fillna(0)
     c = (lc.COMMISSION_BPS + lc.SLIPPAGE_BPS) / 1e4 * cost_mult

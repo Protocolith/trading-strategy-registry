@@ -135,7 +135,8 @@ def stage_validation(name: str, threads: int = 1) -> dict[str, Any]:
             rec["book_error"] = f"{type(e).__name__}: {str(e)[:300]}"
     rec["economics"] = labecon.economics(name, lc.lab_trials())
     ev = rec["economics"]
-    survives_cost = all(v is None or v > 0 for v in (ev.get("validation", {}).get("sharpe"), ev.get("cost_x2_sharpe_validation")))
+    # a missing number is not a pass: both Sharpe ratios must exist and be positive
+    survives_cost = all(v is not None and v > 0 for v in (ev.get("validation", {}).get("sharpe"), ev.get("cost_x2_sharpe_validation")))
     rec["gate_open"] = bool(rec["verdict"] != "REJECT" and edge(rec) > 0 and survives_cost)  # also: positive net Sharpe with the costs doubled
     if mod.META.get("pair") and rec["pair"]["pairs_checks"]["verdict"] not in ACCEPT:
         rec["gate_open"] = False  # a pair is not verified without the econometric checks (cointegration, stationarity, half-life)
