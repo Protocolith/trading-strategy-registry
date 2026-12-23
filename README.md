@@ -22,7 +22,7 @@ hash-chained [Protocolith](https://github.com/Protocolith/protocolith) ledger en
 - **The Alpha Readiness Level: A Calibrated Evidence Scale for Trading-Strategy Backtests** — [Zenodo](https://doi.org/10.5281/zenodo.24630078) · [SSRN](https://ssrn.com/abstract=7764318) · [SSRN DOI](https://doi.org/10.2139/ssrn.7764318).
 - **Phantom Mean Reversion: How Rolling Hedge Ratios Manufacture Profits in Pairs-Trading Backtests** — [Zenodo](https://doi.org/10.5281/zenodo.24561375) · [SSRN](https://ssrn.com/abstract=7757379) · [SSRN DOI](https://doi.org/10.2139/ssrn.7757379).
 
-> The current strategy catalog is an evolving research release. Each record names the Monte-Neo version that evaluated it (`evaluation.verifier_version`); records are re-checked and the catalog grows as the verifier gets stricter (latest release: [v0.59.0](https://github.com/NeoZorK/Monte-Neo/releases/tag/v0.59.0)).
+> The current strategy catalog is an evolving research release. Each record names the Monte-Neo version that evaluated it (`evaluation.verifier_version`); records are re-checked and the catalog grows as the verifier gets stricter (latest release: [v0.60.0](https://github.com/NeoZorK/Monte-Neo/releases/tag/v0.60.0)).
 
 ## The catalog in numbers
 
@@ -33,6 +33,7 @@ hash-chained [Protocolith](https://github.com/Protocolith/protocolith) ledger en
 - Lab validation gate passed: 79 of 169. A passed gate is a backtest result, not a holdout or live result.
 - **No strategy here is proven robust yet.** None has a holdout or forward record above ARL 5. Finding one, together, is the point.
 <!-- END SUMMARY -->
+- The 79 passes are not 79 independent results: by the correlation of their monthly returns they count as about 11 (ETF) and 6 (crypto). See [how many independent results](docs/independence.md).
 
 The goal of this project: **find a robust strategy together, in the open.** A backtest is the first gate, not the last. What is
 missing is forward evidence: paper and demo-account records over months. We do not have those records yet, so the

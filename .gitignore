@@ -5,3 +5,5 @@ data/
 __pycache__/
 .DS_Store
 ledger/lock
+# derived monthly returns of our own backtests, needed by tools/independence.py (not market data)
+!evidence/monthly_returns_validation.csv

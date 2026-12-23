@@ -23,5 +23,7 @@ jobs:
         run: python3 tools/build_index.py --check
       - name: Check that README and docs/catalog.md are current
         run: python3 tools/build_catalog.py --check
+      - name: Check that docs/independence.md is current
+        run: python3 tools/independence.py --check
       - name: Reproduce two strategies from public data (smoke test)
         run: uv run tools/reproduce_all.py --only MN-MR-ETF-004,MN-TSM-CRY-005
