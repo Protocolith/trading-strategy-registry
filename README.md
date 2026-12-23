@@ -21,6 +21,7 @@ hash-chained [Protocolith](https://github.com/Protocolith/protocolith) ledger en
 
 - **The Alpha Readiness Level: A Calibrated Evidence Scale for Trading-Strategy Backtests** — [Zenodo](https://doi.org/10.5281/zenodo.24630078) · [SSRN](https://ssrn.com/abstract=7764318) · [SSRN DOI](https://doi.org/10.2139/ssrn.7764318).
 - **Phantom Mean Reversion: How Rolling Hedge Ratios Manufacture Profits in Pairs-Trading Backtests** — [Zenodo](https://doi.org/10.5281/zenodo.24561375) · [SSRN](https://ssrn.com/abstract=7757379) · [SSRN DOI](https://doi.org/10.2139/ssrn.7757379).
+- **Protocolith: Design and Tampering Evaluation of a Hash-Chained Ledger for Trial Records** — [Zenodo](https://doi.org/10.5281/zenodo.25124703) · [SSRN](https://ssrn.com/abstract=7816383) · [SSRN DOI](https://doi.org/10.2139/ssrn.7816383).
 
 > The current strategy catalog is an evolving research release. Each record names the Monte-Neo version that evaluated it (`evaluation.verifier_version`); records are re-checked and the catalog grows as the verifier gets stricter (latest release: [v0.60.0](https://github.com/NeoZorK/Monte-Neo/releases/tag/v0.60.0)).
 
