@@ -21,6 +21,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "evidence" / "monthly_returns_validation.csv"
 DOC = ROOT / "docs" / "independence.md"
+FAMILIES = {
+    "CAR": "carry and funding", "FAC": "factors", "MAC": "macro and cross-asset", "MR": "mean reversion", "SEA": "calendar",
+    "TSM": "time-series momentum", "VOL": "volatility", "XSM": "cross-sectional momentum",
+}
 WINDOWS = (  # name, id filter, first month, last month
     ("ETF, validation", "-ETF-", "2015-01", "2020-12"),
     ("Crypto, validation", "-CRY-", "2021-01", "2024-12"),
@@ -77,6 +81,21 @@ def measure(data: dict[str, dict[str, float]], key: str, first: str, last: str) 
     }
 
 
+def families(data: dict[str, dict[str, float]], key: str, first: str, last: str) -> list[tuple[str, int, float | None, float, float]]:
+    """Per signal family: strategies, mean correlation inside, mean correlation with the other families, effective number."""
+    span = months(first, last)
+    rows = {k: u for k, s in sorted(data.items()) if key in k and all(m in s for m in span) and (u := unit([s[m] for m in span]))}
+    chance = 1.0 / (len(span) - 1)
+    out = []
+    for fam in sorted({k.split("-")[1] for k in rows}):
+        own = [k for k in rows if k.split("-")[1] == fam]
+        inside = [sum(x * y for x, y in zip(rows[a], rows[b], strict=True)) for i, a in enumerate(own) for b in own[:i]]
+        across = [sum(x * y for x, y in zip(rows[a], rows[b], strict=True)) for a in own for b in rows if b not in own]
+        excess = max(0.0, 2.0 * sum((r * r - chance) / (1.0 - chance) for r in inside))
+        out.append((fam, len(own), sum(inside) / len(inside) if inside else None, sum(across) / len(across), len(own) ** 2 / (len(own) + excess)))
+    return sorted(out, key=lambda t: (-t[1], t[0]))
+
+
 def page() -> str:
     data = load()
     lines = [
@@ -92,7 +111,18 @@ def page() -> str:
             f"| {name} ({first} to {last}) | {m['n']} | {m['months']} | {m['mean']:+.2f} | **{m['effective']:.1f}** | {m['raw']:.1f} | {m['clusters']} | {m['twins']} |"
         )
     lines += [
-        "", "How to read it:", "",
+        "", "## By signal family", "",
+        "Do the passes share a signal? The family is the second part of the id (`MN-TSM-ETF-023` is time-series momentum).", "",
+        "| Class | Family | Strategies | Mean correlation inside | With other families | Effective number |", "|---|---|---|---|---|---|",
+    ]
+    for name, key, first, last in WINDOWS[:2]:
+        for fam, n, inside, across, eff in families(data, key, first, last):
+            lines.append(f"| {name.split(',')[0]} | {FAMILIES[fam]} ({fam}) | {n} | {'' if inside is None else f'{inside:+.2f}'} | {across:+.2f} | {eff:.1f} |")
+    lines += [
+        "", "Most families overlap more inside than with the rest. ETF momentum does not, and the two ETF calendar rules are a single pair.",
+        "So a family label is a poor cluster: the groups in the first table come from the returns.",
+        "Correlation of returns also misses strategies that hold the same position for different reasons; positions are not compared yet.",
+        "", "## How to read it", "",
         "- The effective number is `N^2 / sum of squared correlations`. Strategies that never move together count one each; copies",
         "  of one strategy count as one.",
         "- 36 to 72 months is a short sample. Read 10.7 as \"about ten\", not as a decimal.",
