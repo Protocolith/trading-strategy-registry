@@ -9,7 +9,28 @@ related markets win and lose in the same months. This page measures how much the
 | Crypto, validation (2021-01 to 2024-12) | 30 | 48 | +0.27 | **6.4** | 5.8 | 10 | 5 |
 | ETF and crypto, common months (2018-01 to 2020-12) | 74 | 36 | +0.19 | **11.2** | 8.7 | 21 | 9 |
 
-How to read it:
+## By signal family
+
+Do the passes share a signal? The family is the second part of the id (`MN-TSM-ETF-023` is time-series momentum).
+
+| Class | Family | Strategies | Mean correlation inside | With other families | Effective number |
+|---|---|---|---|---|---|
+| ETF | mean reversion (MR) | 19 | +0.26 | +0.11 | 5.5 |
+| ETF | time-series momentum (TSM) | 17 | +0.13 | +0.13 | 6.2 |
+| ETF | macro and cross-asset (MAC) | 8 | +0.27 | +0.17 | 4.0 |
+| ETF | calendar (SEA) | 2 | +0.08 | +0.14 | 2.0 |
+| ETF | volatility (VOL) | 2 | +0.41 | +0.19 | 1.7 |
+| Crypto | cross-sectional momentum (XSM) | 18 | +0.31 | +0.21 | 4.5 |
+| Crypto | time-series momentum (TSM) | 5 | +0.62 | +0.20 | 1.9 |
+| Crypto | carry and funding (CAR) | 4 | +0.69 | +0.28 | 1.6 |
+| Crypto | factors (FAC) | 2 | +0.63 | +0.29 | 1.4 |
+| Crypto | calendar (SEA) | 1 |  | +0.21 | 1.0 |
+
+Most families overlap more inside than with the rest. ETF momentum does not, and the two ETF calendar rules are a single pair.
+So a family label is a poor cluster: the groups in the first table come from the returns.
+Correlation of returns also misses strategies that hold the same position for different reasons; positions are not compared yet.
+
+## How to read it
 
 - The effective number is `N^2 / sum of squared correlations`. Strategies that never move together count one each; copies
   of one strategy count as one.

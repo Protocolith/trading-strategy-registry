@@ -25,7 +25,7 @@ hash-chained [Protocolith](https://github.com/Protocolith/protocolith) ledger en
 
 All papers by the maintainer, with BibTeX: [neozork.github.io/publications](https://neozork.github.io/publications.html).
 
-> The current strategy catalog is an evolving research release. Each record names the Monte-Neo version that evaluated it (`evaluation.verifier_version`); records are re-checked and the catalog grows as the verifier gets stricter (latest release: [v0.60.1](https://github.com/NeoZorK/Monte-Neo/releases/tag/v0.60.1)).
+> The current strategy catalog is an evolving research release. Each record names the Monte-Neo version that evaluated it (`evaluation.verifier_version`); records are re-checked and the catalog grows as the verifier gets stricter (latest release: [v0.61.0](https://github.com/NeoZorK/Monte-Neo/releases/tag/v0.61.0)).
 
 ## The catalog in numbers
 
@@ -37,6 +37,7 @@ All papers by the maintainer, with BibTeX: [neozork.github.io/publications](http
 - **No strategy here is proven robust yet.** None has a holdout or forward record above ARL 5. Finding one, together, is the point.
 <!-- END SUMMARY -->
 - The 79 passes are not 79 independent results: by the correlation of their monthly returns they count as about 11 (ETF) and 6 (crypto). See [how many independent results](docs/independence.md).
+- A shallow drawdown can come from sitting in cash. [One number per strategy](docs/drawdown-timing.md) says how much of it is timing.
 
 The goal of this project: **find a robust strategy together, in the open.** A backtest is the first gate, not the last. What is
 missing is forward evidence: paper and demo-account records over months. We do not have those records yet, so the
