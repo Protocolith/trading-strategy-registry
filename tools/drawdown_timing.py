@@ -123,6 +123,39 @@ def one(cid: str, entry: dict, cached: bool = False) -> dict:
             **{k: f"{v:.4f}" for k, v in t.items()}}
 
 
+FAMILY = {"CAR": "carry signal", "FAC": "factors", "MAC": "intermarket timing", "MR": "mean reversion", "SEA": "calendar",
+          "TSM": "trend", "VOL": "volatility", "XSM": "cross-sectional momentum", "XSR": "cross-sectional reversal"}
+
+
+def median(values: list[float]) -> float:
+    v = sorted(values)
+    return (v[len(v) // 2] + v[(len(v) - 1) // 2]) / 2
+
+
+def family_lines(good: list[dict]) -> list[str]:
+    """The same medians with every family counted once, so thirty versions of one idea are one row and not thirty."""
+    out = ["## One row per family", "",
+           "Thirty versions of one idea are not thirty findings. Here every family counts once, by the median of its strategies.", "",
+           "| Family | Crypto strategies | Crypto median | ETF strategies | ETF median |", "|---|---|---|---|---|"]
+    groups: dict[str, dict[str, list[float]]] = {"CRY": {}, "ETF": {}}
+    for r in good:
+        _, fam, market, _ = r["catalog_id"].split("-")
+        groups[market].setdefault(fam, []).append(float(r["share_as_shallow"]))
+    def cell(v: list[float] | None) -> str:
+        return f"{len(v)} | {median(v) + 1e-9:.2f}" if v else "0 | -"  # 1e-9: a half rounds up
+
+    for fam in sorted({*groups["CRY"], *groups["ETF"]}, key=lambda f: FAMILY.get(f, f)):
+        out.append(f"| {FAMILY.get(fam, fam)} ({fam}) | {cell(groups['CRY'].get(fam))} | {cell(groups['ETF'].get(fam))} |")
+    meds = {m: [median(v) for v in g.values()] for m, g in groups.items()}
+    out.append(f"| **Median of the families** | {len(meds['CRY'])} families | **{median(meds['CRY']):.2f}** | {len(meds['ETF'])} families | **{median(meds['ETF']):.2f}** |")
+    rest = [float(r["share_as_shallow"]) for r in good if "-CRY-" in r["catalog_id"] and "-XSM-" not in r["catalog_id"]]
+    one = median([*rest, median(groups["CRY"]["XSM"])])
+    out += ["", f"With only cross-sectional momentum counted once, the crypto median is {one:.2f}. The crypto number stays below the ETF number,",
+            "but this is a hint and not proof: there are few families, some have a single strategy, and all crypto records share one",
+            "market and the same four years.", ""]
+    return out
+
+
 def page() -> str:
     rows = load()
     usable = [r for r in rows.values() if r["share_as_shallow"]]
@@ -161,6 +194,8 @@ def page() -> str:
         "- Strategies of one family overlap (see [How many independent results?](independence.md)).",
         f"- Crypto is mostly one idea in one window: {low(xsm)} of its {low(of('CRY', good))} shares at or below 0.05 belong to cross-sectional momentum",
         "  (XSM), all measured on 2021 to 2024. Do not count them as separate findings.", "",
+        *family_lines(good),
+        "## Every strategy", "",
         "| Strategy | Time in market | Max drawdown | Median of the copies | Share as shallow | Gate |", "|---|---|---|---|---|---|",
     ]
     for r in sorted(good, key=lambda r: (float(r["share_as_shallow"]), r["catalog_id"])):

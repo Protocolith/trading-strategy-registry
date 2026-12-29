@@ -73,13 +73,21 @@ def valid_zip(path: Path) -> bool:
         return False
 
 
-def fetch_one(rel: str, raw: Path, known: dict[str, str]) -> dict:
+def long_past(rel: str, now: float | None = None) -> bool:
+    """True when the file's month ended more than 60 days ago: the archive will not add it any more, so a 404 is final."""
+    month = pd.Period(rel[-11:-4], freq="M")
+    return month.end_time.timestamp() < (now or time.time()) - 60 * 86400
+
+
+def fetch_one(rel: str, raw: Path, known: dict[str, str], absent: frozenset[str] = frozenset()) -> dict:
     dest = raw / rel
     if dest.exists():  # resume: a cached file is reused only if it is a whole zip and matches the manifest hash
         sha = hashlib.sha256(dest.read_bytes()).hexdigest()
         if valid_zip(dest) and known.get(rel, sha) == sha:
             return {"rel": rel, "status": "cached", "sha256": sha}
         dest.unlink()  # truncated or altered: download again
+    if rel in absent:  # the server already said 404 for this old month (coin not listed yet): do not ask again
+        return {"rel": rel, "status": "absent"}
     try:
         blob = get(f"{BASE}/{rel}")
         if blob is None:
@@ -159,11 +167,16 @@ def main() -> int:
     logging.basicConfig(filename=a.root / "logs" / "fetch.log", level=logging.INFO, format="%(asctime)s %(message)s")
     todo = jobs(a.start, a.end, spot, perp, json.loads(a.months_file.read_text()) if a.months_file else None)
     t0, done, stat = time.time(), 0, {}
-    manifest_p, prog_p = a.root / "manifest.json", a.root / "progress.json"
+    manifest_p, prog_p, absent_p = a.root / "manifest.json", a.root / "progress.json", a.root / "absent.json"
     files: dict[str, str] = json.loads(manifest_p.read_text()).get("files", {}) if manifest_p.exists() else {}
     known = dict(files)
+    try:
+        absent = set(json.loads(absent_p.read_text()))
+    except (OSError, ValueError):  # first run, or a damaged file: ask the server again
+        absent = set()
+    skip = frozenset(absent)
     with ThreadPoolExecutor(a.threads) as ex:
-        futs = [ex.submit(fetch_one, rel, raw, known) for _, rel in todo]
+        futs = [ex.submit(fetch_one, rel, raw, known, skip) for _, rel in todo]
         for f in as_completed(futs):
             r = f.result()
             done += 1
@@ -171,6 +184,8 @@ def main() -> int:
             logging.info("%s %s %s", r["status"], r["rel"], r.get("error", ""))
             if "sha256" in r:
                 files[r["rel"]] = r["sha256"]
+            elif r["status"] == "missing" and long_past(r["rel"]):
+                absent.add(r["rel"])
             eta = (time.time() - t0) / done * (len(todo) - done)
             bar = "#" * (30 * done // len(todo))
             sys.stdout.write(f"\r[{bar:<30}] {done}/{len(todo)} ETA {eta:4.0f}s {stat}   ")
@@ -178,7 +193,9 @@ def main() -> int:
             if done % 25 == 0 or done == len(todo):  # progress for lab.py and a partial manifest for the next run
                 write_json(prog_p, {"done": done, "total": len(todo), "stat": stat, "t0": t0, "updated": time.time()})
                 write_json(manifest_p, {"source": BASE, "range": [a.start, a.end], "complete": False, "files": dict(sorted(files.items()))})
+                write_json(absent_p, sorted(absent))
     print()
+    write_json(absent_p, sorted(absent))
     bad, err = stat.get("checksum_mismatch", 0), stat.get("error", 0)
     series = build(raw, out, spot, perp)
     complete = not bad and not err
