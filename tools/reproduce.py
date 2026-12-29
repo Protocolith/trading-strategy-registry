@@ -17,7 +17,7 @@ What it does, in order:
   4. compares verdict, ARL and validation net Sharpe (also at doubled costs) with the record (reproduce/manifest.json\n     holds the same numbers; for MN-TSM-CRY-001, whose record is a holdout result, the lab validation run).
 
 Exit code: 0 reproduced, 1 a difference beyond tolerance, 2 a data or setup error. Re-running resumes: data already
-in the cache is not downloaded again. Cache: $REGISTRY_CACHE, else ~/.cache/trading-strategy-registry.
+in the cache is not downloaded again, and months the server does not have are asked for only once. Cache: $REGISTRY_CACHE, else ~/.cache/trading-strategy-registry.
 Yahoo revises adjusted ETF history when new dividends arrive, so ETF Sharpe ratios may move in the second decimal.
 Not investment advice: a backtest re-run, nothing more.
 """

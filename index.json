@@ -1,12 +1,12 @@
 {
- "ledger_head": "cbb67176cb9dce308bb809d8e3485e247ef38d5d99d7d72382229c11c75c6ace",
+ "ledger_head": "6e1d4d1a8a4e2aede3a6e14a0689c698700c68c055530f3ee34a776edffdda54",
  "pipeline": {
   "entry": "tools/reproduce.py",
   "files": {
    "reproduce/lab/book_verify.py": "a4338ad250853b4b03ec475ae1e52a0e96cd1e356259447904f5dd0390bc7e29",
    "reproduce/lab/data_breaks.json": "a14162efa21208135987e3a234d501dd8bcc9655513f086389949b4f2f95806d",
    "reproduce/lab/etf_ohlcv.py": "f83412f8b1c6feed57ac73addb07abcc221100d19223ca6ff612867d1d6e563e",
-   "reproduce/lab/fetch_data.py": "346d0b4caeb60dd7498d1a271b7c2be65545048a4f942010fa3aac649479ed71",
+   "reproduce/lab/fetch_data.py": "565ae8b66e157958df1ae3b5cb31865161105ea935a3f5fb9435d43c5ed23a04",
    "reproduce/lab/labcore.py": "783e736bcc4b9acef89d8235d37ae2f7fdec5341a93b7fbcc4f489babf2f5373",
    "reproduce/lab/labecon.py": "55f822c78edc79a9510ee71b1b4bb39c829e44df51d116e4411a0ddfc8a70c95",
    "reproduce/lab/labstages.py": "a0360be308f25facbcf288d56ddbfc3a6b1c7ac699dd621d97c4bcac186b72a0",
@@ -67,7 +67,7 @@
     },
     "record": {
      "path": "records/MN-CAR-CRY-001.json",
-     "sha256": "9475a3e96f735b85f057a159b866c63440f03ce5cb91248d6e2568b8c8c0c876"
+     "sha256": "541e174e7227d81002bc0fba19c294d92e6394b55193bf3c2a2fd5016c1c6f25"
     },
     "spec": {
      "path": "specs/MN-CAR-CRY-001.spec.json",
@@ -105,7 +105,7 @@
     },
     "record": {
      "path": "records/MN-CAR-CRY-002.json",
-     "sha256": "4d330f5d46bb70ef1440bbd29b8cb0819dd17701f7fdbb3c044f293fd0da1184"
+     "sha256": "d9b90eaa31e4265ed6a34f147f812fbe26fe6dad0de70f7a8f3c388c110e3d66"
     },
     "spec": {
      "path": "specs/MN-CAR-CRY-002.spec.json",
@@ -181,7 +181,7 @@
     },
     "record": {
      "path": "records/MN-CAR-CRY-004.json",
-     "sha256": "cc685d5f27af1c5b811f3f5750d00692827a51df3eb1645c01247cce72540d3f"
+     "sha256": "61298f239aa8bcc65a109a8f3754721a9a62cb76623228dc0f2f152268c3227f"
     },
     "spec": {
      "path": "specs/MN-CAR-CRY-004.spec.json",
@@ -219,7 +219,7 @@
     },
     "record": {
      "path": "records/MN-CAR-CRY-005.json",
-     "sha256": "022ffa6f18c48328c21201fd439684fd275a6f5771f0f7f87c5465caec49a0c6"
+     "sha256": "4875e96bc38b53561d268db7d846cfd4b3b6919a580bc86a0df4721a86f4f2fb"
     },
     "spec": {
      "path": "specs/MN-CAR-CRY-005.spec.json",
@@ -1435,7 +1435,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-010.json",
-     "sha256": "2063444354d41141093d7ae03277bec0c648cfa5eeb8d99df5f76c11aff53297"
+     "sha256": "c2e84d38a8431cb852617d4fdf387b89427e9b13b0488a2d9a75ce20cb556da8"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-010.spec.json",
@@ -2499,7 +2499,7 @@
     },
     "record": {
      "path": "records/MN-SA-CRY-001.json",
-     "sha256": "9527c26b9cf17d38341ccf1a33ac4840ec48822f88ee61a19ed9339fb8317f21"
+     "sha256": "e7df11eeafc4260253d7a6a9a9cd76e1bf1010d19eaba3264060bc73eed3ac7b"
     },
     "spec": {
      "path": "specs/MN-SA-CRY-001.spec.json",
@@ -2537,7 +2537,7 @@
     },
     "record": {
      "path": "records/MN-SA-CRY-002.json",
-     "sha256": "47c738ece054fce1b8ce0ebb0ca7c932f10aae0a17dc86ed8b310da1296787f2"
+     "sha256": "b97a6622e9422454841c38c8bfbe4ab0326df2ffc8160949e57fca0e87c8e7ca"
     },
     "spec": {
      "path": "specs/MN-SA-CRY-002.spec.json",
@@ -2575,7 +2575,7 @@
     },
     "record": {
      "path": "records/MN-SA-CRY-003.json",
-     "sha256": "243273980c0254ec1d51e2261c296c8768c4e30e5ac4492887f24ab6ce104412"
+     "sha256": "ebb821b72467628300c8e0b39c4f016714763316bc1d1e5ea15a0108152e24b4"
     },
     "spec": {
      "path": "specs/MN-SA-CRY-003.spec.json",
@@ -3227,7 +3227,7 @@
     },
     "record": {
      "path": "records/MN-TSM-CRY-007.json",
-     "sha256": "1c5263af2a525223894d94493b5f9c7455ee58f74994d335a934814b0dc19bff"
+     "sha256": "7b10b664a7e7e80794865f09b0c96369bde37e4fb9acab38f47e08aec4efbb0b"
     },
     "spec": {
      "path": "specs/MN-TSM-CRY-007.spec.json",
