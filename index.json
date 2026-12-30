@@ -1,5 +1,5 @@
 {
- "ledger_head": "6e1d4d1a8a4e2aede3a6e14a0689c698700c68c055530f3ee34a776edffdda54",
+ "ledger_head": "b5ddf650bcf3c2ae6412fcc80a484b8724143441a8583fae7e72a0ca6a0e2cc6",
  "pipeline": {
   "entry": "tools/reproduce.py",
   "files": {
@@ -8,7 +8,7 @@
    "reproduce/lab/etf_ohlcv.py": "f83412f8b1c6feed57ac73addb07abcc221100d19223ca6ff612867d1d6e563e",
    "reproduce/lab/fetch_data.py": "565ae8b66e157958df1ae3b5cb31865161105ea935a3f5fb9435d43c5ed23a04",
    "reproduce/lab/labcore.py": "783e736bcc4b9acef89d8235d37ae2f7fdec5341a93b7fbcc4f489babf2f5373",
-   "reproduce/lab/labecon.py": "55f822c78edc79a9510ee71b1b4bb39c829e44df51d116e4411a0ddfc8a70c95",
+   "reproduce/lab/labecon.py": "1cfcfe9ab6b55c2e5aed50838bbd2c2934a1aa6736a6011dbb88a6459bf7c302",
    "reproduce/lab/labstages.py": "a0360be308f25facbcf288d56ddbfc3a6b1c7ac699dd621d97c4bcac186b72a0",
    "reproduce/manifest.json": "db6bb3a9f4de7c43c50a85ea6d54c3f26ad92060b62437d8299082c34d330bfb",
    "strategies/_common/binance_costs.py": "98e327653b797de402afc2a52646fc4fa1db360b6dd16158d2aac53fc8d4ca5f",
@@ -333,7 +333,7 @@
     },
     "record": {
      "path": "records/MN-FAC-CRY-003.json",
-     "sha256": "e4b44bbcdd4f56d937d3f27410ffc6df0a0256ee428cc39839a219bd926d01c5"
+     "sha256": "0fbb84ad2fb529d2d9b6d9902cdbe71a61146244cebd859da0f0e766e58a05a4"
     },
     "spec": {
      "path": "specs/MN-FAC-CRY-003.spec.json",
@@ -371,7 +371,7 @@
     },
     "record": {
      "path": "records/MN-FAC-CRY-004.json",
-     "sha256": "11aa7637defe89f2b4a3c60dc83e43142e34e00bb39b84855de3333125304599"
+     "sha256": "0bb991e4554578af236100df3e93037206818ac10d512ce3460a1941f90f2158"
     },
     "spec": {
      "path": "specs/MN-FAC-CRY-004.spec.json",
@@ -409,7 +409,7 @@
     },
     "record": {
      "path": "records/MN-FAC-CRY-005.json",
-     "sha256": "29dfeb9c14d4bade06200f3c3a062d08078ecd8e90e34dadb313db62909cdc5a"
+     "sha256": "1dcb295317a367ef329c40f6a356663937ed756c76f74355dbe54e80d1fd755f"
     },
     "spec": {
      "path": "specs/MN-FAC-CRY-005.spec.json",
@@ -1207,7 +1207,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-004.json",
-     "sha256": "d9c374ed929b95eee57798dd8945d5660ed4c91cf19face697e88f7910a26147"
+     "sha256": "3a53f50f64457a2cc126c302a6a4c05027588a25a5793c569467b37149045681"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-004.spec.json",
@@ -1245,7 +1245,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-005.json",
-     "sha256": "bf57f455750d95ea78eb21f06839c110726a6ac34b752f1dd0da55734ae967ae"
+     "sha256": "e3dd6b3f76e7429f5f747e74b7e8b8682c755facea2b3e379f0c70909b7a86fb"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-005.spec.json",
@@ -1283,7 +1283,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-006.json",
-     "sha256": "fdba08627261c49fa4ff0ee1e752f7fa212e621e9c8bc71ff39756875151e2e5"
+     "sha256": "fb8f3b491c9841896b07498593417fce13d707c01c113e2edabe6138d2be457b"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-006.spec.json",
@@ -1321,7 +1321,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-007.json",
-     "sha256": "b5ee4e53d9977f7724efe6c345593fd670ec77db1a05b89fd83e308e9c4204e1"
+     "sha256": "6583b46c069b7995902a79fdb741b017bfb66003aaaa927ad72c2795f097a7b2"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-007.spec.json",
@@ -1359,7 +1359,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-008.json",
-     "sha256": "483755c582948c1ff2f038ff750172621a34143a15091e1fb5f829c73d0f25dd"
+     "sha256": "265b0617417731a8e4d2804f185a853f5301741c993c65ac9aab11f899b84303"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-008.spec.json",
@@ -4519,7 +4519,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-004.json",
-     "sha256": "3a9c354d0e322a746a62aefb52f10651b36b42d0a73b2f46aa3bbfb307cb64b9"
+     "sha256": "eb3da40172c28a80c7a00e2c19e0ebe95976da2991c047f2df3e6f7d2ca7c06b"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-004.spec.json",
@@ -4557,7 +4557,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-005.json",
-     "sha256": "78325fe3ec5e84dd1e9ca70580967a2bc7395ad7824d93c2d36df16ceeb7cbe3"
+     "sha256": "5334ac5bf25d890bb9ec9bc0c54a3f74798cd2a85183d2fd01b59ffa854ce98d"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-005.spec.json",
@@ -4595,7 +4595,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-006.json",
-     "sha256": "17bf0e5951c4e5c3e01c412536dde1b114168293beecf43254adfed46e668a2c"
+     "sha256": "ef59f36cea2660cd14fc61321de83710f0819bf9c8c72c5201eed8c849ae6007"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-006.spec.json",
@@ -4633,7 +4633,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-007.json",
-     "sha256": "a015faf599967dfd9e753b2d98f8f30f622a5a943df809bb7938c3d8bc93aeac"
+     "sha256": "f1d33d13e9b2764b761c3195e15126c82eba18b6d2c05626cfa8b45a564cee82"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-007.spec.json",
@@ -4671,7 +4671,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-008.json",
-     "sha256": "e99baee1c270bd168d38a407b90e0939db891b020cb87f8f30f5f19e27ca9e65"
+     "sha256": "bdb8cb085d03bdc28428541b64ce87f0eb06f1c9b12aa7be0b377501c8677d9e"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-008.spec.json",
@@ -4709,7 +4709,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-009.json",
-     "sha256": "dbb34b07098142aac52f6137eebdd238bdf7198b0d208049fb868e781378835a"
+     "sha256": "221ca144d4c53f16cb8663e76f7b452f2a0edad9e1ebf060cbe25efbe3bb9498"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-009.spec.json",
@@ -4747,7 +4747,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-010.json",
-     "sha256": "6590071d454f6818a259ba7151d312b21ec0860776c21c07b218c7ad23792568"
+     "sha256": "afde29a315fb0ce9345fe887c39c642cd7b6a2f7d371f60ad8fe37a0dac368f1"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-010.spec.json",
@@ -4785,7 +4785,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-011.json",
-     "sha256": "215001afe23c37881eba6791f70da37f6bd6633c6e3091bddd1bc31f2f595791"
+     "sha256": "1af4f5c3be5cebfb703a1e09181fc148c8afcf08706ec7677b9be8a0f9aa90a5"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-011.spec.json",
@@ -4823,7 +4823,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-012.json",
-     "sha256": "3b7a7940476dd25b48d1a1ce08443cbebf81692c1d7eb0ef8f3d401f97ac8944"
+     "sha256": "8cd6a883ffd627d028af842cfa9c0d855687ec0eb37057d79c4b8653aa55752b"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-012.spec.json",
@@ -4861,7 +4861,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-013.json",
-     "sha256": "7e9ddef8374ce56cf462cfe37a4b6ac5cb779c0986f616240110ab86268f4188"
+     "sha256": "a463498f3beaf1ae5699bd26fded544d16be59a9eb6c07bc302ae824f5c5c734"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-013.spec.json",
@@ -4899,7 +4899,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-014.json",
-     "sha256": "9d63c3dad5cc685fe8a0be43a5e4a3db9549814c8d4621f1b4da0fc6e61b709e"
+     "sha256": "d86e73cd093566d194dc26e0a3255a76178972010b09afe25b19bcd1b1b537ea"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-014.spec.json",
@@ -4937,7 +4937,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-015.json",
-     "sha256": "77016d1220eaffea8961182a1eb84db5830e53f1e3bc7943cfd566d5c9baa8a5"
+     "sha256": "1e111c558edec7f958b75e318a334de4fb6ed848e95672d7c27733c6b205887d"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-015.spec.json",
@@ -4975,7 +4975,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-016.json",
-     "sha256": "2560783eaa7f2d1e8591d04f4be540a69bd3f513933a432a0eea6d93e5dccf11"
+     "sha256": "702b273fd44e53402f69896013d9764beb1bdd9db98b99bdde1e063ea306673c"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-016.spec.json",
@@ -5013,7 +5013,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-017.json",
-     "sha256": "e6b8c4959297b707c9a4a0babdbb38d3130a11cb698d6b58069218d81b3ffbdc"
+     "sha256": "363d42f0c5e1fa2969b5c08ac887941b270e9a4f45960869e6a0ae06036cdc91"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-017.spec.json",
@@ -5051,7 +5051,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-018.json",
-     "sha256": "b304306915b7d64b17ecb2df2db8ac533fdd7bc0fc0014a9b941493f4d5f8cbd"
+     "sha256": "3b9e287a4b1421922992a19b8ca4125cc9960a7b6566e9ed787536db1c901871"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-018.spec.json",
@@ -5089,7 +5089,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-019.json",
-     "sha256": "d8f63f4e46bf85f93ba7270c453d5beec837f915dc353b573c04818f49bd37a8"
+     "sha256": "34692b954b12f367edaf898c2a8aa6810f7b3bc5014a10ce50e9e877fe0eb6f8"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-019.spec.json",
@@ -5127,7 +5127,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-020.json",
-     "sha256": "2a7e9a6b66c4e02e0f0cfdc462343086c8f1b4223b83a1d8612c7b838312e35f"
+     "sha256": "89ceb8f777c51d2d7465fcc60efedc2fc53ce9588d5eb44614821d47db555404"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-020.spec.json",
@@ -5165,7 +5165,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-021.json",
-     "sha256": "98bb10493e4df1634ac6f5e2308044fe59d3492b2b9c038517642615ed2e3b8c"
+     "sha256": "9896b2b0a3905079772737185d9ebeda4ea41299f5b4243a5f84d49b1aa6291d"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-021.spec.json",
@@ -5203,7 +5203,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-022.json",
-     "sha256": "3c36fb966cd75e00d14a454d666d601427794e371cdcc38ffc260dc2347df312"
+     "sha256": "f6f5fa9d167e76c984df80ef1b2f9915d74785877cbe432218fb149ae66f8c51"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-022.spec.json",
@@ -5241,7 +5241,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-023.json",
-     "sha256": "a8dab6f887c3872ba19438de45c2fb32b9cbad4d9f928a7452b861c6c2ab3963"
+     "sha256": "6a927d5ea72a9156fe3dd7567ef166e6ae520088a308d7eddfc6e7a714391ff7"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-023.spec.json",
@@ -5279,7 +5279,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-024.json",
-     "sha256": "62fea0ce2080fc314f794b3f686e0e7bc07d032c7bfaed624b695385dc7ae6ff"
+     "sha256": "6ec527b6d7dfa05de7e71b730648c13af41254c957ff754472d4d31e3214df38"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-024.spec.json",
@@ -5317,7 +5317,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-025.json",
-     "sha256": "95d7f0b60e524da8561892e7eb9420014234ba844dad3fe89971c88a45990612"
+     "sha256": "1d03c78f9951c748c8139aea3210e8b62d2aae15da0079461f30e14e4e24c00f"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-025.spec.json",
@@ -5355,7 +5355,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-026.json",
-     "sha256": "efbaa2994e8af3f23d545155cf5459ea8117bef44fa106cc7ed8c54cda384c75"
+     "sha256": "6eabd4a9c8f11414851217ae3be588cd5b76945397830e55ed01720168b6a417"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-026.spec.json",
@@ -5393,7 +5393,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-027.json",
-     "sha256": "084b51e987b80d1bfaecc00cd683f065243023bd7ad6ba5fe806300c43fabc16"
+     "sha256": "b5da04737b3f19eb404bfc5d7d86dbcd84fcb1503992e8eaa2ed63108aba3248"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-027.spec.json",
@@ -5431,7 +5431,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-028.json",
-     "sha256": "704f52bf70083cad05fab809c20fadf810778326387278548cda20558c758794"
+     "sha256": "7060838876a55209411871a3155e160d2b86f14aced9a19a8794ac42b28ec0f4"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-028.spec.json",
@@ -5469,7 +5469,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-029.json",
-     "sha256": "e6999e4e2de7da0f787e4ce6486e5d91b27e96df977347a9b70025ffa7f0d11d"
+     "sha256": "5a0052200d44323fcf7aa2b7db58bd750f62cb03a773b39b0795dc89dc22a88d"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-029.spec.json",
@@ -5507,7 +5507,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-030.json",
-     "sha256": "8f28c07d7072f88468106b415540c6be78a55847a9d93c6a0bc440a05c5a1d47"
+     "sha256": "9803d1fefdb1c45fd103d51ce8c5f73b8de0a7552a74a7d77979d16d4ed0b6e5"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-030.spec.json",
@@ -5545,7 +5545,7 @@
     },
     "record": {
      "path": "records/MN-XSM-CRY-031.json",
-     "sha256": "210d09055ac9eacbc348c97e0f1b0b98acbc59411107b25376b5b5757b6c4452"
+     "sha256": "5d5df5c0bc2a183b4cf07e9ef4474ba27ddf31896a1e678a849b2fec80dc88e1"
     },
     "spec": {
      "path": "specs/MN-XSM-CRY-031.spec.json",

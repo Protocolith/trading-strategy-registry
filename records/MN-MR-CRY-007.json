@@ -67,7 +67,7 @@
   "arl_provisional": true,
   "arl_summary": "ARL 3/9 — blocked at 4: the signal predicts (selection_adjusted_sharpe)",
   "n_trials_basis": "6881: every variant the Strategy Lab tried in all rounds, screened search variants included (conservative)",
-  "data_note": "daily bars, fills at the next close, per-coin Binance fees + spread (VIP0), no funding on perpetual shorts, survivors-only universe",
+  "data_note": "daily bars, fills at the next close, per-coin Binance fees + spread (VIP0), no funding on perpetual shorts, 645-coin universe that includes delisted coins while the archive has their data",
   "evaluated_code": "the published strategy.py differs from the evaluated file only in its docstring author line",
   "reproduce": "uv run tools/reproduce.py MN-MR-CRY-007",
   "book_certificate": {
