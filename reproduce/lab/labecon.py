@@ -7,6 +7,7 @@ shorts in the long-short ideas is not modelled (stated in every report). Not inv
 
 from __future__ import annotations
 
+import json
 import sys
 from typing import Any
 
@@ -159,6 +160,14 @@ def metrics(net: pd.Series, bench: pd.Series, n_trials: int) -> dict[str, Any]:
             "deflated_sharpe": round(float(ds["deflated_sharpe"]), 3), "btc_buyhold_sharpe": _sharpe(b)}
 
 
+def universe_note(name: str) -> str:
+    """The wide list holds coins that were delisted later (each one trades until its data ends); the short lists hold today's survivors."""
+    wide = set(json.loads((lc.STRATS / "_common" / "wide_universe.json").read_text()))
+    if set(lc.load_module(name).META.get("universe") or []) == wide:
+        return f"{len(wide)}-coin universe that includes delisted coins while the archive has their data"
+    return "survivors-only universe"
+
+
 def economics(name: str, n_trials: int) -> dict[str, Any]:
     """Cost-aware P&L on everything before the holdout (the holdout is never read), split into discovery and validation, with cost x2."""
     if lc.is_etf(lc.load_module(name).META):
@@ -177,5 +186,5 @@ def economics(name: str, n_trials: int) -> dict[str, Any]:
         out["cost_x2_sharpe_discovery"] = _sharpe(dbl[dbl.index < lc.VAL_START])
     out["by_year"] = {str(y): {"sharpe": _sharpe(g), "return": round(float((1 + g).prod() - 1), 3), "btc_return": round(float((1 + bench.reindex(g.index).fillna(0)).prod() - 1), 3)}
                       for y, g in base.groupby(base.index.year)}
-    out["notes"] = ["daily bars, fills at the next close, per-coin Binance fees + spread (VIP0), no funding on perpetual shorts, survivors-only universe"]
+    out["notes"] = [f"daily bars, fills at the next close, per-coin Binance fees + spread (VIP0), no funding on perpetual shorts, {universe_note(name)}"]
     return out
