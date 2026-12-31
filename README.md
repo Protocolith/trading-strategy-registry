@@ -25,7 +25,7 @@ hash-chained [Protocolith](https://github.com/Protocolith/protocolith) ledger en
 
 All papers by the maintainer, with BibTeX: [neozork.github.io/publications](https://neozork.github.io/publications.html).
 
-> The current strategy catalog is an evolving research release. Each record names the Monte-Neo version that evaluated it (`evaluation.verifier_version`); records are re-checked and the catalog grows as the verifier gets stricter (latest release: [v0.61.3](https://github.com/NeoZorK/Monte-Neo/releases/tag/v0.61.3)).
+> The current strategy catalog is an evolving research release. Each record names the Monte-Neo version that evaluated it (`evaluation.verifier_version`); records are re-checked and the catalog grows as the verifier gets stricter (latest release: [v0.61.4](https://github.com/NeoZorK/Monte-Neo/releases/tag/v0.61.4)).
 
 ## The catalog in numbers
 
