@@ -23,7 +23,7 @@ How to read it:
 - The records that passed the gate were chosen by their return in the same window, so a low share is partly selection.
 - With this many strategies some land below 0.05 by luck: compare with the last column.
 - Strategies of one family overlap (see [How many independent results?](independence.md)).
-- Crypto is mostly one idea in one window: 12 of its 17 shares at or below 0.05 belong to cross-sectional momentum
+- Crypto is mostly one idea in one window: 13 of its 17 shares at or below 0.05 belong to cross-sectional momentum
   (XSM), all measured on 2021 to 2024. Do not count them as separate findings.
 
 ## One row per family
@@ -34,16 +34,16 @@ Thirty versions of one idea are not thirty findings. Here every family counts on
 |---|---|---|---|---|
 | calendar (SEA) | 1 | 0.19 | 9 | 0.45 |
 | carry signal (CAR) | 1 | 0.11 | 0 | - |
-| cross-sectional momentum (XSM) | 32 | 0.11 | 16 | 0.91 |
+| cross-sectional momentum (XSM) | 37 | 0.15 | 16 | 0.91 |
 | cross-sectional reversal (XSR) | 0 | - | 6 | 0.40 |
 | factors (FAC) | 5 | 0.05 | 9 | 0.52 |
 | intermarket timing (MAC) | 0 | - | 8 | 0.39 |
-| mean reversion (MR) | 9 | 0.53 | 27 | 0.53 |
+| mean reversion (MR) | 4 | 0.76 | 27 | 0.53 |
 | trend (TSM) | 4 | 0.23 | 26 | 0.28 |
 | volatility (VOL) | 0 | - | 4 | 0.17 |
-| **Median of the families** | 6 families | **0.15** | 8 families | **0.42** |
+| **Median of the families** | 6 families | **0.17** | 8 families | **0.42** |
 
-With only cross-sectional momentum counted once, the crypto median is 0.22. The crypto number stays below the ETF number,
+With only cross-sectional momentum counted once, the crypto median is 0.24. The crypto number stays below the ETF number,
 but this is a hint and not proof: there are few families, some have a single strategy, and all crypto records share one
 market and the same four years.
 

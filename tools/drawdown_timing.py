@@ -60,6 +60,12 @@ def record(cid: str) -> dict:
     return json.loads((ROOT / "records" / f"{cid}.json").read_text(encoding="utf-8"))["evaluation"]
 
 
+def family(cid: str) -> str:
+    """The signal family: the second part of the id, unless the record corrects it (ids are permanent)."""
+    notes = json.loads((ROOT / "records" / f"{cid}.json").read_text(encoding="utf-8")).get("notes", {})
+    return notes.get("signal_family") or cid.split("-")[1]
+
+
 def shift_test(held, ret, fee) -> dict:
     """held, ret: days x instruments; fee per unit of turnover. Shares over the shifted copies, never the strategy itself."""
     import numpy as np
@@ -139,8 +145,8 @@ def family_lines(good: list[dict]) -> list[str]:
            "| Family | Crypto strategies | Crypto median | ETF strategies | ETF median |", "|---|---|---|---|---|"]
     groups: dict[str, dict[str, list[float]]] = {"CRY": {}, "ETF": {}}
     for r in good:
-        _, fam, market, _ = r["catalog_id"].split("-")
-        groups[market].setdefault(fam, []).append(float(r["share_as_shallow"]))
+        market = r["catalog_id"].split("-")[2]
+        groups[market].setdefault(family(r["catalog_id"]), []).append(float(r["share_as_shallow"]))
     def cell(v: list[float] | None) -> str:
         return f"{len(v)} | {median(v) + 1e-9:.2f}" if v else "0 | -"  # 1e-9: a half rounds up
 
@@ -148,7 +154,7 @@ def family_lines(good: list[dict]) -> list[str]:
         out.append(f"| {FAMILY.get(fam, fam)} ({fam}) | {cell(groups['CRY'].get(fam))} | {cell(groups['ETF'].get(fam))} |")
     meds = {m: [median(v) for v in g.values()] for m, g in groups.items()}
     out.append(f"| **Median of the families** | {len(meds['CRY'])} families | **{median(meds['CRY']):.2f}** | {len(meds['ETF'])} families | **{median(meds['ETF']):.2f}** |")
-    rest = [float(r["share_as_shallow"]) for r in good if "-CRY-" in r["catalog_id"] and "-XSM-" not in r["catalog_id"]]
+    rest = [float(r["share_as_shallow"]) for r in good if "-CRY-" in r["catalog_id"] and family(r["catalog_id"]) != "XSM"]
     one = median([*rest, median(groups["CRY"]["XSM"])])
     out += ["", f"With only cross-sectional momentum counted once, the crypto median is {one:.2f}. The crypto number stays below the ETF number,",
             "but this is a hint and not proof: there are few families, some have a single strategy, and all crypto records share one",
@@ -182,7 +188,7 @@ def page() -> str:
         if v:
             med = (v[len(v) // 2] + v[(len(v) - 1) // 2]) / 2
             lines.append(f"| {name} | {len(v)} | {med:.2f} | {low(rs)} | about {0.05 * len(v):.0f} |")
-    xsm = [r for r in good if r["catalog_id"].startswith("MN-XSM-CRY-")]
+    xsm = [r for r in good if "-CRY-" in r["catalog_id"] and family(r["catalog_id"]) == "XSM"]
     skipped = [r for r in rows.values() if r["status"] != "ok"]
     lines += [
         "", "How to read it:", "",

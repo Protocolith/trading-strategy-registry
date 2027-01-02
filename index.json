@@ -1,5 +1,5 @@
 {
- "ledger_head": "b5ddf650bcf3c2ae6412fcc80a484b8724143441a8583fae7e72a0ca6a0e2cc6",
+ "ledger_head": "51fba9275c4d1fa9bb53563181c3481b86cbc87f6c83079e17d10216c7c96ddd",
  "pipeline": {
   "entry": "tools/reproduce.py",
   "files": {
@@ -1207,7 +1207,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-004.json",
-     "sha256": "3a53f50f64457a2cc126c302a6a4c05027588a25a5793c569467b37149045681"
+     "sha256": "256c1392838a5d15b14b3cdcd24d094de11a61df0a5b14c9def5114bb16cac72"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-004.spec.json",
@@ -1222,7 +1222,7 @@
    ],
    "ledger_status": "NEGATIVE_RESULT_UNDER_PROTOCOL",
    "name": "Search candidate f00bda81: rev {'lookback': 3} sign 1, top 60 liquid coins",
-   "signal": "short-term reversal, long-short, BTC-hedged (found by a search)",
+   "signal": "short-term momentum, long-short, BTC-hedged (found by a search)",
    "summary": "Rejected by Monte-Neo (ARL 3): validation net Sharpe 0.84 (0.55 at doubled costs, max drawdown 15 %) against 0.78 for BTC buy and hold; failed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
    "try": null,
    "verdict": "REJECT"
@@ -1245,7 +1245,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-005.json",
-     "sha256": "e3dd6b3f76e7429f5f747e74b7e8b8682c755facea2b3e379f0c70909b7a86fb"
+     "sha256": "16592771a61601943edb5842be94ad5de8539f959c9b52e2251fed365ba8ee78"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-005.spec.json",
@@ -1260,7 +1260,7 @@
    ],
    "ledger_status": "NEGATIVE_RESULT_UNDER_PROTOCOL",
    "name": "Search candidate f672efd5: strev {'lookback': 5, 'mode': 'volnorm'} sign 1, top 30 liquid coins",
-   "signal": "volume-normalised short-term reversal, long-short, BTC-hedged (found by a search)",
+   "signal": "volatility-normalised short-term momentum, long-short, BTC-hedged (found by a search)",
    "summary": "NEEDS_MORE_EVIDENCE, ARL 3: validation net Sharpe 0.43 (-0.02 at doubled costs, max drawdown 50 %) against 0.78 for BTC buy and hold; failed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
    "try": null,
    "verdict": "NEEDS_MORE_EVIDENCE"
@@ -1283,7 +1283,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-006.json",
-     "sha256": "fb8f3b491c9841896b07498593417fce13d707c01c113e2edabe6138d2be457b"
+     "sha256": "6542b48ef62582979a0994fd5eedf6d2c5bbdcc70461cd4e3e6bc5f9ea3a673a"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-006.spec.json",
@@ -1298,7 +1298,7 @@
    ],
    "ledger_status": "NEGATIVE_RESULT_UNDER_PROTOCOL",
    "name": "Search candidate 1df4d9a2: rev {'lookback': 14} sign 1, top 60 liquid coins",
-   "signal": "short-term reversal, long-short, BTC-hedged (found by a search)",
+   "signal": "short-term momentum, long-short, BTC-hedged (found by a search)",
    "summary": "NEEDS_MORE_EVIDENCE, ARL 3: validation net Sharpe -0.10 (-0.45 at doubled costs, max drawdown 46 %) against 0.78 for BTC buy and hold; failed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
    "try": null,
    "verdict": "NEEDS_MORE_EVIDENCE"
@@ -1321,7 +1321,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-007.json",
-     "sha256": "6583b46c069b7995902a79fdb741b017bfb66003aaaa927ad72c2795f097a7b2"
+     "sha256": "42f9816463581b7bdcc6228e939c129f5ee6ebe896a3b481c1592d4d206e742e"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-007.spec.json",
@@ -1336,7 +1336,7 @@
    ],
    "ledger_status": "NEGATIVE_RESULT_UNDER_PROTOCOL",
    "name": "Search candidate 2f0ff35f: strev {'lookback': 5, 'mode': 'volnorm'} sign 1, top 60 liquid coins",
-   "signal": "volume-normalised short-term reversal, long-short, BTC-hedged (found by a search)",
+   "signal": "volatility-normalised short-term momentum, long-short, BTC-hedged (found by a search)",
    "summary": "Rejected by Monte-Neo (ARL 3): validation net Sharpe 0.44 (-0.11 at doubled costs, max drawdown 42 %) against 0.78 for BTC buy and hold; failed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
    "try": null,
    "verdict": "REJECT"
@@ -1359,7 +1359,7 @@
     },
     "record": {
      "path": "records/MN-MR-CRY-008.json",
-     "sha256": "265b0617417731a8e4d2804f185a853f5301741c993c65ac9aab11f899b84303"
+     "sha256": "9e565c18d4ccbe2d27c447c44b65e90be1559f2fd9b1b4ca5488998cbd78edf7"
     },
     "spec": {
      "path": "specs/MN-MR-CRY-008.spec.json",
@@ -1374,7 +1374,7 @@
    ],
    "ledger_status": "NEGATIVE_RESULT_UNDER_PROTOCOL",
    "name": "Search candidate d17472fd: strev {'lookback': 5, 'mode': 'volnorm'} sign 1, top 60 liquid coins",
-   "signal": "volume-normalised short-term reversal, long-short, BTC-hedged (found by a search)",
+   "signal": "volatility-normalised short-term momentum, long-short, BTC-hedged (found by a search)",
    "summary": "Rejected by Monte-Neo (ARL 3): validation net Sharpe 0.73 (0.46 at doubled costs, max drawdown 29 %) against 0.78 for BTC buy and hold; failed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
    "try": null,
    "verdict": "REJECT"

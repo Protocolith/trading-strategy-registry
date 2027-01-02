@@ -7,6 +7,8 @@
 ## The idea
 Family `rev`, parameters `{"lookback": 3}`, sign +1; long the top third / short the bottom third of the 60 most liquid coins (point in time), rebalanced every 14 days, hedged to BTC beta.
 
+The lab calls this signal a reversal, but with sign +1 the strategy buys the coins that rose most over the lookback and shorts the ones that fell most. That is short-term momentum.
+
 ## Why it might work
 It was selected by discovery results, not by theory: net Sharpe A/B halves 1.96/0.43, costs x2 1.24, alpha t vs BTC 3.03. That is exactly why the validation count N includes every promoted candidate and a family test is run.
 
