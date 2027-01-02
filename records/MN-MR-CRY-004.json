@@ -4,7 +4,7 @@
  "visibility": "public",
  "taxonomy": {
   "return_source": "cross-sectional characteristic",
-  "signal": "short-term reversal, long-short, BTC-hedged (found by a search)",
+  "signal": "short-term momentum, long-short, BTC-hedged (found by a search)",
   "structure": "basket",
   "asset_class": "crypto",
   "instrument": "spot",
@@ -70,6 +70,8 @@
   "data_note": "daily bars, fills at the next close, per-coin Binance fees + spread (VIP0), no funding on perpetual shorts, 645-coin universe that includes delisted coins while the archive has their data",
   "evaluated_code": "the published strategy.py differs from the evaluated file only in its docstring author line",
   "reproduce": "uv run tools/reproduce.py MN-MR-CRY-004",
+  "signal_family": "XSM",
+  "taxonomy_note": "by its signal XSM: the score is the recent return with sign +1, so the strategy buys recent winners; the MR in the id comes from the lab's name of the signal and stays, because ids are permanent",
   "book_certificate": {
    "certificate_id": "aa8f722c9fbbba7b",
    "verdict": "NEEDS_MORE_EVIDENCE",
